@@ -12,3 +12,4 @@ insert cool stuff here
 
 ## What this guide does and does not cover 
 
+## Preview of the projects
