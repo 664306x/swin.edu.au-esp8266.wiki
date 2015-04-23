@@ -8,19 +8,20 @@ For decimals, use the '.'(dot) character at the decimal place, NOT the ','(comma
 ### Strings
 strings, ("a string"). Using double or single quotes is fine, but end with the same one as started with.
 
-Escape Sequence	Use  
-\a	Bell  
-\b	Backspace
-\f	Formfeed
-\n	New line
-\r	Carriage return
-\t	Tab
-\v	Vertical tab
-\\	Backslash
-\"	Double quoutes
-\'	Single quotes
-\[	Left square bracket
-\]	Right square bracket 
+| Escape Sequence | Use                  |
+|-----------------|----------------------|
+| \a              | Bell                 |
+| \b              | Backspace            |
+| \f              | Formfeed             |
+| \n              | New line             |
+| \r              | Carriage return      |
+| \t              | Tab                  |
+| \v              | Vertical tab         |
+| \\              | Backslash            |
+| \"              | Double quoutes       |
+| \'              | Single quotes        |
+| \[              | Left square bracket  |
+| \]              | Right square bracket |
 
 ### Boolean
 Boolean, a true or false variable. The keywords are lower case "true" and "false".
