@@ -87,44 +87,44 @@ Lue garbage collector will free the memory up on its next pass.
 do
    print('Galileo!')
 end`  
-**For**
+**For**  
 `for i=10,1,-1 
 do 
    print(i) 
 end`  
-**Repeat**
-`math.randomseed(os.time()
-a = 0
-repeat
-   a = math.random(10)
-   print("value of a:", a)
-until( a > 5 )`
+**Repeat**  
+`math.randomseed(os.time()  
+a = 0  
+repeat  
+   a = math.random(10)  
+   print("value of a:", a)  
+until( a > 5 )`  
 
 Loops can be nested, and using the 'break' keyword, you can exit them early.
 ## Functions
 Lua function example  
-`--[[ function returning the sum of two numbers --]]
-function sum(num1, num2)
-   return num1+num2; 
-end`  
-A cool feature of Lua is the ability to assign functions to variables, and then pass them as arguments.  
-`function multiply(num1,num2)
-   a =0
-   for i=num2,1,-1 
-   do 
-      a = a + sum(num1,num1)
-   end
-   return a`
+`--[[ function returning the sum of two numbers --]]  
+function sum(num1, num2)  
+   return num1+num2;   
+end`    
+A cool feature of Lua is the ability to assign functions to variables, and then pass them as arguments.    
+`function multiply(num1,num2)  
+   a =0  
+   for i=num2,1,-1   
+   do    
+      a = a + sum(num1,num1)  
+   end  
+   return a`  
 ## Tables
 table, which is a collection of objects (of any type). Declaration syntax is   
-`name = {object1,object2}.`  
-Tables can also contain a mix of types, but not nil. For example;   
-`table1 = {100,"one hundred",false}`  
-alternativty, you can also name the index (and use like a dictionary/hashtable)  
-`table1 = {}
+`name = {object1,object2}.`    
+Tables can also contain a mix of types, but not nil. For example;     
+`table1 = {100,"one hundred",false}`    
+alternativty, you can also name the index (and use like a dictionary/hashtable)    
+`table1 = {}  
 table1[1]= "esp"
-table1["two"] = "8266"`
-print(table1[1],table1["two"] )
+table1["two"] = "8266"  
+print(table1[1],table1["two"] )`
 
 
 | Table Methods                                                                                 |   |
