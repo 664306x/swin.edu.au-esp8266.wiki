@@ -83,48 +83,64 @@ Lue garbage collector will free the memory up on its next pass.
 | <=       | True if the value of left operand is less than or equal to the value of right operand.    |
 ## Loops
 **While**  
-`while(true)
+```
+while(true)
 do
    print('Galileo!')
-end`  
+end
+```  
 **For**  
-`for i=10,1,-1 
+```
+for i=10,1,-1 
 do 
    print(i) 
-end`  
+end
+```  
 **Repeat**  
-`math.randomseed(os.time()  
+```
+math.randomseed(os.time()  
 a = 0  
 repeat  
    a = math.random(10)  
    print("value of a:", a)  
-until( a > 5 )`  
+until( a > 5 )
+```  
 
 Loops can be nested, and using the 'break' keyword, you can exit them early.
 ## Functions
 Lua function example  
-`--[[ function returning the sum of two numbers --]]  
+```
+--[[ function returning the sum of two numbers --]]  
 function sum(num1, num2)  
    return num1+num2;   
-end`    
+end
+```    
 A cool feature of Lua is the ability to assign functions to variables, and then pass them as arguments.    
-`function multiply(num1,num2)  
+```
+function multiply(num1,num2)  
    a =0  
    for i=num2,1,-1   
    do    
       a = a + sum(num1,num1)  
    end  
-   return a`  
+   return a
+```  
 ## Tables
 table, which is a collection of objects (of any type). Declaration syntax is   
-`name = {object1,object2}.`    
+```
+name = {object1,object2}.
+```   
 Tables can also contain a mix of types, but not nil. For example;     
-`table1 = {100,"one hundred",false}`    
+```
+table1 = {100,"one hundred",false}
+```    
 alternativty, you can also name the index (and use like a dictionary/hashtable)    
-`table1 = {}  
+```
+table1 = {}  
 table1[1]= "esp"
 table1["two"] = "8266"  
-print(table1[1],table1["two"] )`
+print(table1[1],table1["two"] )
+```
 
 
 | Table Methods                                                                                 |   |
@@ -140,5 +156,29 @@ print(table1[1],table1["two"] )`
 | table.sort (table [, comp])                                                                   |   |
 | Sorts the table based on optional comparator argument.                                        |   | 
 
- 
+##Modules
+```
+local speech =  {}
+function speech.happy(a)
+   print(a.."is the best, I love"..a)
+end
+
+function speech.sub(a)
+   print(a.."Is the worst, just forget"..a)
+end
+
+return speech
+```  
+Then, you can use the table like a module
+'''
+speech = require("speech")
+speech.happy("Chicken")
+speech.sad("Beetroot")
+'''
+**Note**  
+- The module and the file that uses it need to be same directory.
+- Module name and its file name should be the same.
+
+##Object Orientated Programing 
+ - todo
 ## Gotchas 
