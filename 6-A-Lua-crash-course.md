@@ -1,8 +1,12 @@
 ## Variables
-- Numbers
-- Strings
-- Boolean
-- nil
+
+### Numbers
+
+### Strings
+
+### Boolean
+ 
+### nil
 
 ## Conditional statements
 
