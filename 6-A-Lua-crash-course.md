@@ -55,8 +55,32 @@ nil means nothing, and as such you will get it back whenever you call something 
 nil can be used to destroy a variable as well, in the following manner;  
 `killMe = nil`  
 Lue garbage collector will free the memory up on its next pass.
-## Conditional statements
-
+## Operators / Conditionals
+### Arithmetic
+| Operator | Description        |
+|----------|--------------------|
+| +        | Addition           |
+| -        | Subtraction        |
+| *        | Multiplication     |
+| /        | Dividision         |
+| %        | Modulus Operator   |
+| ^        | Exponent Operator  |
+| -        | Unary - (negation) |
+### Logical
+| Operator | Description                   |
+|----------|-------------------------------|
+| and      | Logical AND operator. (C: &&) |
+| or       | Logical OR Operator. (C: ||)  |
+| not      | Logical NOT Operator. (C: !=) |
+### relational
+| Operator | Description                                                                               |
+|----------|-------------------------------------------------------------------------------------------|
+| ==       | True if the value of two operandsare the same.                                            |
+| ~=       | True if the value of two operands are different.                                          |
+| >        | True if the value of left operand is greater than the value of right operand.             |
+| <        | True if the value of left operand is less than the value of right operand.                |
+| >=       | True if the value of left operand is greater than or equal to the value of right operand. |
+| <=       | True if the value of left operand is less than or equal to the value of right operand.    |
 ## Loops
 
 ## Functions
