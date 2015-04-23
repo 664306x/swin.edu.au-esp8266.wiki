@@ -17,4 +17,4 @@
 - How will we calculate these metrics
 
 ## User satisfaction survey
-- to be taken after they have participated in the user test. Get feedback on whether they enjoyed the guide, rating overall out of 5, ratings on things such as content, presentation, how interesting where the projects, plus space for additional comments.
+- to be taken after they have participated in the user test. Get feedback on whether they enjoyed the guide, rating overall out of 5, ratings on things such as content, presentation, how interesting were the projects, plus space for additional comments.
