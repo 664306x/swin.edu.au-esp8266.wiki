@@ -23,7 +23,8 @@ strings, ("a string"). Using double or single quotes is fine, but end with the s
 | \[              | Left square bracket  |
 | \]              | Right square bracket |
 
-####String Methods.
+
+
 | String Methods                                                                                   |   |
 |--------------------------------------------------------------------------------------------------|---|
 | string.upper(argument)                                                                           |   |
@@ -51,8 +52,8 @@ strings, ("a string"). Using double or single quotes is fine, but end with the s
 Boolean, a true or false variable. The keywords are lower case "true" and "false".
 ### nil
 nil means nothing, and as such you will get it back whenever you call something that doesn't exist.  
-nil can be used to destroy a variable as well, in the following manner;
-`killMe = nil`
+nil can be used to destroy a variable as well, in the following manner;  
+`killMe = nil`  
 Lue garbage collector will free the memory up on its next pass.
 ## Conditional statements
 
@@ -61,24 +62,29 @@ Lue garbage collector will free the memory up on its next pass.
 ## Functions
 
 ## Tables
-table, which is a collection of objects (of any type). Declaration syntax is 
-`name = {object1,object2}.`
-Tables can also contain a mix of types, but not nil. For example; 
-`table1 = {100,"one hundred",false}`
-alternativty, you can also name the index (and use like a dictionary/hashtable)
+table, which is a collection of objects (of any type). Declaration syntax is   
+`name = {object1,object2}.`  
+Tables can also contain a mix of types, but not nil. For example;   
+`table1 = {100,"one hundred",false}`  
+alternativty, you can also name the index (and use like a dictionary/hashtable)  
 `table1 = {}
 table1[1]= "esp"
 table1["two"] = "8266"`
 print(table1[1],table1["two"] )
-###Table Methods
-table.concat (table [, sep [, i [, j]]]):  
-Concatenates the strings in the tables based on the parameters given. See example for detail.  
-table.insert (table, [pos,] value):  
-Inserts a value into the table at specified position.  
-table.maxn (table)  
-Returns the largest numeric index.  
-table.remove (table [, pos])  
-Removes the value from the table.  
-table.sort (table [, comp])  
-Sorts the table based on optional comparator argument.  
+
+
+| Table Methods                                                                                 |   |
+|-----------------------------------------------------------------------------------------------|---|
+| table.concat (table [, sep [, i [, j]]])                                                      |   |
+| Concatenates the strings in the tables based on the parameters given. See example for detail. |   |
+| table.insert (table, [pos,] value)                                                            |   |
+| Inserts a value into the table at specified position.                                         |   |
+| table.maxn (table)                                                                            |   |
+| Returns the largest numeric index.                                                            |   |
+| table.remove (table [, pos])                                                                  |   |
+| Removes the value from the table.                                                             |   |
+| table.sort (table [, comp])                                                                   |   |
+| Sorts the table based on optional comparator argument.                                        |   | 
+
+ 
 ## Gotchas 
