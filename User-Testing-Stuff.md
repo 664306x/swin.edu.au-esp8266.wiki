@@ -2,7 +2,7 @@
 
 
 - consent form
-- participant details form - age, gender, extent of background in programming and in electronics - basically anything which may change the outcome of the test
+- participant details form - age, gender, extent of background in programming and in electronics - basically anything which may change or influence the outcome of the test
 - explanation for the user on the purpose of the test, and any other things they should know (consent, 
 
 ## Step-by-step guide for running the test
