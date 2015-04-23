@@ -24,18 +24,28 @@ strings, ("a string"). Using double or single quotes is fine, but end with the s
 | \]              | Right square bracket |
 
 ####String Methods.
-| Method                                                                    | Description                                                                                  |
-|---------------------------------------------------------------------------|----------------------------------------------------------------------------------------------|
-| string.upper(argument):                                                   | Returns a capitalized version of arg.                                                        |
-| string.lower(argument):                                                   | Returns a lower case version of arg.                                                         |
-| string.gsub(mainString,findString,replaceString)                          | Returns a string where all occurrences of findString have been replaced with replaceString.  |
-| string.strfind(mainString,findString,optionalStartIndex,optionalEndIndex) | Returns the start and end index's of the findString, or nil if mainString didn't contain it. |
-| string.reverse(arg)                                                       | Returns a reversed version of the arg.                                                       |
-| string.format(...)                                                        | Returns a formatted string.                                                                  |
-| string.char(arg) and string.byte(arg)                                     | Returns internal numeric and character respresentations of input argument.                   |
-| string.len(arg)                                                           | Returns a length of the passed string.                                                       |
-| string.rep(string, n))                                                    | Returns a string by repeating the same string n number times.                                |
-| ..                                                                        | Thus operator concatenates two strings.                            
+| String Methods                                                                                   |   |
+|--------------------------------------------------------------------------------------------------|---|
+| string.upper(argument)                                                                           |   |
+| Returns a capitalized representation of the argument.                                            |   |
+| string.lower(argument)                                                                           |   |
+| Returns a lower case representation of the argument.                                             |   |
+| string.gsub(mainString,findString,replaceString)                                                 |   |
+| Returns a string by replacing occurrences of findString with replaceString.                      |   |
+| string.strfind(mainString,findString,optionalStartIndex,optionalEndIndex)                        |   |
+| Returns the start index and end index of the findString in the main string and nil if not found. |   |
+| string.reverse(arg)                                                                              |   |
+| Returns a string by reversing the characters of the passed string.                               |   |
+| string.format(...)                                                                               |   |
+| Returns a formatted string.                                                                      |   |
+| string.char(arg) and string.byte(arg)                                                            |   |
+| Returns internal numeric and character respresentations of input argument.                       |   |
+| string.len(arg)                                                                                  |   |
+| Returns a length of the passed string.                                                           |   |
+| string.rep(string, n))                                                                           |   |
+| Returns a string by repeating the same string n number times.                                    |   |
+| ..                                                                                               |   |
+| Thus operator concatenates two strings.                                                          |   |                       
 
 ### Boolean
 Boolean, a true or false variable. The keywords are lower case "true" and "false".
