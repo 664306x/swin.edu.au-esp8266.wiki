@@ -23,12 +23,35 @@ strings, ("a string"). Using double or single quotes is fine, but end with the s
 | \[              | Left square bracket  |
 | \]              | Right square bracket |
 
+####String Methods.
+string.upper(argument):  
+Returns a capitalized version of arg.    
+string.lower(argument):    
+Returns a lower case version of arg.    
+string.gsub(mainString,findString,replaceString)  
+Returns a string where all occurrences of findString have been replaced with replaceString.  
+string.strfind(mainString,findString,optionalStartIndex,optionalEndIndex)  
+Returns the start and end index's of the findString, or nil if mainString didn't contain it.  
+string.reverse(arg)  
+Returns a reversed version of the arg.  
+string.format(...)  
+Returns a formatted string.  
+string.char(arg) and string.byte(arg)  
+Returns internal numeric and character respresentations of input argument.  
+string.len(arg)  
+Returns a length of the passed string.  
+string.rep(string, n))  
+Returns a string by repeating the same string n number times.  
+..  
+Thus operator concatenates two strings.  
+
 ### Boolean
 Boolean, a true or false variable. The keywords are lower case "true" and "false".
 ### nil
 nil means nothing, and as such you will get it back whenever you call something that doesn't exist.  
 nil can be used to destroy a variable as well, in the following manner;
 `killMe = nil`
+Lue garbage collector will free the memory up on its next pass.
 ## Conditional statements
 
 ## Loops
@@ -36,8 +59,24 @@ nil can be used to destroy a variable as well, in the following manner;
 ## Functions
 
 ## Tables
-table, which is a list of objects (of any type). Declaration synthax is 
+table, which is a collection of objects (of any type). Declaration syntax is 
 `name = {object1,object2}.`
-Tables can also contain a mix of types. For example; 
+Tables can also contain a mix of types, but not nil. For example; 
 `table1 = {100,"one hundred",false}`
+alternativty, you can also name the index (and use like a dictionary/hashtable)
+`table1 = {}
+table1[1]= "esp"
+table1["two"] = "8266"`
+print(table1[1],table1["two"] )
+###Table Methods
+table.concat (table [, sep [, i [, j]]]):  
+Concatenates the strings in the tables based on the parameters given. See example for detail.  
+table.insert (table, [pos,] value):  
+Inserts a value into the table at specified position.  
+table.maxn (table)  
+Returns the largest numeric index.  
+table.remove (table [, pos])  
+Removes the value from the table.  
+table.sort (table [, comp])  
+Sorts the table based on optional comparator argument.  
 ## Gotchas 
