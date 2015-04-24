@@ -14,4 +14,9 @@ To choose which LED to blink, the corresponding IO index to the GPIO pins need t
 |    5     |    GPIO14	 |    12    |  GPIO10      |
 |    6     |    GPIO12	 |          |              |
 
+1. Start by opening the ESPlorer with the ESP8266 connected to the computer and click on the ‘open’ port button.
+![esplorer open port](https://raw.githubusercontent.com/664306x/swin.edu.au-esp8266/master/guide_pictures/Blink%20LED/esplorer%20open%20port.png)
+ 
+
+
 ## Code to blink LED through webserver 
