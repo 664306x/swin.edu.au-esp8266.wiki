@@ -1,5 +1,5 @@
 ##Wiring the chip to the USB-Serial cable
-
+Please refer to section 2 of the wiki "Communicating with the chip over a serial connection".
 ##Flashing using pyserial (Windows/Linux)
 
 ##Flashing using the NodeMCU Windows GUI 
@@ -42,11 +42,14 @@ Note: To enter flash mode you must set the ESP8266's GPIO0 to low before powerin
 In this section, we are going to flash a alternate firmware called 'IoT Demo Firmware'. These method will however work for any other firmware you may wish to flash.
 
 This is demo firmware that can allow easy access and testing on Internet of Things. After flashing this firmware you can control all the GPIO pins on the ESP8266 using a phone application from AI-Thinker.
-The following are the additional tools that will be needed:
--IoT.bin firmware file
--IoT.apk
--An android phone
-Reminder: To flash a firmware, the GND and GPIO0 need to be set low when power up.
-1.Start by connecting the ESP8266 to the computer and open the NodeMCU Flasher.
-2.Go to the config tab and click on the gear image to choose the firmware file to flash. The file that will be using is the IOT.bin that is provided, open the file.
-
+The following are the additional tools that will be needed:  
+- IoT.bin firmware file  
+- IoT.apk  
+- An android phone  
+Reminder: To flash a firmware, the GND and GPIO0 need to be set low when power up.  
+1. Start by connecting the ESP8266 to the computer and open the NodeMCU Flasher.  
+2. Go to the config tab and click on the gear image to choose the firmware file to flash. The file that will be using is the IOT.bin that is provided, open the file.  
+![nodemcuflasher_choosefirmware](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/nodemcuflasher_chooseafirmware.png)  
+3. Go back to operation tab and start to flash the new firmware to the ESP8266. (refer to flashing esp8266 with noceMcu firmware for assistance).
+4. Once the flash is successful a green mark is shown in the bottom left corner. Remove the jumper on the ESnP8266 GND and GPIO0 to finish the flashing process.  
+**Note**If you followed this flashing guide using the Iothings firmware and want to test it, continue from here in section ??? of the wiki 'using Iothings firmware with eso8266'.  
