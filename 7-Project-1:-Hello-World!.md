@@ -17,7 +17,7 @@ To start off, we want to know which LED to choose to blink. The corresponding IO
 |    6     |    GPIO12	 |          |              |
 
 1.Start by opening the ESPlorer with the ESP8266 connected to the computer and click on the ‘open’ port button.
-![open port](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/esplorer%20open%20port.jpeg)
+![open port](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/esplorer%20open%20port.jpg)
 
 2.To turn on/off the green LED of the ESP8266, the GPIO12 need to be set high to turn on and low to turn off. The corresponding IO index to the GPIO12 is pin 6 from the table.   
 **Note:** By default the green LED should be on so in this test we will turn it off.
@@ -27,17 +27,17 @@ The code is as follow:
 	gpio.write(6, gpio.LOW) -- set GPIO12 to low
 
 Copy the codes and paste it on ESPlorer left panel.
-![on LED](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/on%20LED.png)
+![on LED](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/on%20LED.jpg)
 
 3.Send the commands to the ESP8266 by clicking the ‘Send to ESP’ button. The green LED as observe will be turn off.
-![off LED](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/off%20LED.png)
+![off LED](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/off%20LED.jpg)
 
 
 4.In order to turn it back on, change the code to ‘gpio.HIGH’.
 
      gpio.mode(6, gpio.OUTPUT) -- set pin index 6 to GPIO mode   
      gpio.write(6, gpio.HIGH) -- set GPIO12 to high
-![set high](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/set%20on%20LED.png)
+![set high](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/set%20on%20LED.jpg)
 
 5.To turn on the blue LED, change the number to 7 to set the GPIO13. Replace with the code above with these one.   
 **Note:** The blue LED at start-up is on but with a very faint light. So when setting it high the colour of the LED will have a combination of colour. The GPIO can be play around to get different LED colour.
@@ -50,7 +50,7 @@ or number 8 for red LED
 
 	gpio.mode(8, gpio.OUTPUT) -- set pin index 8 to GPIO mode
 	gpio.write(8, gpio.HIGH) -- set GPIO15 to high
-![different LED](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/different%20LED.png)
+![different LED](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/different%20LED.jpg)
 
 6.Instead of having to change the code to set it high or low every time. A better way is to use if else statement like this. Copy the following code and paste into ESPlorer then send it to the ESP8266. This code set the GPIO pin to high if it is low and vice versa. The pin number can be change as well if want other GPIO to be set.
 
@@ -66,17 +66,17 @@ or number 8 for red LED
 	end -- end of statement
 
 7.To turn on and off the LED repeatedly the timer alarm is used. Start by clicking the open folder at the left and choosing the file ‘led_blink_lua.lua’ that is provided at the example folder.
-![import file](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/import%20file.png)
+![import file](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/import%20file.jpg)
 
 8.Open the file and the codes will be loaded to the ESPlorer. Send to ESP and observe the blinking.
-![imported file](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/imported%20file.png)
+![imported file](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/imported%20file.jpg)
 
 9.The parameter of the timer is tmr.alarm(id, interval, repeat, function do()). To stop the timer alarm, use this command where 1 is the alarm id.
 
 	tmr.stop(1) -- stop timer alarm id 1
 
 10.To save the coding being done, ESPlorer can help save the file onto the ESP8266 flash memory so that it can be run for future purposes. This is done by clicking on the ‘Save to ESP’ button. The output is as shown if it is done successfully.
-![save to esp](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/save%20to%20esp.png)
+![save to esp](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/save%20to%20esp.jpg)
 
 ###Outcome:
 * Able to code simple LUA scrpit to control the GPIO pins to turn the LED on/off
@@ -124,8 +124,8 @@ If in STATION mode:
 If in SOFTAP mode:
 
 	print(wifi.ap.getip()) -- show ip address that have been assign to the device
-![check IP address](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/check%20ip%20address.png)
-![commands](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/shortcut%20commands.png)
+![check IP address](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/check%20ip%20address.jpg)
+![commands](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/shortcut%20commands.jpg)
 
 3.Once verifying that the ip address is assigned to the ESP8266. A simple http webserver can be created on the ESP8266 and host to any device connected to it.
 Copy the following code to the ESPlorer:
@@ -140,10 +140,10 @@ Copy the following code to the ESPlorer:
 	end)
 
 4.To test if the webserver is working, open a web browser and type the ip address of the ESP8266 assigned to it on the URL. Go to step 2 to verify the ip address. If using the SOFTAP mode, make sure the device you want to check the webserver is connected to the ESP8266 broadcast SSID.
-![simple http](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/simple%20http.png)
+![simple http](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/simple%20http.jpg)
 
 5.From the ESPlorer IDE it can be seen that the device is accessing the webserver that has been created on the ESP8266.
-![web access](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/web%20access.png)
+![web access](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/web%20access.jpg)
 
 6.To make the ESP8266 be a web enabled LED, the webserver need to be adjusted to allow connected device to toggle the LED by using the following code. It is also provided in the examples codes.  
 **Note: Remember to replace the ‘SSID’ and ‘password’ to your own access point network connection.**
@@ -183,13 +183,13 @@ Copy the following code to the ESPlorer:
 	end)
 
 7.Test it in the same way at step 4. Open the web browser and use the ESP8266 ip address at the URL to access the webserver. This time the option of turning the LED on/off can be seen.
-![web toggle](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/web%20toggle.png)
+![web toggle](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/web%20toggle.jpg)
 
 8.As you may notice from the previous section of the guide. After program the ESP8266 the code will disappear when disconnecting the ESP8266 unless you save the file. Here we will show you how to run the file even after the ESP8266 has been disconnected from the computer by saving it to the init.lua file. By saving to this file, the ESP8266 will boot up and run the code in the file.
-![save to init](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/save%20to%20init.png)
+![save to init](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/save%20to%20init.jpg)
 
 9.You can verify if the init.lua file is save to the ESP8266 by clicking on the reload button in the ESPlorer IDE.
-![reload](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/reload.png)
+![reload](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/reload.jpg)
 
 ###Outcome:
 * Able to code simple LUA scrpit to control the GPIO pins to turn the LED on/off
