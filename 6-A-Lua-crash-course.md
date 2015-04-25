@@ -54,7 +54,7 @@ Boolean, a true or false variable. The keywords are lower case "true" and "false
 nil means nothing, and as such you will get it back whenever you call something that doesn't exist.  
 nil can be used to destroy a variable as well, in the following manner;  
 `killMe = nil`  
-Lue garbage collector will free the memory up on its next pass.
+Lua garbage collector will free the memory up on its next pass.
 ## Operators / Conditionals
 ### Arithmetic
 | Operator | Description        |
@@ -62,7 +62,7 @@ Lue garbage collector will free the memory up on its next pass.
 | +        | Addition           |
 | -        | Subtraction        |
 | *        | Multiplication     |
-| /        | Dividision         |
+| /        | Division           |
 | %        | Modulus Operator   |
 | ^        | Exponent Operator  |
 | -        | Unary - (negation) |
@@ -75,7 +75,7 @@ Lue garbage collector will free the memory up on its next pass.
 ### relational
 | Operator | Description                                                                               |
 |----------|-------------------------------------------------------------------------------------------|
-| ==       | True if the value of two operandsare the same.                                            |
+| ==       | True if the value of two operands are the same.                                            |
 | ~=       | True if the value of two operands are different.                                          |
 | >        | True if the value of left operand is greater than the value of right operand.             |
 | <        | True if the value of left operand is less than the value of right operand.                |
@@ -134,7 +134,7 @@ Tables can also contain a mix of types, but not nil. For example;
 ```
 table1 = {100,"one hundred",false}
 ```    
-alternativty, you can also name the index (and use like a dictionary/hashtable)    
+alternatively, you can also name the index (and use like a dictionary/hashtable)    
 ```
 table1 = {}  
 table1[1]= "esp"
