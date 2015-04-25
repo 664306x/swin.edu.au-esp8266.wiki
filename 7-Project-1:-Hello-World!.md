@@ -87,7 +87,7 @@ or number 8 for red LED
 
 In this section the objective is to connect the ESP8266 to an access point and host a webserver within that can control the GPIO pin from an end device. It will also cover how to broadcast the ESP8266 own SSID so other devices can connect to it and access the hosted webserver. At this point you should be able to send command to the ESP8266 and turn LED on/off.
 
-1.Start by coding using ESPlorer IDE with the ESP8266 connected. There are 3 Wi-Fi mode that can be set on the ESP8266, wifi.STATION, wifi.SOFTAP, and wifi.STATIONAP. In this section we are going to cover on all 3 modes.   
+1.There are 3 Wi-Fi mode that can be set on the ESP8266, wifi.STATION, wifi.SOFTAP, and wifi.STATIONAP. In this section we are going to cover on all 3 modes.   
 wifi.STATION is to connect to the access point mainly to gain internet access.   
 wifi.SOFTAP is broadcasting its own access point and create a local area network when a device connect to it.   
 wifi.STATIONAP is a combination of both wifi.STATION and wifi.SOFTAP mode.
