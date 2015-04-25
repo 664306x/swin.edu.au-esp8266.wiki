@@ -2,7 +2,9 @@
 
 ## Code to blink LED
 
-To choose which LED to blink, the corresponding IO index to the GPIO pins need to be known. Below are the corresponding IO index to the GPIO pins. In this guide, the GPIO12, GPIO13 and GPIO15 will be used to turn on and off the LED. Each of this GPIO pins controls different colour GPIO12 – GREEN, GPIO13 – BLUE and GPIO15 – RED.
+The objective of this section is to control the GPIO pins on the ESP8266, learn how to code using LUA on how to achieve it and be more familiarize on how to use the ESPlorer IDE. At this stage you should be able to know how to test the connectivity of the ESP8266 and send messages to the ESP8266 and getting a respond.
+
+To start off, we want to know which LED to choose to blink. The corresponding IO index to the GPIO pins need to be known. Below are the corresponding IO index to the GPIO pins. In this guide, the GPIO12, GPIO13 and GPIO15 will be used to turn on and off the LED. Each of this GPIO pins controls different colour GPIO12 – GREEN, GPIO13 – BLUE and GPIO15 – RED.
 
 | IO index | ESP8266 pin | IO index | ESP8266 pin  |
 |----------|-------------|----------|--------------|
@@ -77,6 +79,8 @@ or number 8 for red LED
 ![save to esp](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/save%20to%20esp.png)
 
 ###Outcome:
-
+* Able to code simple LUA scrpit to control the GPIO pins to turn the LED on/off
+* Able to load samples code into the ESPlorer IDE and save working codes
+* Able to identify corresponding IO index to GPIO pins
 
 ## Code to blink LED through webserver 
