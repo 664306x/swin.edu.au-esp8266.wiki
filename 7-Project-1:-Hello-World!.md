@@ -89,9 +89,9 @@ or number 8 for red LED
 
 In this section the objective is to connect the ESP8266 to an access point and host a webserver within that can control the GPIO pin from an end device. It will also cover how to broadcast the ESP8266 own SSID so other devices can connect to it and access the hosted webserver. At this point you should be able to send command to the ESP8266 and turn LED on/off.
 
-1.Start by coding using ESPlorer IDE with the ESP8266 connected. There are 3 Wi-Fi mode that can be set on the ESP8266, wifi.STATION, wifi.SOFTAP, and wifi.STATIONAP. In this section we are going to cover on all 3 modes.
-wifi.STATION is to connect to the access point mainly to gain internet access.
-wifi.SOFTAP is broadcasting its own access point and create a local area network when a device connect to it.
+1.Start by coding using ESPlorer IDE with the ESP8266 connected. There are 3 Wi-Fi mode that can be set on the ESP8266, wifi.STATION, wifi.SOFTAP, and wifi.STATIONAP. In this section we are going to cover on all 3 modes.   
+wifi.STATION is to connect to the access point mainly to gain internet access.   
+wifi.SOFTAP is broadcasting its own access point and create a local area network when a device connect to it.   
 wifi.STATIONAP is a combination of both wifi.STATION and wifi.SOFTAP mode.
 
 Depending on what you want to achieve, the following ways on how to setup the mode are as follow.  
@@ -118,7 +118,7 @@ Use this command:
 	
 	print(wifi.getmode())
 
-2.To check if the ESP8266 is connected to the access point. The ip address, subnet mask, and gateway ip address will be shown using the following commands. The commands can also be found at the ESPlorer right panel at the bottom.
+2.To check if the ESP8266 is connected to the access point. The ip address, subnet mask, and gateway ip address will be shown using the following command. Some useful commands can also be found at the ESPlorer right panel at the bottom.
 If in STATION mode:
 
 	print(wifi.sta.getip()) -- show ip address that have been assign to the device
