@@ -83,4 +83,103 @@ or number 8 for red LED
 * Able to load samples code into the ESPlorer IDE and save working codes
 * Able to identify corresponding IO index to GPIO pins
 
-## Code to blink LED through webserver 
+## Code to blink LED through webserver
+
+## Code to blink LED through webserver
+
+In this section the objective is to connect the ESP8266 to an access point and host a webserver within that can control the GPIO pin from an end device. It will also cover how to broadcast the ESP8266 own SSID so other devices can connect to it and access the hosted webserver. At this point you should be able to send command to the ESP8266 and turn LED on/off.
+
+1.Start by coding using ESPlorer IDE with the ESP8266 connected. There are 3 Wi-Fi mode that can be set on the ESP8266, wifi.STATION, wifi.SOFTAP, and wifi.STATIONAP. In this section we are going to cover on all 3 modes.
+wifi.STATION is to connect to the access point mainly to gain internet access.
+wifi.SOFTAP is broadcasting its own access point and create a local area network when a device connect to it.
+wifi.STATIONAP is a combination of both wifi.STATION and wifi.SOFTAP mode.
+
+Depending on what you want to achieve, the following ways on how to setup the mode are as follow.  
+**Note: Replace the ‘SSID’ and ‘password’ to your own access point network connection.**
+
+Set STATION mode:   
+
+	wifi.setmode(wifi.STATION) -- set mode as station 
+	wifi.sta.config("SSID","password") -- configure network credential to connect to access point network
+
+Set SOFTAP mode:   
+
+	wifi.setmode(wifi.SOFTAP) -- set mode as access point
+	wifi.ap.config({ssid= "ESP_TEST", pwd="123456789"}) -- configure own SSID as ‘ESP_TEST’ and password of ‘123456789’
+	
+Set STATIONAP mode:   
+
+	wifi.setmode(wifi. STATIONAP) -- set mode to station access point
+	wifi.sta.config("SSID","password") -- configure network credential to connect to access point network
+	wifi.ap.config({ssid= "ESP_TEST", pwd="123456789"}) -- configure own SSID as ‘ESP_TEST’ and password of ‘123456789’
+
+To determine what mode you are in, mode 1 - STATION, mode 2 - SOFTAP, mode 3 - STATIONAP.  
+Use this command:   
+	
+	print(wifi.getmode())
+
+2.To check if the ESP8266 is connected to the access point. The ip address, subnet mask, and gateway ip address will be shown using the following commands. The commands can also be found at the ESPlorer right panel at the bottom.
+If in STATION mode:
+
+	print(wifi.sta.getip()) -- show ip address that have been assign to the device
+
+If in SOFTAP mode:
+
+	print(wifi.ap.getip()) -- show ip address that have been assign to the device
+
+3.Once verifying that the ip address is assigned to the ESP8266. A simple http webserver can be created on the ESP8266 and host to any device connected to it.
+Copy the following code to the ESPlorer:
+
+	srv=net.createServer(net.TCP)
+	srv:listen(80,function(conn)
+    	conn:on("receive",function(conn,payload)
+        	print(payload)
+       		conn:send("<h1> Hello, NodeMcu.</h1>")
+    	end)
+		conn:on("sent",function(conn) conn:close() end)
+	end)
+
+4.To test if the webserver is working, open a web browser and type the ip address of the ESP8266 assigned to it on the URL. Go to step 2 to verify the ip address. If using the SOFTAP mode, make sure the device you want to check the webserver is connected to the ESP8266 broadcast SSID.
+
+5.From the ESPlorer IDE it can be seen that the device is accessing the webserver that has been created on the ESP8266.
+
+6.To make the ESP8266 be a web enabled LED, the webserver need to be adjusted to allow connected device to toggle the LED by using the following code. It is also provided in the examples codes.  
+**Note: Remember to replace the ‘SSID’ and ‘password’ to your own access point network connection.**
+
+	wifi.setmode(wifi.STATIONAP);
+	wifi.sta.config("SSID","password");
+	wifi.ap.config({ssid="ESP_TEST",pwd="123456789"});
+	gpio.mode(1, gpio.OUTPUT)
+	srv=net.createServer(net.TCP) 
+	srv:listen(80,function(conn) 
+    conn:on("receive", function(client,request)
+        local buf = "";
+        local _, _, method, path, vars = string.find(request, "([A-Z]+) (.+)?(.+) HTTP");
+        if(method == nil)then 
+            _, _, method, path = string.find(request, "([A-Z]+) (.+) HTTP"); 
+        end
+        local _GET = {}
+        if (vars ~= nil)then 
+            for k, v in string.gmatch(vars, "(%w+)=(%w+)&*") do 
+                _GET[k] = v 
+            end 
+        end
+        buf = buf.."<h1> Hello, NodeMcu.</h1><form src=\"/\">Turn PIN1 <select name=\"pin\" onchange=\"form.submit()\">";
+        local _on,_off = "",""
+        if(_GET.pin == "ON")then
+              _on = " selected=true";
+              gpio.write(1, gpio.HIGH);
+        elseif(_GET.pin == "OFF")then
+              _off = " selected=\"true\"";
+              gpio.write(1, gpio.LOW);
+        end
+        buf = buf.."<option".._on..">ON</option><option".._off..">OFF</option></select></form>";
+        client:send(buf);
+        client:close();
+        collectgarbage();
+    end)
+	end)
+
+7.Test it in the same way at step 4. Open the web browser and use the ESP8266 ip address at the URL to access the webserver. This time the option of turning the LED on/off can be seen.
+
+8.As you may notice from the previous section of the guide. After program the ESP8266 the code will disappear when disconnecting the ESP8266 unless you save the file. Here we will show you how to run the file even after the ESP8266 has been disconnected from the computer by saving it to the init.lua file. By saving to this file, the ESP8266 will boot up and run the code in the file.
