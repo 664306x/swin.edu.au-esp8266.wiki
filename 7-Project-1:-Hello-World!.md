@@ -85,8 +85,6 @@ or number 8 for red LED
 
 ## Code to blink LED through webserver
 
-## Code to blink LED through webserver
-
 In this section the objective is to connect the ESP8266 to an access point and host a webserver within that can control the GPIO pin from an end device. It will also cover how to broadcast the ESP8266 own SSID so other devices can connect to it and access the hosted webserver. At this point you should be able to send command to the ESP8266 and turn LED on/off.
 
 1.Start by coding using ESPlorer IDE with the ESP8266 connected. There are 3 Wi-Fi mode that can be set on the ESP8266, wifi.STATION, wifi.SOFTAP, and wifi.STATIONAP. In this section we are going to cover on all 3 modes.   
@@ -126,6 +124,8 @@ If in STATION mode:
 If in SOFTAP mode:
 
 	print(wifi.ap.getip()) -- show ip address that have been assign to the device
+![check IP address](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/check%20ip%20address.png)
+![commands](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/shortcut%20commands.png)
 
 3.Once verifying that the ip address is assigned to the ESP8266. A simple http webserver can be created on the ESP8266 and host to any device connected to it.
 Copy the following code to the ESPlorer:
@@ -140,8 +140,10 @@ Copy the following code to the ESPlorer:
 	end)
 
 4.To test if the webserver is working, open a web browser and type the ip address of the ESP8266 assigned to it on the URL. Go to step 2 to verify the ip address. If using the SOFTAP mode, make sure the device you want to check the webserver is connected to the ESP8266 broadcast SSID.
+![simple http](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/simple%20http.png)
 
 5.From the ESPlorer IDE it can be seen that the device is accessing the webserver that has been created on the ESP8266.
+![web access](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/web%20access.png)
 
 6.To make the ESP8266 be a web enabled LED, the webserver need to be adjusted to allow connected device to toggle the LED by using the following code. It is also provided in the examples codes.  
 **Note: Remember to replace the ‘SSID’ and ‘password’ to your own access point network connection.**
@@ -181,5 +183,15 @@ Copy the following code to the ESPlorer:
 	end)
 
 7.Test it in the same way at step 4. Open the web browser and use the ESP8266 ip address at the URL to access the webserver. This time the option of turning the LED on/off can be seen.
+![web toggle](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/web%20toggle.png)
 
 8.As you may notice from the previous section of the guide. After program the ESP8266 the code will disappear when disconnecting the ESP8266 unless you save the file. Here we will show you how to run the file even after the ESP8266 has been disconnected from the computer by saving it to the init.lua file. By saving to this file, the ESP8266 will boot up and run the code in the file.
+![save to init](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/save%20to%20init.png)
+
+9.You can verify if the init.lua file is save to the ESP8266 by clicking on the reload button in the ESPlorer IDE.
+![reload](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/reload.png)
+
+###Outcome:
+* Able to code simple LUA scrpit to control the GPIO pins to turn the LED on/off
+* Able to load samples code into the ESPlorer IDE and save working codes
+* Able to identify corresponding IO index to GPIO pins
