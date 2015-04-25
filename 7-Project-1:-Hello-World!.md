@@ -125,9 +125,8 @@ If in SOFTAP mode:
 
 	print(wifi.ap.getip()) -- show ip address that have been assign to the device
 ![check IP address](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/check%20ip%20address.jpg)
-![commands](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/shortcut%20commands.jpg)
 
-3.Once verifying that the ip address is assigned to the ESP8266. A simple http webserver can be created on the ESP8266 and host to any device connected to it.
+3.Once verified that the ip address is assigned to the ESP8266. A simple http webserver can be created on the ESP8266 and host to any device connected to it.
 Copy the following code to the ESPlorer:
 
 	srv=net.createServer(net.TCP)
@@ -192,6 +191,7 @@ Copy the following code to the ESPlorer:
 ![reload](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/reload.jpg)
 
 ###Outcome:
-* Able to code simple LUA scrpit to control the GPIO pins to turn the LED on/off
-* Able to load samples code into the ESPlorer IDE and save working codes
-* Able to identify corresponding IO index to GPIO pins
+* Able to setup STATION, SOFTAP, STATIONAP mode
+* Able to create webserver and have device connected to the ESP8266
+* Able to toggle the LED from the websever
+* Able to run program once ESP8266 boot up
