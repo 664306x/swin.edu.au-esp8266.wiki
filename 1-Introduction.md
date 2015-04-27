@@ -1,15 +1,47 @@
 ## Brief introduction to the chip
 
-bla bla bla
+The ESP8266 was released in late 2014, and quickly caught the attention of hackers and makers. Previous hardware for use with Internet of Things (IoT) devices had been more expensive - but here was a chip with full 2.4GHz Wi-Fi networking capabilities, a workable amount of flash and RAM for less than 5 USD. Suddenly the ability to connect appliances and devices to the internet was a very cheap prospect.
 
 ## Features and advantages of the chip
 
-insert cool stuff here
+The ESP8266 is a low-cost (less than $5) System-on-a-Chip (SoC) which first became available in late 2014. It features full Wi-Fi 802.11 b/g/n capabilities
+
 
 ## Intended audience for this guide
 
+This guide is an attempt to bridge the current knowledge gap surrounding the ESP8266, which is produced by a Chinese company (Espressif) and at the time of writing has limited English support available. It is also intended to be an introduction to working with hardware and making your own circuits for the first time user.
 
+We've assumed the following background for users of this guide:
 
-## What this guide does and does not cover 
+###Programming
+
+You can perform basic tasks in a programming language (any language): from being able to write a 'Hello World' program to using loops, control statements and functions or methods. This will be sufficient background for learning Lua using the guide.
+
+###Networking
+
+You have a basic understanding of how networking takes place, with enough knowledge to be able to successfully configure a device with a manual IP address.
+
+###Electronics
+
+You've never built a circuit yourself before - no prior experience needed.
+
+## What this guide covers
+
+- How to write programs in Lua, and run them on the ESP8266 using NodeMCU
+- How to build circuits using the ESP8266 to make use of analog and digital sensors
+- The equipment you will need (including the ESP8266 itself) and advice on how and where to purchase it
+- How to program the ESP8266 to be a wireless client, an access point, and a client and server for internet applications
+- How to install the applications we will be using on Windows and Linux
+- How to flash the ESP8266 with new firmware
+- A complete step-by-step guide to 3 example projects.
+
+## What this guide doesn't cover
+
+- Basic instructions on programming for complete beginners
+- How to solder, make use of unpinned ESP8266 boards, make printed circuit boards or make cases for devices - we will be sticking to pinned ESP8266 boards, breadboards and jumper cabling.
+- Electronics theory
+- Networking
+- How to install the toolchain on a Mac - everything we have used is cross-platform and should be fine on Apple PCs and laptops, but we did not have access to OSX devices when creating this guide. Hopefully this can be included in a future iteration.
+- How to program the ESP8266 using other options, which include the native SDK or the newly-released Arduino IDE. You can certainly consider these for any future projects, once you've had some experience of working with NodeMCU and Lua.
 
 ## Preview of the projects
