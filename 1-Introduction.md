@@ -46,4 +46,14 @@ You've never built a circuit yourself before - no prior experience needed.
 
 ## Preview of the projects
 
+### Project 1: Hello World!
+
 We'll begin with the 'Hello World!' of hardware projects, which is to turn an LED light on and off in response to a button press. We'll then extend this to get the light turning on and off in response to submission of a web form running on the ESP8266.
+
+### Project 2: Shower Timer
+
+We'll make a device that senses how long people take in a shower.
+
+### Project 3: ESP8266 Web Hunt Game
+
+Our final project will take a sneak peek at the frontier of Internet of Things applications. This will feature a game where several ESP8266 devices all act as one server and each instance must be hunted for and discovered within a geographical area. The game will make use of a Javascript cookie to track the level of completion of the participants.
