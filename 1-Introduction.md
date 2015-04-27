@@ -40,7 +40,7 @@ You've never built a circuit yourself before - no prior experience needed.
 - Basic instructions on programming for complete beginners
 - How to solder, make use of unpinned ESP8266 boards, make printed circuit boards or make cases for devices - we will be sticking to pinned ESP8266 boards, breadboards and jumper cabling.
 - Electronics theory
-- Networking
+- Introductory networking
 - How to install the toolchain on a Mac - everything we have used is cross-platform and should be fine on Apple PCs and laptops, but we did not have access to OSX devices when creating this guide. Hopefully this can be included in a future iteration.
 - How to program the ESP8266 using other options, which include the native SDK or the newly-released Arduino IDE. You can certainly consider these for any future projects, once you've had some experience of working with NodeMCU and Lua.
 
