@@ -45,3 +45,5 @@ You've never built a circuit yourself before - no prior experience needed.
 - How to program the ESP8266 using other options, which include the native SDK or the newly-released Arduino IDE. You can certainly consider these for any future projects, once you've had some experience of working with NodeMCU and Lua.
 
 ## Preview of the projects
+
+We'll begin with the 'Hello World!' of hardware projects, which is to turn an LED light on and off in response to a button press. We'll then extend this to get the light turning on and off in response to submission of a web form running on the ESP8266.
