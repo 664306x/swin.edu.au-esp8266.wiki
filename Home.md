@@ -1,5 +1,5 @@
 # Connect all the Things #
-## The definitive guide to using the ESP8266 ##
+## An introduction to using the ESP8266 ##
 
 ### Authors:
     Edwin Wong
