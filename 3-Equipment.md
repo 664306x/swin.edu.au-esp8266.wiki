@@ -6,29 +6,29 @@
     
 
 GPIO - General Purpose Input/Output: 
-•	These programmable pins are used to control actuators and to read sensors. 
-•	There is 2 GPIOS on the ESP-01 and 10 GPIOS on the ESP-12
-•	1 GPIO on the ESP-12 has an analogue to digital converter and can read a range of voltages, this is used to read Analogue devices
+-These programmable pins are used to control actuators and to read sensors. 
+-There is 2 GPIOS on the ESP-01 and 10 GPIOS on the ESP-12
+-1 GPIO on the ESP-12 has an analogue to digital converter and can read a range of voltages, this is used to read Analogue devices
 VCC:
-•	Stands for Voltage at the common collector, or simply power in.
-•	ESP8266 runs on 3.3v
-•	ESP8266 CANNOT take 5v
+-Stands for Voltage at the common collector, or simply power in.
+-ESP8266 runs on 3.3v
+-ESP8266 CANNOT take 5v
 GND
-•	Ground, Negative line or power out
+-Ground, Negative line or power out
 
 PWM
-•	Pulse width modulation
-•	Creates a square wave though turning on and off a digital output
-•	Emulates an analogue signal
+-Pulse width modulation
+-Creates a square wave though turning on and off a digital output
+Emulates an analogue signal
 http://i.stack.imgur.com/LykY8.png
 
 RX and TX: Receive and Transmit respectively, this is how though the USB-Serial adapter the computer can program the ESP8266
 
 TTL
-•	Transistor - transistor logic
-•	Used as a USB to serial adaptor
-•	Used to program the ESP8266
-•	Interfaces with the RX and TX pins 
+-Transistor - transistor logic
+-Used as a USB to serial adaptor
+-Used to program the ESP8266
+-Interfaces with the RX and TX pins 
 
 
 ## Breadboards
