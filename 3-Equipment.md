@@ -32,7 +32,16 @@ TTL
 - Interfaces with the RX and TX pins 
 
 
-## Breadboards
+##Bread Board/Prototype Board:
+Used to easily test circuitry before committing to soldering joints and components together, as well as looking for circuit problems.
+Left is a picture of a Breadboard and on the right is the inner tracing of the breadboard
+The long red and blue lines are one continues track and thus any pin within those traces will be connected, these lines are typical used for power and ground respectively
+In the middle the tracks connect sidewise in lines of 5 and are used to connect smaller components together
+The gap in the middle is used for certain components design to give all of its pins to different tracks and have no short circuiting. The ESP-01 is not designed for this gap
+
+http://cdn.instructables.com/F4P/UCSC/GT8EUHQ9/F4PUCSCGT8EUHQ9.LARGE.jpg
+http://ecee.colorado.edu/~mathys/ecen2250/myDAQ01/breadboard_90.png
+
 
 - How a breadboard works
 - Example photo of a breadboard
