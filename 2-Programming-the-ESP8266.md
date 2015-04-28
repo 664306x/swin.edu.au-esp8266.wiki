@@ -1,13 +1,14 @@
 ## Communicating with the chip over a serial connection
 
+The ESP8266 is a miniature computer. To load your programs into memory, you communicate with it using a serial connection. There are several ways to accomplish, but by far the easiest is to use a USB-Serial adapter. We will cover some of the common the common adapters available, and how to use them, in the next section.
 
 ## Need for flashing and flashing process
 
-
+The Read-Only Memory (ROM) of the device when you purchase it will contain whatever firmware the manufacturer has decided to put on it. If it isn't to your taste, you can change it easily by starting up the device in flash mode, and sending a different firmware to the device using a serial connection. For following this guide, NodeMCU will be put on the device, which will allow us to build Lua scripts, and control the hardware aspects of the device using the Application Programming Interface (API). We will be using a cross-platform program called -esptool- to handle flashing of the device.
 
 ## The NodeMCU Lua interpreter and API
 
-
+NodeMCU is a project that has sprung up in the wake of the ESP8266's release, that promises faster and easier programming of the device than using the native Software Development Kit (SDK). NodeMCU provides an interpreter for Lua, a simple and very lightweight scripting language. This means no compilation is needed to program the device*. The other feature it provides is an Application Programming Interface (API). This is essentially a library of functions that allow you to access the features of the device such as input and output pins, timers and networking functions. We've used NodeMCU for this guide because, as of writing, it is by far the easiest way to program the ESP8266.
 
 ## The ESPlorer IDE
 
