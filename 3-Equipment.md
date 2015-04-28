@@ -7,8 +7,7 @@
 
 GPIO - General Purpose Input/Output: 
 -These programmable pins are used to control actuators and to read sensors. 
--There is 2 GPIOS on the ESP-01 and 10 GPIOS on the ESP-12
--1 GPIO on the ESP-12 has an analogue to digital converter and can read a range of voltages, this is used to read analogue devices
+-There is 2 GPIOS on the ESP-01 and 10 GPIOS on the ESP-12, 1 of the GPIO on the ESP-12 has an analogue to digital converter and can read a range of voltages, this is used to read analogue devices
 
 VCC:
 -Stands for Voltage at the common collector, or simply power in.
