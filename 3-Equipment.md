@@ -1,6 +1,6 @@
 ## ESP8266 chip
 
-- Comparison of models covered (pinned ESP-01, ESP-12 full evaluation board- features and advantages/disadvantages)
+* Comparison of models covered (pinned ESP-01, ESP-12 full evaluation board- features and advantages/disadvantages)
 - Layout and wiring diagrams of each board
 - Key technologies used with the chip:
     
