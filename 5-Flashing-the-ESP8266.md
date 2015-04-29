@@ -1,11 +1,18 @@
-##Wiring the chip to the USB-Serial cable   
+##Wiring the chip to enter flash mode  
 
-This section will show you how to enter flash mode for the ESP8266-1 and ESP8266-12 so other firmware can be flashed to the device. To enter flash mode you must set the ESP8266's GPIO0 to low before powering up. This is done by connecting the pins on GPIO0 and GND together using a jumper (ESP8266_12) or other method as shown below.
+This section will show you how to enter flash mode for the ESP8266-1 and ESP8266-12 so other firmware can be flashed to the device. To enter flash mode you must set the ESP8266's GPIO0 to low before powering up. This is done by connecting the pins on GPIO0 and GND together using a jumper (ESP8266_12) or other method as shown below.   
+
+The following are the additional tools that will be needed to enter flash mode:
+- 1 x Female to female DuPont jumper cable (if using other ESP8266)  
+![fem fem dupont](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/female%20female%20dupont.jpg)   
+- 1 x Jumper (if using ESP8266_12 full evaluation board)  
+![jumper](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/jumper.jpg)
+
+__ESP8266-1 flash mode__   
 ![esp8266-1 flash wiring](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/wiringToPc/esp8266%20wiring.png)   
-__ESP8266-1 flash wiring__
 
+__ESP8266-12 flash mode__   
 ![esp826612photoflashpins](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/esp8266%20picture%20jumper%20highlighted.jpg)   
-__ESP8266-12 flash wiring__
 
 ##Flashing using pyserial (Windows/Linux)
 
@@ -15,14 +22,9 @@ The NodeMCU flasher is a firmware programmer for NodeMCU DEVKIT v0.9 and is avai
 
 The following are the additional tools that will be needed:
 - NodeMCU Flasher (available from the installer or at https://github.com/nodemcu/nodemcu-flasher)  
-- NodeMCU firmware (available form the installer or at https://github.com/nodemcu/nodemcu-firmware)  
-- 1 x Jumper (if using esp8266_12 full evaluation board)  
-![jumper](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/jumper.jpg)  
-- 1 x Female to female DuPont jumper cable (if using other esp8266)  
-![fem fem dupont](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/female%20female%20dupont.jpg)  
- 
+- NodeMCU firmware (available form the installer or at https://github.com/nodemcu/nodemcu-firmware)   
 
-1.Connect the esp8266 with the serial interface to the PC, and power up the ESP8266 with GPIO0 connected to GND. A red light can be seen to indicate it is in flash mode.  
+1.Connect the ESP8266 with the serial interface to the PC, and power up the ESP8266 with GPIO0 connected to GND. A red light can be seen to indicate it is in flash mode.  
 ![esp8266_inflashmode](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/esp8266%2012%20led%20light%20flash%20mode.jpg)  
 
 2.Start the NodeMCU Flasher  software (ESP8266Flasher.exe). The COM Port should automatically detect which port is corresponding to the USB/serial adapter if it is connected to the computer.  
@@ -48,7 +50,10 @@ The following are the additional tools that will be needed:
 8.Now to send a command to the ESP8266 and get a response. Type ‘print(“Hello World”)’ on the left panel and click on the button ‘Send to ESP’ at the bottom of the left panel. If in the correct mode, it will response with Hello World.  
 ![esplorerhelloworld](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/esplorer%20an%20error%20send%20hello%20world.png)  
 
-9.Congratulation, you have now successfully flashed the ESP8266 with NodeMCU firmware and validated that it is working.
+###Output:
+* Able to enter flash mode for the ESP8266 device
+* Able to flash a different firmware to the ESP8266
+* Able to test that the firmware flashed is working   
 
 ##Flash with IoT Demo Firmware on Windows
 In this section, we are going to flash a alternate firmware called 'IoT Demo Firmware'. These method will however work for any other firmware you may wish to flash.
