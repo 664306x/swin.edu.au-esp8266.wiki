@@ -1,10 +1,17 @@
 ## ESP8266 chip
+The ESP8266-12 is mounted to a Printed Circuit Board (PCB), with all the GPIO pins brought out to nice friendly 2.54mm-pitch header pins. The board can be powered by 3 x AA cells, and an on-board regulator ensures a neat 3.3V supply for the ESP8266.
+![ESP8266-12 layout](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Layout%20of%20ESP8266-12.jpg)   
+_Layout of the ESP8266 – 12 Full Evaluation Board_  
+
+The ESP8266-1 is.
+![ESP8266-1 layout](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Layout%20of%20ESP8266-1.jpg)   
+_Layout of the ESP8266 – 1_
 
 - Comparison of models covered (pinned ESP-01, ESP-12 full evaluation board- features and advantages/disadvantages)
 - Layout and wiring diagrams of each board
 - Key technologies used with the chip:
     
-
+## Pins on the ESP8266
 GPIO - General Purpose Input/Output: 
 * These programmable pins are used to control actuators and to read sensors. 
 * There is 2 GPIOS on the ESP-01 and 10 GPIOS on the ESP-12, 1 of the GPIO on the ESP-12 has an analogue to digital converter and can read a range of voltages, this is used to read analogue devices
