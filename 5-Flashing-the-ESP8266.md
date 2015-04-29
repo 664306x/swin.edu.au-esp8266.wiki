@@ -1,6 +1,6 @@
 ##Wiring the chip to the USB-Serial cable   
 
-This section will show you how to wire the ESP8266-1 and ESP8266-12 to enter flash mode. To enter flash mode you must set the ESP8266's GPIO0 to low before powering up. This is done by connecting the pins on GPIO0 and GND together using a jumper (ESP8266_12) or other method as shown below.
+This section will show you how to enter flash mode for the ESP8266-1 and ESP8266-12 so other firmware can be flashed to the device. To enter flash mode you must set the ESP8266's GPIO0 to low before powering up. This is done by connecting the pins on GPIO0 and GND together using a jumper (ESP8266_12) or other method as shown below.
 ![esp8266-1 flash wiring](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/wiringToPc/esp8266%20wiring.png)   
 __ESP8266-1 flash wiring__
 
