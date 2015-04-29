@@ -14,7 +14,6 @@ The following are the additional tools that will be needed:
 - 1 x Female to female DuPoint jumper cable (if using other esp8266)  
 ![fem fem dupont](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/female%20female%20dupont.jpg)  
 Note: To enter flash mode you must set the ESP8266's GPIO0 to low before powering up. This is done by connecting the pins on GPIO0 and GND together using a jumper (esp8266_12) or other method as shown below.  
-![esp826612FigFlashPins](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/esp8266%20full%20eval%20pins%20(grn%20and%20gpio0%20highlighted).png)
 ![esp826612photoflashpins](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/esp8266%20picture%20jumper%20highlighted.jpg)  
 
 1.Connect the esp8266 with the serial interface to the PC, and power up the ESP8266 with GPIO0 connected to GND. A red light can be seen to indicate it is in flash mode.  
