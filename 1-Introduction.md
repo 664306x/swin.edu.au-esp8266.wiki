@@ -1,6 +1,6 @@
 ## Brief introduction to the chip
 
-The ESP8266 was released in late 2014, and quickly caught the attention of hackers and makers. Previous hardware for use with Internet of Things (IoT) devices had been more expensive - but here was a chip with full 2.4GHz Wi-Fi networking capabilities, a workable amount of flash and RAM for less than 5 USD. Suddenly the ability to connect appliances and devices to the internet was a very cheap prospect.
+The ESP8266 was released in late 2014, and has quickly caught the attention of hackers and makers. Previous hardware for use with Internet of Things (IoT) devices had been more expensive - but here was a chip with full 2.4GHz Wi-Fi networking capabilities, a workable amount of flash and RAM and all for less than 5 US Dollars. Suddenly the ability to connect appliances and devices to the internet is a very cheap prospect.
 
 ## Features and advantages of the chip
 
