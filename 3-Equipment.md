@@ -68,3 +68,5 @@ We will provide examples of the 3 common chipsets available below. Feel free to 
 Used to lower voltages down to 3.3v for the ESP8266, remember that the higher the voltage the more heat the regulator will create and if it gets to hot it may break.
 
 ## Sensors used in the guide 
+
+## LED
