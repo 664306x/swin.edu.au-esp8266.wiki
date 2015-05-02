@@ -1,6 +1,6 @@
 ## Installation
 
-* Installing the windows work environment (flasher, Java, IDE)
+### Installing the windows work environment (flasher, Java, IDE)
 
 An installer has been created for quick and easy setup of all required dependencies for using the ESP8266 under windows. The installer can be found at;
 
