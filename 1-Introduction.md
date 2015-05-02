@@ -50,9 +50,21 @@ You've never built a circuit yourself before - no prior experience needed.
 
 We'll begin with the 'Hello World!' of hardware projects, which is to turn an LED light on and off in response to a button press. We'll then extend this to get the light turning on and off in response to submission of a web form running on the ESP8266.
 
+**Learning Outcomes**
+- Connect and flash firmware to an ESP8266.
+- Basic circuitry.
+- Upload and execute code.
+- Connect to ESP8266 through WiFi TC/IP.
+
 ### Project 2: Shower Timer
 
-We'll make a device that senses how long people take in a shower.
+We'll make a device that can sense presence in a running shower. A state machine will control an alarm and logging system. The purpose of this project is to aid people who suffer from dementia from over use of shower.
+
+**Learning Outcomes**
+- Address GPIO pins for in and out.
+- Run a state machine (more advanced code).
+- Use sensors with the ESP8266.
+- Write to an external server on the internet.
 
 ### Project 3: ESP8266 Web Hunt Game
 
