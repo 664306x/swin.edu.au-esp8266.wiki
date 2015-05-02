@@ -14,4 +14,6 @@ The installer will check for and allow installation of;
 - NodeMCU flash tool.
 - Example projects.
 
-* Installing the linux (ubuntu/debian/mint, fedora(?)) work environment (pyserial, IDE) 
+### Installing the linux (ubuntu/debian/mint, fedora(?)) work environment (pyserial, IDE)
+
+<todo>
