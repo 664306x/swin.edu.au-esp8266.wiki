@@ -112,7 +112,7 @@ Lua function example
 ```
 --[[ function returning the sum of two numbers --]]  
 function sum(num1, num2)  
-   return num1+num2;   
+   return num1+num2  
 end
 ```    
 A cool feature of Lua is the ability to assign functions to variables, and then pass them as arguments.    
@@ -165,7 +165,7 @@ function speech.happy(a)
    print(a.."is the best, I love"..a)
 end
 
-function speech.sub(a)
+function speech.sad(a)
    print(a.."Is the worst, just forget"..a)
 end
 
@@ -183,4 +183,6 @@ speech.sad("Beetroot")
 
 ##Object Orientated Programing 
  - todo
+
+
 ## Gotchas 
