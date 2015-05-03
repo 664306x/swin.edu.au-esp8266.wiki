@@ -70,8 +70,8 @@ Lua garbage collector will free the memory up on its next pass.
 | Operator | Description                   |
 |----------|-------------------------------|
 | and      | Logical AND operator. (C: &&) |
-| or       | Logical OR Operator. (C: ||)  |
-| not      | Logical NOT Operator. (C: !=) |
+| or       | Logical OR Operator. (C: \|\|)  |
+| not      | Logical NOT Operator. (C: ~) |
 ### relational
 | Operator | Description                                                                               |
 |----------|-------------------------------------------------------------------------------------------|
