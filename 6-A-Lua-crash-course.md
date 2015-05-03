@@ -172,11 +172,15 @@ end
 return speech
 ```  
 Then, you can use the table like a module
+
+
 '''
-speech = require("speech")
-speech.happy("Chicken")
-speech.sad("Beetroot")
+speech = require("speech")  
+speech.happy("Chicken")  
+speech.sad("Beetroot")  
 '''
+
+
 **Note**  
 - The module and the file that uses it need to be same directory.
 - Module name and its file name should be the same.
