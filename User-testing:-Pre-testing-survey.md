@@ -73,7 +73,7 @@ Please select the response that best suits your background in electronics:
 Please select the response that best suits your background in networking:
 
 * Complete beginner. You couldn't subnet your way out of a wet paper bag
-* Know a little. You could set a PC or other device up with a manual address if you had to
+* Know a little. You could set a PC or other device up with an address manually in order to connect to a network
 * Confident. You know your way around a network
 * Expert. Is that a CCNP certification in your pocket or are you just looking at that server rack?
 
