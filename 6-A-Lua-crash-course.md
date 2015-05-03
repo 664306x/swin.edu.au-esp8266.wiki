@@ -124,6 +124,7 @@ function multiply(num1,num2)
       a = a + sum(num1,num1)  
    end  
    return a
+end
 ```  
 ## Tables (Lists, Dictionaries, Modules, Objects ...etc)
 A table is a collection of objects (of any type). As such it can be used for something as simple as a array or list, to more advanced collections like a dictionary/hashmap. It is also the way OOP like coding is implemented in LUA.
