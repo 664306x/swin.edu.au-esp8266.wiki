@@ -93,7 +93,18 @@ What media are you using to follow the guide?
 
 Having not tried the guide yet, rate your level of confidence in succeeding to wire and program the ESP8266:
 
-*
-*
-*
-*
+* Scared
+
+
+
+* Not very confident
+
+
+
+* Pretty confident
+
+
+
+* I WILL DESTROY YOUR TEST PUNY HUMAN
+
+
