@@ -39,9 +39,9 @@ Please select the category that you identify with:
 
 Do you have any conditions that might affect your ability to follow the instructions in this guide? Examples might include: 
 
--learning conditions, such as dyslexia 
--eye conditions, such as presbyopia, partial blindness or untreated short/long sightedness
--conditions that affect coordination, such as Parkinson's disease
+- learning conditions, such as dyslexia 
+- eye conditions, such as presbyopia, partial blindness or untreated short/long sightedness
+- conditions that affect coordination, such as Parkinson's disease
 
 (yes / no)
 
