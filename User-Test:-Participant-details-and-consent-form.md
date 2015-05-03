@@ -25,3 +25,28 @@ We will first get you to read and fill out a consent form. After this, we have a
 
 # Consent form
 
+## Your Rights
+
+Please read the following section carefully. It will explain your rights in undertaking this testing.
+
+### Your right to withdraw participation
+
+You have the right to withdraw your participation in the testing at any time. If you wish to stop because you feel uncomfortable, or for any other reason, please let the test supervisor know immediately. If you are comfortable telling the test supervisor your reasons for why you wish to stop, please do so. You can also optionally choose to fill out the end questionnaire after stopping.
+
+### Your right to privacy
+
+You have the right for all personal information collected about you to be kept private. None of the identifying information you have provided will be made public at any stage. Instead, your pre- and post- survey questionnaires and test data will be anonymised - separated from your identifying information and matched only by the user ID filled out by the test supervisor at the front of this document.
+
+### Your right to safety
+
+You have the right to be safe from physical, mental and emotional harm, and your safety is paramount. We do not anticipate any negative side-effects from participating in this study. If at any stage you become concerned for your physical, mental and/or emotional wellbeing, please discontinue the test immediately and let the test supervisor know. Feel free to raise any potential issues at any time with the test supervisor.
+
+#### Thanks again for your participation!
+
+## Declaration
+### (to be signed and dated by the participant)
+
+I have read and fully understood my rights. I consent to participate in the test, and acknowledge that I can withdraw my consent at any stage and for any reason.
+
+- Participant Signature:
+- Date:
