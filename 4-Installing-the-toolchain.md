@@ -13,7 +13,3 @@ The installer will check for and allow installation of;
 - ESPloader tool.
 - NodeMCU flash tool.
 - Example projects.
-
-### Installing the linux (ubuntu/debian/mint, fedora(?)) work environment (pyserial, IDE)
-
-<todo>
