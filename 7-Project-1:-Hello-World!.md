@@ -135,7 +135,7 @@ Use this command:
 	
 	print(wifi.getmode())
 
-2.To check if the ESP8266 is connected to the access point. The ip address, subnet mask, and gateway ip address will be shown using the following command. Some useful commands can also be found at the ESPlorer right panel at the bottom.
+2.To check if the ESP8266 is connected to the access point. The ip address, subnet mask, and gateway ip address will be shown using the following command. Some useful commands can also be found at the ESPlorer right panel at the bottom.   
 If in STATION mode:
 
 	print(wifi.sta.getip()) -- show ip address that have been assign to the device
