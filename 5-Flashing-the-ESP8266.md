@@ -22,7 +22,7 @@ __ESP8266-12 flash mode__
 ##Flashing using pyserial (Windows/Linux)
 
 ##Flashing using the NodeMCU Windows GUI 
-In this section, a method for flashing the ESP8266 default AT firmware with NodeMCU firmware is given. NodeMCU is a LUA programming language based interpreter that runs directly on ESP8266. It is a flexible language, event-driven advanced API for hardware IO and network applications.
+In this section, a method for flashing the ESP8266 with NodeMCU firmware is given. NodeMCU is a LUA programming language based interpreter that runs directly on ESP8266. It is a flexible language, event-driven advanced API for hardware IO and network applications.
 The NodeMCU flasher is a firmware programmer for NodeMCU DEVKIT v0.9 and is available for both 32-bit and 64-bit windows.
 
 The following are the additional tools that will be needed:
