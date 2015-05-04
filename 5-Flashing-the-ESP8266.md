@@ -2,8 +2,7 @@
 
 ###Objective:
 * Enter flash mode on the ESP8266-1 and ESP8266-12
-* Flashed NodeMCU firmware to the ESP8266
-* Test firmware flashed is working   
+* Verify that it is in flash mode
 
 To enter flash mode you must set the ESP8266's GPIO0 to low before powering up. This is done by connecting the pins on GPIO0 and GND together using a jumper (ESP8266_12) or other method as shown below.   
 
@@ -22,6 +21,11 @@ __ESP8266-12 flash mode__
 ##Flashing using pyserial (Windows/Linux)
 
 ##Flashing using the NodeMCU Windows GUI 
+
+###Objective:
+* Flashed NodeMCU firmware to the ESP8266
+* Test firmware flashed is working   
+
 In this section, a method for flashing the ESP8266 with NodeMCU firmware is given. NodeMCU is a LUA programming language based interpreter that runs directly on ESP8266. It is a flexible language, event-driven advanced API for hardware IO and network applications.
 The NodeMCU flasher is a firmware programmer for NodeMCU DEVKIT v0.9 and is available for both 32-bit and 64-bit windows.
 
