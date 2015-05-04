@@ -1,6 +1,11 @@
 ##Wiring the chip to enter flash mode  
 
-This section will show you how to enter flash mode for the ESP8266-1 and ESP8266-12 so other firmware can be flashed to the device. To enter flash mode you must set the ESP8266's GPIO0 to low before powering up. This is done by connecting the pins on GPIO0 and GND together using a jumper (ESP8266_12) or other method as shown below.   
+###Objective:
+* Enter flash mode on the ESP8266-1 and ESP8266-12
+* Flashed NodeMCU firmware to the ESP8266
+* Test firmware flashed is working   
+
+To enter flash mode you must set the ESP8266's GPIO0 to low before powering up. This is done by connecting the pins on GPIO0 and GND together using a jumper (ESP8266_12) or other method as shown below.   
 
 The following are the additional tools that will be needed to enter flash mode:
 - 1 x Female to female DuPont jumper cable (if using other ESP8266)  
@@ -50,7 +55,7 @@ The following are the additional tools that will be needed:
 8.Now to send a command to the ESP8266 and get a response. Type ‘print(“Hello World”)’ on the left panel and click on the button ‘Send to ESP’ at the bottom of the left panel. If in the correct mode, it will response with Hello World.  
 ![esplorerhelloworld](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/esplorer%20an%20error%20send%20hello%20world.png)  
 
-###Output:
+###Outcome:
 * Able to enter flash mode for the ESP8266 device
 * Able to flash a different firmware to the ESP8266
 * Able to test that the firmware flashed is working   
