@@ -6,6 +6,8 @@ An installer has been created for quick and easy setup of all required dependenc
 
 https://github.com/664306x/swin.edu.au-esp8266/blob/master/esp8266_environment_installers/win/v1.1/setup%20%5B1.1%5D.exe
 
+**Note: May need administrative privileges in order to install**
+
 The installer will check for and allow installation of;
 - FTDI serial usb breakout board drivers.
 - python 2.7.
