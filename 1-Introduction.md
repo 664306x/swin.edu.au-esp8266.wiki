@@ -54,7 +54,7 @@ We'll begin with the 'Hello World!' of hardware projects, which is to turn an LE
 - Connect and flash firmware to an ESP8266.
 - Basic circuitry.
 - Upload and execute code.
-- Connect to ESP8266 through WiFi TC/IP.
+- Connect to ESP8266 through WiFi TCP/IP.
 
 ### Project 2: Shower Timer
 
