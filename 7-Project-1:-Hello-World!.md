@@ -18,7 +18,7 @@
 * Learn to identify corresponding IO index to GPIO pins using the table index
 * Learn to use ESPlorer IDE on loading samples code into the ESPlorer IDE and save working codes   
 
-At this stage you should be able to know how to test the connectivity of the ESP8266 and send messages to the ESP8266 and get a respond. Cover on **Chapter 4.5 Communicating with the ESP8266** 
+At this stage you should be able to know how to test the connectivity of the ESP8266 and send messages to the ESP8266 and get a respond. Cover on **Section 4.5 Communicating with the ESP8266** 
 
 To start off, we want to know which LED to choose to blink. The corresponding IO index to the GPIO pins need to be known. Below are the corresponding IO index to the GPIO pins. In this guide, the GPIO12, GPIO13 and GPIO15 will be used to turn on and off the LED. Each of this GPIO pins controls different colour GPIO12 – GREEN, GPIO13 – BLUE and GPIO15 – RED.
 
@@ -104,7 +104,7 @@ or number 8 for red LED
 * Control the GPIO pin on ESP8266 from the webserver
 * Run program once ESP8266 boot up
 
-At this point you should be able to send command to the ESP8266 to control the GPIO to turn LED on/off. Cover at **Chapter 7 Project 1: Hello World! code to blink LED**.
+At this point you should be able to send command to the ESP8266 to control the GPIO to turn LED on/off. Cover at **Section 7 Project 1: Hello World! code to blink LED**.
 
 1.There are 3 Wi-Fi mode that can be set on the ESP8266, wifi.STATION, wifi.SOFTAP, and wifi.STATIONAP. In this section we are going to cover on all 3 modes.   
 wifi.STATION is to connect to the access point mainly to gain internet access.   
