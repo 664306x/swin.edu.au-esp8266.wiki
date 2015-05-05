@@ -83,7 +83,7 @@ Lua garbage collector will free the memory up on its next pass.
 | <=       | True if the value of left operand is less than or equal to the value of right operand.    |
 
 ## If Statements
-`
+```lua
 if a == 1 then       
   ...logic...       
 elseif op == 2 then       
@@ -91,7 +91,7 @@ elseif op == 2 then
 else              
   ...logic...             
 end                
-`
+```
 
 ## Loops
 **While**  
@@ -187,11 +187,11 @@ return speech
 Then, you can use the table like a module
 
 
-`
+```lua
 speech = require("speech")              
 speech.happy("Chicken")                      
 speech.sad("Beetroot")                     
-`
+```
 
 
 **Note**  
