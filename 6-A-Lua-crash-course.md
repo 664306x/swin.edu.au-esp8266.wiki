@@ -84,13 +84,13 @@ Lua garbage collector will free the memory up on its next pass.
 
 ## If Statements
 `
-    if a == 1 then
-      ...logic...
-    elseif op == 2 then
-      ...logic...
-    else
-      ...logic...
-    end
+    if a == 1 then  
+      ...logic...  
+    elseif op == 2 then  
+      ...logic...  
+    else  
+      ...logic...  
+    end  
 `
 
 ## Loops
@@ -187,11 +187,11 @@ return speech
 Then, you can use the table like a module
 
 
-'''  
+`
 speech = require("speech")  
 speech.happy("Chicken")  
 speech.sad("Beetroot")  
-'''  
+`
 
 
 **Note**  
