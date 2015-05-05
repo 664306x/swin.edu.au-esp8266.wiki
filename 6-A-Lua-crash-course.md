@@ -85,11 +85,17 @@ Lua garbage collector will free the memory up on its next pass.
 ## If Statements
 `
     if a == 1 then  
+
       ...logic...  
+
     elseif op == 2 then  
+
       ...logic...  
+
     else  
+
       ...logic...  
+
     end  
 `
 
