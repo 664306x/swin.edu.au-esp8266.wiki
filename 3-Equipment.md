@@ -35,7 +35,7 @@ http://i.stack.imgur.com/LykY8.png
 RX and TX: Receive and Transmit respectively, this is how though the USB-Serial adapter the computer can program the ESP8266
 
 TTL
-- Transistor - transistor logic
+- Transistor to transistor logic
 - Used as a USB to serial adaptor
 - Used to program the ESP8266
 - Interfaces with the RX and TX pins 
