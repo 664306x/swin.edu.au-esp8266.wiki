@@ -56,11 +56,13 @@ The gap in the middle is used for certain components design to give all of its p
 - Example photo of a breadboard
 - Inner layout of a breadboard
 
-## Cabling required (jumper cables - m-m, m-f, f-f)
+## Jumper Cables (jumper cables - m-m, m-f, f-f)
 
 ## USB-serial adapters
 
-USB to serial adapters will plug into a USB port on your PC, and provide input and output to a serial device, and connections to power and ground using a set of pins (or pin plugs) on the other side. Connection from the device to the USB port on your computer is generally through a USB-micro USB cable, which is the same cable you will find for connecting and charging practically every recent Android phone. This USB-micro USB cable may or not be included with the adapter. Like all PC devices, the adapter will need a driver to work, and these are typically provided online by the manufacturer for Windows and Apple computers. For major distributions of Linux such as Ubuntu or Fedora with a recent kernel, they are probably already installed.
+USB to serial adapters will plug into a USB port on your PC, and provide input and output to a serial device, and connections to power and ground using a set of pins (or pin plugs) on the other side. Connection from the device to the USB port on your computer is generally through a USB-micro USB cable, which is the same cable you will find for connecting and charging practically every recent Android phone (see a picture of a cable sold by [Adafruit](http://www.adafruit.com/products/2379) below). This USB-micro USB cable may or not be included with the adapter. Like all PC devices, the adapter will need a driver to work, and these are typically provided online by the manufacturer for Windows and Apple computers. For major distributions of Linux such as Ubuntu or Fedora with a recent kernel, they are probably already installed.
+
+
 
 We will provide examples of devices that use the 3 common chips currently available. Feel free to use any USB-serial adapter that you can find, but you MUST make sure that the device has a setting for 3.3 V (3.3 Volts), rather than just the 5V setting you might otherwise find. If you use 5 Volts on the ESP8266 (including on the serial connection pins), you will fry it and it will become permanently unusable, which will surely make you a sad panda.
 
