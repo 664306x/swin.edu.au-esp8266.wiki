@@ -1,10 +1,10 @@
 ## Communicating with the chip over a serial connection
 
-The ESP8266 is a miniature computer. To load your programs into memory, you communicate with it using a serial connection. There are several ways to accomplish this, but by far the easiest is to use a USB to Serial adapter. We will cover some of the common adapters available, and how to use them, in the next section.
+The ESP8266 is a microcontroller - a small computer on a single integrated circuit containing a processor core, memory and input/output peripherals. To load your programs into memory, you communicate with it using a serial connection. There are several ways to accomplish this, but by far the easiest is to use a USB to Serial adapter. We will cover some of the common adapters available, and how to use them, in the next section.
 
 ## Need for flashing and flashing process
 
-The Read-Only Memory (ROM) of the device when you purchase it will contain whatever firmware the manufacturer has decided to put on it. If it isn't to your taste, you can change it easily by starting up the device in flash mode, and sending a different firmware to the device using the serial connection. For following this guide, NodeMCU will be put on the device, which will allow us to build Lua scripts, and control the hardware aspects of the device using the Application Programming Interface (API). We will be using a cross-platform program called esptool to handle flashing of the device.
+The ESP8266 also has flash memory. The flash memory of the device when you purchase it will contain whatever firmware the manufacturer has decided to put on it. If it isn't to your taste, you can change it easily by starting up the device in flash mode, and sending a different firmware to the device using the serial connection. For following this guide, NodeMCU will be installed on the device, which will allow us to build Lua scripts, and control the hardware aspects of the device using the Application Programming Interface (API). We will be using a cross-platform program called esptool to handle flashing of the device.
 
 ## The NodeMCU Lua interpreter and API
 
