@@ -7,9 +7,11 @@ The ESP8266-1 is.
 ![ESP8266-1 layout](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Layout%20of%20ESP8266-1.jpg)   
 _Layout of the ESP8266 – 1_
 
-- Comparison of models covered (pinned ESP-01, ESP-12 full evaluation board- features and advantages/disadvantages)
-- Layout and wiring diagrams of each board
-- Key technologies used with the chip:
+ESP8266-01 and ESP8266-12 boards are vastly different despite having the same chip.
+
+ESP8266-01 is much simpler and only provides the user with 2 GPIOs (GPIO 0 and GPIO 2), the reset pin and the serial connections (RX and TX)
+
+ESP8266-12 provides a lot more to the user over the ESP8266-01, along with everything from the ESP8266-01 the ESP-12 also has 7 more GPIOS (4,5,12,13,14,15 and 16), the special GPIO with an Analogue to digital converter (pin labeled ADC), ADC pin also has a light dependent resistor for testing, GPIOs 0,2,4,5,14 and 16 have there own little red LED and GPIO 12,13 and 15 are attached to a RGB LED with 12 being green, 13 being blue and 15 being red. 
     
 ## Pins on the ESP8266
 GPIO - General Purpose Input/Output: 
