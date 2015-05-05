@@ -1,5 +1,5 @@
 ## ESP8266 chip
-The ESP8266-12 is mounted to a Printed Circuit Board (PCB), with all the GPIO pins brought out to nice friendly 2.54mm-pitch header pins. The board can be powered by 3 x AA cells, and an on-board regulator ensures a neat 3.3V supply for the ESP8266.
+The ESP8266-12 is mounted to a Printed Circuit Board (PCB), with all the GPIO pins brought out to nice friendly 2.54mm-pitch header pins. The board comes attached with a 3 x AA cells which runs though an on-board regulator and ensures a neat 3.3V, alternatively you can provide 3.3V directly to the VCC pin to power the ESP8266.
 ![ESP8266-12 layout](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Layout%20of%20ESP8266-12.jpg)   
 _Layout of the ESP8266 – 12 Full Evaluation Board_  
 
