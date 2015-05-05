@@ -33,7 +33,7 @@ Strings, ("a string"). Using double or single quotes is fine, but end with the s
 |                                           |   |
 | string.gsub(mainString,findString,replaceString)  | Returns a string by replacing occurrences of findString with replaceString.                                                   |
 |                       |   |
-| string.strfind(mainString,findString,optionalStartIndex,optionalEndIndex)  | Returns the start index and end index of the findString in the main string and nil if not found.                          |
+| string.strfind(mainStr,findStr,StartInd,EndInd)  | Returns the start index and end index of the findString in the main string and nil if not found.                          |
 |  |   |
 | string.reverse(arg)  |  Returns a string by reversing the characters of the passed string.                                                                                  |
 |                             |   |
