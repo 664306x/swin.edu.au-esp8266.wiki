@@ -1,13 +1,14 @@
 ###Technologies, Tools, and Resources used:
 * NodeMCU firmware
 * ESPlorer IDE
-* ESP8266-12 Full evaluation board
-* A 3.3V Serial-USB adapter
-* 4 x Male to Female Dupont wire
+* ESP-01, or the ESP8266-12 Full evaluation board
+* A 3.3V capable Serial-USB adapter
+* 4 x Male to Female jumper cables
+* A breadboard
+* An LED
+* A resistor to correct the voltage to the LED
 
 ## Code to blink LED
-
-
 
 ###Objectives:   
 
@@ -21,7 +22,7 @@ This project will cover the 'Hello World!' of hardware, getting a light to turn 
 
 ## Breadboard setup
 
-A picture of the breadboard setup is presented below. We have the voltage and ground connections from the power source - at this stage, the connected USB-Serial adapter set to 3.3V - delivering power to the circuit. An additional voltage and ground wire are attached via the breadboard rails to power the ESP8266. There is an additional voltage wire going to CH_PD (this is only required for the ESP-01, as the ESP-12 has this connection as part of the board). There is then a lead from the GPIO0 pin on the ESP8266 connecting to the resistor and LED in series, which then loops back to ground to complete the circuit.
+A picture of the breadboard setup is presented below. We have the voltage and ground connections from the power source - at this stage, the connected USB-Serial adapter set to 3.3V - delivering power to the circuit. An additional voltage and ground wire are attached via the breadboard rails to power the ESP8266. There is an additional voltage wire going to CH_PD (this is only required for the ESP-01, as the ESP-12 evaluation board has this connection built in). There is then a lead from the GPIO0 pin on the ESP8266 connecting to the resistor and LED in series, which then loops back to ground to complete the circuit.
 
 - picture of wired breadboard -
 
@@ -29,7 +30,7 @@ A picture of the breadboard setup is presented below. We have the voltage and gr
 
 ## Instructions
 
-To start off, we want to know which index to use. The corresponding IO index to the GPIO pins needs to be known. Below are the corresponding IO index to the GPIO pins. This number is used as the argument to the NodeMCU function for reading a GPIO pin, gpio.read().
+To start off, we want to know which index to use. NodeMCU needs the corresponding IO index to the GPIO pin. These are presented below. This index is used as the argument to the NodeMCU function for reading a GPIO pin, gpio.read(index).
 
 | IO index | ESP8266 pin | IO index | ESP8266 pin  |
 |----------|-------------|----------|--------------|
@@ -44,7 +45,7 @@ To start off, we want to know which index to use. The corresponding IO index to 
 1.Start by opening the ESPlorer with the ESP8266 connected to the computer and click on the ‘open’ port button.
 ![open port](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/esplorer%20open%20port.jpg)
 
-2.To turn on/off the LED on the breadboard, the GPIO0 need sto be set high to turn on and low to turn off. The corresponding IO index to the GPIO0 is pin 3 from the table.  
+2.To turn on/off the LED on the breadboard, the GPIO0 needs to be set to output mode, and then set to high to turn on and low to turn off. The corresponding IO index to the GPIO0 is pin 3 from the table.  
 The code is as follows:
 
 	gpio.mode(3, gpio.OUTPUT) -- set GPIO0 to output mode
