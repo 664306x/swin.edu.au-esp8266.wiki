@@ -1,11 +1,14 @@
-## Brief introduction to the chip
+## Introducing the ESP8266
 
-The ESP8266 was released in late 2014, and has quickly caught the attention of hackers and makers. Previous hardware for use with Internet of Things (IoT) devices had been more expensive - but here was a chip with full 2.4GHz Wi-Fi networking capabilities, a workable amount of flash and RAM and all for less than 5 US Dollars. Suddenly the ability to connect appliances and devices to the internet is a very cheap prospect.
+The ESP8266 was released in late 2014 from a Chinese manufacturer (Espressif), and has quickly caught the attention of hackers and makers worldwide. Previous hardware for use with Internet of Things (IoT) devices had been more expensive - but here was a chip with full 2.4GHz Wi-Fi networking capabilities, a workable amount of flash and RAM and all for less than 5 US dollars. Suddenly the ability to connect appliances and devices to the internet is a very cheap prospect.
 
-## Features and advantages of the chip
+The ESP8266 features:
 
-The ESP8266 is a low-cost (less than $5) System-on-a-Chip (SoC) which first became available in late 2014. It features full Wi-Fi 802.11 b/g/n capabilities
-
+* full Wi-Fi 802.11 b/g/n capabilities
+* An integrated TCP/IP protocol stack
+* the ability to run as a Wi-Fi access point, a wireless client, or both at the same time
+* a 32-bit microprocessor with 32 kilobytes of RAM, and 80 kilobytes of flash memory
+* Input/output functionality: GPIO (Genral Purpose Input/Output), PWM (Pulse Width Modulation), ADC (Analog to Digital Converter) and I2C
 
 ## Intended audience for this guide
 
@@ -44,7 +47,7 @@ You've never built a circuit yourself before - no prior experience needed.
 - How to install the toolchain on a Mac - everything we have used is cross-platform and should be fine on Apple PCs and laptops, but we did not have access to OSX devices when creating this guide. Hopefully this can be included in a future iteration.
 - How to program the ESP8266 using other options, which include the native SDK or the newly-released Arduino IDE. You can certainly consider these for any future projects, once you've had some experience of working with NodeMCU and Lua.
 
-## Preview of the projects
+## A preview of the projects
 
 ### Project 1: Hello World!
 
