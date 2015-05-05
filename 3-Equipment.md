@@ -85,9 +85,24 @@ This adapter uses a PL-2303HX chip, and was purchased cheaply on Ebay. It featur
 
 ## Power sources
 
+The ESP8266 requires between 3 and 3.6 Volts to work. When you're building, programming and debugging your projects you can power them using the voltage supplied by the USB-Serial adapter. If you want to have your ESP8266 running without being connected to your PC though, you will need a power source such as a battery pack. If you're using the ESP-12 development board, you already have a battery pack for 3 AAA batteries attached. For the ESP-01, you can buy a battery pack that supplies at least 3 Volts. If the battery pack supplies over 3.6 volts, you will also need a voltage regulator (see below).
+
 ##Voltage Regulator
+
 Used to lower voltages down to 3.3v for the ESP8266, remember that the higher the voltage the more heat the regulator will create and if it gets to hot it may break.
 
 ## Sensors used in the guide 
 
-## LED
+## LEDs
+
+An LED is a Light Emitting Diode. They are useful for indicating visually when a current is flowing. We will be using an LED in the first project of the guide.
+
+LEDs, like all electronic components, have a range of voltage tolerance. This is usually somewhere around 2 Volts for an LED, so you will need a resistor (see below) to lower the voltage to a level it can tolerate. Not using a resistor will cause the LED to burn out after a short period of use. The voltage tolerance for the LED should be stated by the seller.
+
+LEDs must be connected in a circuit the right way. If you connect an LED the wrong way, it won't light up and may burn out.
+
+## Resistors
+
+Resistors exist simply to reduce voltage and/or current in a circuit. Resistance, voltage and current are all linearly related (a relationship known as Ohm's Law), so increasing resistance will cause a corresponding decrease in the other two. Resistors can be connected in any direction.
+
+Resistors are marked with a standardised series of coloured bands that state their level of resistance.
