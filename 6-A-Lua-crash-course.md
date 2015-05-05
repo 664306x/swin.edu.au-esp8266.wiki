@@ -27,8 +27,8 @@ Strings, ("a string"). Using double or single quotes is fine, but end with the s
 
 | String Methods                                                                                   |   |
 |--------------------------------------------------------------------------------------------------|---|
-| string.upper(argument)                                                                           |   |
-| Returns a capitalized representation of the argument.                                            |   |
+| string.upper(argument)  Returns a capitalized representation of the argument.                                                                     |   |
+|                                             |   |
 | string.lower(argument)                                                                           |   |
 | Returns a lower case representation of the argument.                                             |   |
 | string.gsub(mainString,findString,replaceString)                                                 |   |
@@ -72,7 +72,7 @@ Lua garbage collector will free the memory up on its next pass.
 | and      | Logical AND operator. (C: &&) |
 | or       | Logical OR Operator. (C: \|\|)  |
 | not      | Logical NOT Operator. (C: ~) |
-### relational
+### Relational
 | Operator | Description                                                                               |
 |----------|-------------------------------------------------------------------------------------------|
 | ==       | True if the value of two operands are the same.                                            |
@@ -175,11 +175,11 @@ return speech
 Then, you can use the table like a module
 
 
-'''
+'''  
 speech = require("speech")  
 speech.happy("Chicken")  
 speech.sad("Beetroot")  
-'''
+'''  
 
 
 **Note**  
