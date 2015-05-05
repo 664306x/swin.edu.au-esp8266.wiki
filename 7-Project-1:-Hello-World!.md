@@ -18,7 +18,7 @@
 * Learn to identify corresponding IO index to GPIO pins using the table index
 * Learn to use ESPlorer IDE on loading samples code into the ESPlorer IDE and save working codes   
 
-At this stage you should be able to know how to test the connectivity of the ESP8266 and send messages to the ESP8266 and get a respond. Cover on **Section 4.5 Communicating with the ESP8266** 
+At this stage you should know how to test the connectivity of the ESP8266 and send messages to the ESP8266 and get a respond. Cover on **Section 4.5 Communicating with the ESP8266** 
 
 To start off, we want to know which LED to choose to blink. The corresponding IO index to the GPIO pins need to be known. Below are the corresponding IO index to the GPIO pins. In this guide, the GPIO12, GPIO13 and GPIO15 will be used to turn on and off the LED. Each of this GPIO pins controls different colour GPIO12 – GREEN, GPIO13 – BLUE and GPIO15 – RED.
 
@@ -55,7 +55,17 @@ Copy the codes and paste it on ESPlorer left panel.
      gpio.write(6, gpio.HIGH) -- set GPIO12 to high
 ![set high](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/set%20on%20LED.jpg)
 
-5.To turn on the blue LED, change the number to 7 to set the GPIO13. Replace with the code above with these one.   
+5.To adjust the brightness of the LED, the PWM command is issued: pwm.setup(pin, clock, duty) where pin is the index 1-12, clock is the pwm frequency 1-1000 and duty is the duty cycle 0-1023 (the lower the duty cycle the lower the brightness the higher it is the brighter it gets)   
+
+     pwm.setup(6, 100, 512) -- set pin index 6 as pwm output, frequency is 100Hz, duty cycle is half.
+     pwm.start(6) -- start pwm
+
+To stop the pwm and quit the pwm mode, issue the following commands:
+
+     pwm.stop(6) -- stop pwm for pin index 6
+     pwm.close(6) -- quit pwm for pin index 6
+
+6.To turn on the blue LED, change the number to 7 to set the GPIO13. Replace with the code above with these one.   
 **Note:** The blue LED at start-up is on but with a very faint light. So when setting it high the colour of the LED will have a combination of colour. The GPIO can be play around to get different LED colour.
 
 	gpio.mode(7, gpio.OUTPUT) -- set pin index 7 to GPIO mode
@@ -68,7 +78,7 @@ or number 8 for red LED
 	gpio.write(8, gpio.HIGH) -- set GPIO15 to high
 ![different LED](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/different%20LED.jpg)
 
-6.Instead of having to change the code to set it high or low every time. A better way is to use if else statement like this. Copy the following code and paste into ESPlorer then send it to the ESP8266. This code set the GPIO pin to high if it is low and vice versa. The pin number can be change as well if want other GPIO to be set.
+7.Instead of having to change the code to set it high or low every time. A better way is to use if else statement like this. Copy the following code and paste into ESPlorer then send it to the ESP8266. This code set the GPIO pin to high if it is low and vice versa. The pin number can be change as well if want other GPIO to be set.
 
 	pin = 6 -- assign 6 into variable pin   
 	gpio.mode(pin, gpio.OUTPUT) -- set pin index 6 to GPIO mode   
@@ -81,17 +91,17 @@ or number 8 for red LED
 	gpio.write(pin, led_state) -- set GPIO12 to low   
 	end -- end of statement
 
-7.To turn on and off the LED repeatedly the timer alarm is used. Start by clicking the open folder at the left and choosing the file ‘led_blink_lua.lua’ that is provided at the example folder.
+8.To turn on and off the LED repeatedly the timer alarm is used. Start by clicking the open folder at the left and choosing the file ‘led_blink_lua.lua’ that is provided at the example folder.
 ![import file](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/import%20file.jpg)
 
-8.Open the file and the codes will be loaded to the ESPlorer. Send to ESP and observe the blinking.
+9.Open the file and the codes will be loaded to the ESPlorer. Send to ESP and observe the blinking.
 ![imported file](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/imported%20file.jpg)
 
-9.The parameter of the timer is tmr.alarm(id, interval, repeat, function do()). To stop the timer alarm, use this command where 1 is the alarm id.
+10.The parameter of the timer is tmr.alarm(id, interval, repeat, function do()). To stop the timer alarm, use this command where 1 is the alarm id.
 
 	tmr.stop(1) -- stop timer alarm id 1
 
-10.To save the coding being done, ESPlorer can help save the file onto the ESP8266 flash memory so that it can be run for future purposes. This is done by clicking on the ‘Save to ESP’ button. The output is as shown if it is done successfully.
+11.To save the coding being done, ESPlorer can help save the file onto the ESP8266 flash memory so that it can be run for future purposes. This is done by clicking on the ‘Save to ESP’ button. The output is as shown if it is done successfully.
 ![save to esp](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/save%20to%20esp.jpg)
 
 ## Code to blink LED through webserver
