@@ -56,7 +56,7 @@ The gap in the middle is used for certain components design to give all of its p
 
 Jumper cables have pins that conveniently plug into the holes in a breadboard. They come in 3 types, based on whether the ends have pins (Male-Male) or pin plugs (Female-Female), or one of each (Male-Female). To make circuits on a breadboard, you are definitely going to need some Male-Male jumper cables, and Female-Male for connecting pins on the ESP8266 to the breadboard. You will also need either or both of Female-Male and Female-Female cables to connect your ESP8266 to the serial pins (or pin plugs) on your device. You can also use a Female-Female jumper cable in place of the jumper if your ESP-12 came without one, or on your USB-serial adapter if your device uses one to switch the voltage (see the next section). And of course, plugging a female and male end together can be used to make a longer cable of a different type, if you are short of one or the other.
 
-![Jumper cables](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/2379-00.jpg)
+![Jumper cables](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/cables-pic.jpg)
  
 ## USB-serial adapters
 
