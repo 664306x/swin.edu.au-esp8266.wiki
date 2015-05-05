@@ -18,7 +18,7 @@
 * Learn to identify corresponding IO index to GPIO pins using the table index
 * Learn to use ESPlorer IDE on loading samples code into the ESPlorer IDE and save working codes   
 
-At this stage you should know how to test the connectivity of the ESP8266 and send messages to the ESP8266 and get a respond. Cover on **Section 5 Communicating with the ESP8266** 
+At this stage you should be comfortable with  ESP8266 (section 5) and have flashed the device with the latest edition of the NodeMCU firmware (section 6 - Flashing the device). Cover on **Section 5 Communicating with the ESP8266 
 
 To start off, we want to know which LED to choose to blink. The corresponding IO index to the GPIO pins need to be known. Below are the corresponding IO index to the GPIO pins. In this guide, the GPIO12, GPIO13 and GPIO15 will be used to turn on and off the LED. Each of this GPIO pins controls different colour GPIO12 – GREEN, GPIO13 – BLUE and GPIO15 – RED.
 
