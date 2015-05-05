@@ -27,25 +27,25 @@ Strings, ("a string"). Using double or single quotes is fine, but end with the s
 
 | String Methods                                                                                   |   |
 |--------------------------------------------------------------------------------------------------|---|
-| string.upper(argument)  Returns a capitalized representation of the argument.                                                                     |   |
+| string.upper(argument) | Returns a capitalized representation of the argument.                                                                        |
 |                                             |   |
-| string.lower(argument)  Returns a lower case representation of the argument.                                                                             |   |
+| string.lower(argument) | Returns a lower case representation of the argument.                                                                                |
 |                                           |   |
-| string.gsub(mainString,findString,replaceString)   Returns a string by replacing occurrences of findString with replaceString.                                                |   |
+| string.gsub(mainString,findString,replaceString)  | Returns a string by replacing occurrences of findString with replaceString.                                                   |
 |                       |   |
-| string.strfind(mainString,findString,optionalStartIndex,optionalEndIndex)  Returns the start index and end index of the findString in the main string and nil if not found.                        |   |
+| string.strfind(mainString,findString,optionalStartIndex,optionalEndIndex)  | Returns the start index and end index of the findString in the main string and nil if not found.                          |
 |  |   |
-| string.reverse(arg)   Returns a string by reversing the characters of the passed string.                                                                                |   |
+| string.reverse(arg)  |  Returns a string by reversing the characters of the passed string.                                                                                  |
 |                             |   |
-| string.format(...)  Returns a formatted string.                                                                               |   |
+| string.format(...) |  Returns a formatted string.                                                                                 |
 |                                                                       |   |
-| string.char(arg) and string.byte(arg)  Returns internal numeric and character respresentations of input argument.                                                             |   |
+| string.char(arg) and string.byte(arg) | Returns internal numeric and character respresentations of input argument.                                                                |
 |                       |   |
-| string.len(arg)   Returns a length of the passed string.                                                                                  |   |
+| string.len(arg)  |  Returns a length of the passed string.                                                                                    |
 |                                                           |   |
-| string.rep(string, n))   Returns a string by repeating the same string n number times.                                                                             |   |
+| string.rep(string, n)) |  Returns a string by repeating the same string n number times.                                                                                |
 |                                  |   |
-| ..    Thus operator concatenates two strings.                                                                                             |   |
+| ..   | Thus operator concatenates two strings.                                                                                                |
 |                                                           |   |                       
 
 ### Boolean
