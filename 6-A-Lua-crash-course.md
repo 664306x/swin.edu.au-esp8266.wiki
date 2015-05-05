@@ -81,6 +81,18 @@ Lua garbage collector will free the memory up on its next pass.
 | <        | True if the value of left operand is less than the value of right operand.                |
 | >=       | True if the value of left operand is greater than or equal to the value of right operand. |
 | <=       | True if the value of left operand is less than or equal to the value of right operand.    |
+
+## If Statements
+`
+    if a == 1 then
+      ...logic...
+    elseif op == 2 then
+      ...logic...
+    else
+      ...logic...
+    end
+`
+
 ## Loops
 **While**  
 ```
