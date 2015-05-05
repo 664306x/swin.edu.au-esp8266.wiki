@@ -163,7 +163,7 @@ Copy the following code to the ESPlorer:
 5.From the ESPlorer IDE it can be seen that the device is accessing the webserver that has been created on the ESP8266.
 ![web access](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/web%20access.jpg)
 
-6.To make the ESP8266 be a web enabled LED, the webserver need to be adjusted to allow connected device to toggle the LED by using the following code. It is also provided in the examples codes.  
+6.To control the GPIO pin through the webserver on the ESP8266 use the following code. The option list is added to the webserver allowing the option to set the GPIO pin high or low.      
 **Note: Remember to replace the ‘SSID’ and ‘password’ to your own access point network connection.**
 
 	wifi.setmode(wifi.STATIONAP);
@@ -200,10 +200,10 @@ Copy the following code to the ESPlorer:
     end)
 	end)
 
-7.Test it in the same way at step 4. Open the web browser and use the ESP8266 ip address at the URL to access the webserver. This time the option of turning the LED on/off can be seen.
+7.Test it in the same way at step 4. Open the web browser and use the ESP8266 ip address at the URL to access the webserver. This time the option of setting the GPIO pin on/off can be seen.
 ![web toggle](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/web%20toggle.jpg)
 
-8.As you may notice from the previous section of the guide. After program the ESP8266 the code will disappear when disconnecting the ESP8266 unless you save the file. Here we will show you how to run the file even after the ESP8266 has been disconnected from the computer by saving it to the init.lua file. By saving to this file, the ESP8266 will boot up and run the code in the file.
+8.The program code for the ESP8266 on ESPlorer IDE can be saved to an init.file so when the ESP8266 is booted up, it will run the program directly from the init.file automatically.
 ![save to init](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/save%20to%20init.jpg)
 
 9.You can verify if the init.lua file is save to the ESP8266 by clicking on the reload button in the ESPlorer IDE.
