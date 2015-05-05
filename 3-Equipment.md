@@ -76,7 +76,7 @@ This is an example of an FTDI-based adapter. This particular device is from a ma
 
 -picture needed-
 
-This adapter uses a PL-2303HX chip, and was purchased cheaply on Ebay. It features pins to attach female ends of a jumper cable to. It doesn't have a switch for moving between 3.3V and 5V - instead it has 2 pins for each voltage. -I have this one but need to check that it actually provides 3.3V on the serial lines not 5V-.
+This adapter uses a PL-2303HX chip, and was purchased cheaply on Ebay. It features pins to attach female ends of a jumper cable to. It doesn't have a switch for moving between 3.3V and 5V - instead it has 2 pins for each voltage. Such a configuration might be useful if you want to sensors for your project that require 5 Volts.
 
 ## Power sources
 
