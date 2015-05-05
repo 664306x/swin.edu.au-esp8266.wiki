@@ -95,21 +95,21 @@ end
 
 ## Loops
 **While**  
-```
+```lua
 while(true)
 do
    print('Galileo!')
 end
 ```  
 **For**  
-```
+```lua
 for i=10,1,-1 
 do 
    print(i) 
 end
 ```  
 **Repeat**  
-```
+```lua
 math.randomseed(os.time()  
 a = 0  
 repeat  
@@ -121,36 +121,41 @@ until( a > 5 )
 Loops can be nested, and using the 'break' keyword, you can exit them early.
 ## Functions
 Lua function example  
-```
+```lua
 --[[ function returning the sum of two numbers --]]  
 function sum(num1, num2)  
    return num1+num2  
 end
 ```    
 A cool feature of Lua is the ability to assign functions to variables, and then pass them as arguments.    
-```
-function multiply(num1,num2)  
+```lua
+function multiply(num1,num2,fun)  
    a =0  
    for i=num2,1,-1   
    do    
-      a = a + sum(num1,num1)  
+      a = a + fun(num1,num1)  
    end  
    return a
 end
 ```  
+And then calling,  
+```lua
+func = sum()
+a = multiply(2,2,func)
+```
 ## Tables (Lists, Dictionaries, Modules, Objects ...etc)
 A table is a collection of objects (of any type). As such it can be used for something as simple as a array or list, to more advanced collections like a dictionary/hashmap. It is also the way OOP like coding is implemented in LUA.
 
 Declaration syntax is   
-```
+```lua
 name = {object1,object2}.
 ```   
 Tables can also contain a mix of types, but not nil. For example;     
-```
+```lua
 table1 = {100,"one hundred",false}
 ```    
 alternatively, you can also name the index thus making it act like a dictionary/hashtable or object class (see OOP section for more info).   
-```
+```lua
 table1 = {}  
 table1[1]= "esp"
 table1["two"] = "8266"  
@@ -172,7 +177,7 @@ print(table1[1],table1["two"] )
 | Sorts the table based on optional comparator argument.                                        |   | 
 
 ##Modules
-```
+```lua
 local speech =  {}
 function speech.happy(a)
    print(a.."is the best, I love"..a)
