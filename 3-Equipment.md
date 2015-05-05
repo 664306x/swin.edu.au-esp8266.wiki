@@ -56,8 +56,12 @@ The gap in the middle is used for certain components design to give all of its p
 - Example photo of a breadboard
 - Inner layout of a breadboard
 
-## Jumper Cables (jumper cables - m-m, m-f, f-f)
+## Jumper Cables
 
+Jumper cables have pins that conveniently plug into the holes in a breadboard. They come in 3 types, based on whether the ends have pins (Male-Male) or pin plugs (Female-Female), or one of each (Male-Female). To make circuits on a breadboard, you are definitely going to need some Male-Male jumper cables, and Female-Male for connecting pins on the ESP8266 to the breadboard. You will also need either or both of Female-Male and Female-Female cables to connect your ESP8266 to the serial pins (or pin plugs) on your device. You can also use a Female-Female jumper cable in place of the jumper if your ESP-12 came without one, or on your USB-serial adapter if your device uses one to switch the voltage (see the next section). And of course, plugging a female and male end together can be used to make a longer cable of a different type, if you are short of one or the other.
+
+
+ 
 ## USB-serial adapters
 
 USB to serial adapters will plug into a USB port on your PC, and provide input and output to a serial device, and connections to power and ground using a set of pins (or pin plugs) on the other side. Connection from the device to the USB port on your computer is generally through a USB-micro USB cable, which is the same cable you will find for connecting and charging practically every recent Android phone (see a picture of a cable sold by [Adafruit](http://www.adafruit.com/products/2379) below). This USB-micro USB cable may or not be included with the adapter. Like all PC devices, the adapter will need a driver to work, and these are typically provided online by the manufacturer for Windows and Apple computers. For major distributions of Linux such as Ubuntu or Fedora with a recent kernel, they are probably already installed.
@@ -76,7 +80,7 @@ This is an example of an FTDI-based adapter. This particular device is from a ma
 
 -picture needed-
 
-This adapter uses a PL-2303HX chip, and was purchased cheaply on Ebay. It features pins to attach female ends of a jumper cable to. It doesn't have a switch for moving between 3.3V and 5V - instead it has 2 pins for each voltage. Such a configuration might be useful if you want to use sensors for your project that require 5 Volts - you can run the sensor using the 5V out and the ESP8266 using the 3.3V out at the same time.
+This adapter uses a PL-2303HX chip, and was purchased cheaply on Ebay. It features pins to attach female ends of a jumper cable to. It doesn't have a switch for moving between 3.3V and 5V - instead it has 2 pins for each voltage. Such a configuration might be useful if you want to use sensors for your project that require 5 Volts - you can run the sensor using the 5V out and the ESP8266 using the 3.3V out at the same time. However, this won't be necessary for any of the example projects in this guide.
 
 ## Power sources
 
