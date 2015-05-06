@@ -29,7 +29,7 @@ _Note: May need administrative privileges in order to install drivers_
 1. Run ‘CMD_v2.12.00_WHQL_Certified.exe’..  
 2. Choose ‘Extract’ and continue till the installation is finished.  
 3. If installation was successful, green check marks should be shown and USB serial port should be ready to use when the FTDI is connected to a computers USB port.  
-![ftdidriversuccess](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/wiringToPc/ftdi%20installation%20complete%201.png)  
+![ftdidriversuccess](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/wiringToPc/ftdi%20installation%20complete%201.jpg)  
 4. The FTDI drivers have been successfully installed and can be used to communication with the ESP8266 using a terminal. 
 
 **Standard USB to serial and Voltage Regulator** 
