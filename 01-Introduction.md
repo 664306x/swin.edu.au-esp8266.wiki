@@ -16,15 +16,15 @@ This guide is an attempt to bridge the current knowledge gap surrounding the ESP
 
 We've assumed the following background for users of this guide:
 
-####Programming background
+**Programming background**
 
 You can perform basic tasks in a programming language (any language): from being able to write a 'Hello World' program to using loops, control statements and functions or methods. This will be sufficient background for learning Lua using the guide.
 
-####Networking background
+**Networking background**
 
 You have a basic understanding of how networking takes place, with enough knowledge to be able to successfully configure a device with a manual IP address.
 
-####Electronics background
+**Electronics background**
 
 You've never built a circuit yourself before - no prior experience needed.
 
@@ -74,7 +74,7 @@ We'll make a device that can sense presence in a running shower. A state machine
 
 Our final project will take a sneak peek at the frontier of Internet of Things applications. This will feature a game where several ESP8266 devices all act as one server and each instance must be hunted for and discovered within a geographical area. The game will make use of a Javascript cookie to track the level of completion of the participants.
 
-**Learning Outcomes
+**Learning Outcomes**
 - Run the ESP8266 as a Wi-Fi Access Point (AP) and basic web server
 - Upload files other than Lua scripts onto the device
 - Learn how to pre-compile Lua scripts, to reduce their size on the device and to improve performance
