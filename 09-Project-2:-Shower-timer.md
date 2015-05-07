@@ -103,12 +103,8 @@ Do this in esplorer;
     1. Select file -> open from disk
     2. Select the init.lua file
     3. Click "Save as Init" button.
-2. Compile config.lua, setup.lua and shower_simple.lua (your application) to the ESP via serial and Esplorer. Do this by issuing the node.compile(filename) command, for example;
-```lua
-node.compile("shower_simple.lua")
-```
-
-Or in esplorer;  
+2. Compile config.lua, setup.lua and shower_simple.lua (your application) to the ESP via serial and Esplorer. 
+Do this in esplorer; 
     1. Select file -> open from disk
     2. Select the .lua file
     3. Click "Save&Compile" button.
