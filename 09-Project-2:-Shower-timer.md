@@ -27,5 +27,40 @@ _if you are already familiar with the concept of a state machine, feel free to s
 
 Using a state machine helps in designing our ESP8266 projects that use 1 to many sensors, as we can more easily keep track of all the different situations the setup might find itself in.
 
-_<shower timer project state machine image goes here>_ (todo)
+_shower timer project state machine image goes here_ (todo)
+
+# Framework
+
+In order to save time when coding applications on the NodeMCU framework, Andy Gelme has developed a framework which this project has used. We encourage reuse of this framework in other applications. Andy's github can be found at,
+- https://github.com/geekscape/
+
+## Init.lua
+NodeMCU will look for this file and run it on boot. This file cannot be compiled. Essentially you will use this file to referece your code and call a "start" function in your application. 
+```lua
+app = require("shower_simple")
+config = require("config")
+require("setup").start()
+```
+_Shower projects init.lua file_  
+the setup.lua section will expain why our application is called indirectly through setup when using this framework.
+
+## Config.lua
+```lua
+local module = {}
+
+module.SSID = {}
+module.SSID["name5ghz"] = "password"
+module.SSID["name2.4ghz"] = "password"
+
+module.HOST = "10.1.1.1"
+module.PORT = 4000
+
+return module
+```  
+_Shower projects config.lua file_  
+the config.lua file seperates out these variables that we are likely to be changing frequently. Here you can crate a SSID and password list, and specify any other config variables you might need such as port. The application will try to connect to each SSID from the top down, stopping after the first success.
+
+## Setup.lua
+
+
 
