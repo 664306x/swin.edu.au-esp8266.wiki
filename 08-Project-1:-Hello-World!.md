@@ -90,9 +90,10 @@ Copy the codes and paste it on ESPlorer left panel.
 At this point you should be able to send command to the ESP8266 to control the GPIO to turn LED on/off. Cover at **Section 7 Project 1: Hello World! code to blink LED**.
 
 1.There are 3 Wi-Fi mode that can be set on the ESP8266, wifi.STATION, wifi.SOFTAP, and wifi.STATIONAP. In this section we are going to cover on all 3 modes.   
-wifi.STATION is to connect to the access point mainly to gain internet access.   
-wifi.SOFTAP is broadcasting its own access point and create a local area network when a device connect to it.   
-wifi.STATIONAP is a combination of both wifi.STATION and wifi.SOFTAP mode.
+
+* wifi.STATION acts as a client is to connect to the access point mainly to gain internet access.   
+* wifi.SOFTAP is broadcasting its own access point and create a local area network when a device connect to it.   
+* wifi.STATIONAP is a combination of both wifi.STATION and wifi.SOFTAP mode.
 
 Depending on what you want to achieve, the following ways on how to setup the mode are as follow.  
 **Note: Replace the ‘SSID’ and ‘password’ to your own access point network connection.**
