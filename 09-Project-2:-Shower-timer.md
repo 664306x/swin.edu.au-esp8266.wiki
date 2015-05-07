@@ -35,14 +35,15 @@ In order to save time when coding applications on the NodeMCU framework, Andy Ge
 - https://github.com/geekscape/
 
 ## Init.lua
-NodeMCU will look for this file and run it on boot. This file cannot be compiled. Essentially you will use this file to referece your code and call a "start" function in your application. 
+NodeMCU will look for this file and run it on boot. This file cannot be compiled. Essentially you will use this file to reference your code and call a "start" function in your application. 
 ```lua
 app = require("shower_simple")
 config = require("config")
 require("setup").start()
 ```
-_Shower projects init.lua file_  
-the setup.lua section will expain why our application is called indirectly through setup when using this framework.
+_Shower projects init.lua file_
+
+The setup.lua section will explain why our application is called indirectly through setup when using this framework.
 
 ## Config.lua
 ```lua
@@ -57,10 +58,61 @@ module.PORT = 4000
 
 return module
 ```  
-_Shower projects config.lua file_  
-the config.lua file seperates out these variables that we are likely to be changing frequently. Here you can crate a SSID and password list, and specify any other config variables you might need such as port. The application will try to connect to each SSID from the top down, stopping after the first success.
+_Shower projects config.lua file_
+
+The config.lua file separates out these variables that we are likely to be changing frequently. Here you can crate a SSID and password list, and specify any other config variables you might need such as port. The application will try to connect to each SSID from the top down, stopping after the first success.
 
 ## Setup.lua
+```lua
+local module = {}
 
+local function wifi_wait_ip()
+  if wifi.sta.getip() then
+    tmr.stop(1)
+--  print("wifi ready: " .. wifi.sta.getip())
+    app.start()
+  end
+end
 
+local function wifi_start(aps)
+  for key,value in pairs(aps) do
+    if config.SSID and config.SSID[key] then
+--    print("wifi AP: " .. key .. ": " .. value)
+      wifi.sta.config(key, config.SSID[key])
+      wifi.sta.connect()
+      config.SSID = nil  -- more secure and save memory
+      tmr.alarm(1, 2500, 1, wifi_wait_ip)
+    end
+  end
+end
+
+function module.start()
+  wifi.setmode(wifi.STATION);
+  wifi.sta.getap(wifi_start)
+end
+
+return module
+```
+_Shower projects setup.lua file_
+
+setup.lau handles the non application specific tasks of setting the wifi mode and connecting to a wifi and/or opening up to incoming connections. A connection is established by calling the nodeMCU function 'wifi.sta.getap', then passing the list of access points to the 'wifi_start' function until something from the config file matches. After connection is established we call the start method of our application in the 'wifi_wait_ip()' function.
+
+## Using the Framework
+1. Upload the init.lua file to the ESP8266 via serial and Esplorer.
+Do this in esplorer;
+    1. Select file -> open from disk
+    2. Select the .lua file
+    3. Click "Save as Init" button.
+2. Compile config.lua, setup.lua and shower_simple.lua (your application) to the ESP via serial and Esplorer. Do this by issuing the node.compile(filename) command, for example;
+```lua
+node.compile("shower_simple.lua")
+```
+
+Or in esplorer;
+    1. Select file -> open from disk
+    2. Select the .lua file
+    3. Click "Save&Compile" button.
+3. When the ESP8266 is powered or reset, the init.lua will run and subsequently join the access point and boot shower_simple by running its start() function.
+
+# Digital Sensors
 
