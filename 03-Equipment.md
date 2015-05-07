@@ -74,7 +74,7 @@ This is a USB-Serial adapter from an Australian company called [Freetronics](htt
 
 This is an example of an FTDI-based adapter. This particular device is from a manufacturer called [Tinysine](http://www.tinyosshop.com/index.php?route=product/product&product_id=600), but there are innumerable other adapters based on this chip. Switching between 3.3V and 5V on this device is done by moving the jumper onto the pin nearest the desired voltage marking (the middle pin is always connected). This device also features female connections for connecting the jumper cables.
 
-![A PL2303-HX based USB to serial adapter](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/2379-00.jpg)
+![A PL2303-HX based USB to serial adapter](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/P1000981.JPG)
 
 This adapter uses a PL-2303HX chip, and was purchased cheaply on Ebay. It features pins to attach female ends of a jumper cable to. It doesn't have a switch for moving between 3.3V and 5V - instead it has 2 pins for each voltage. Such a configuration might be useful if you want to use sensors for your project that require 5 Volts - you can run the sensor using the 5V out and the ESP8266 using the 3.3V out at the same time. However, this won't be necessary for any of the example projects in this guide.
 
