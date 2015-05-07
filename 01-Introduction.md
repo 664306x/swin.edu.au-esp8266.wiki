@@ -65,8 +65,9 @@ We'll make a device that can sense presence in a running shower. A state machine
 
 **Learning Outcomes**
 - Address GPIO pins for in and out.
-- Run a state machine (more advanced code).
-- Use sensors with the ESP8266.
+- Write applications for ESP8266 using skeleton code.
+- Run a state machine.
+- Use digital sensors with the ESP8266.
 - Write to an external server on the internet.
 
 ### Project 3: ESP8266 Web Hunt Game
