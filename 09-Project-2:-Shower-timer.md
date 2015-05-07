@@ -132,10 +132,11 @@ The shower project makes use of the following electronic components;
 
 ## Assembly
 _refer to the images for assistance, the step is labeled to correspond to a #tag_
-1. Run the male to male dupont cable from the + battery pack on the ESP8266_12 to a channel on the breadboard (#1). This is done to get at the 4.5v output from the battery, avoiding the voltage regulator in the ESP8266_12 and thus creating a 4.5v channel on the breadboard.
-2. Connect a female to male DuPont cable from ESP8266_012 ground to a channel on the breadboard. (#2)
-3. Connect a female to male DuPont from the + pin on the IR sensor to the 4.5V power channel of the breadboard. (#3)
-4. Connect a female to male DuPont cable from the ground pin on the IR sensor to the ground channel on the breadboard. (#4)
-5. Connect a female to female DuPont cable from the out pin on the IR sensor to the GPIO2. (#4)
+
+1. Run the male to male dupont cable from the + battery pack on the ESP8266_12 to a channel on the breadboard (1). This is done to get at the 4.5v output from the battery, avoiding the voltage regulator in the ESP8266_12 and thus creating a 4.5v channel on the breadboard.
+2. Connect a female to male DuPont cable from ESP8266_012 ground to a channel on the breadboard. (2)
+3. Connect a female to male DuPont from the + pin on the IR sensor to the 4.5V power channel of the breadboard. (3)
+4. Connect a female to male DuPont cable from the ground pin on the IR sensor to the ground channel on the breadboard. (4)
+5. Connect a female to female DuPont cable from the out pin on the IR sensor to the GPIO2. (5)
 
 
