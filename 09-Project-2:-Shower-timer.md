@@ -110,5 +110,32 @@ Do this in esplorer;
     3. Click "Save&Compile" button.
 3. When the ESP8266 is powered or reset, the init.lua will run and subsequently join the access point and boot shower_simple by running its start() function.
 
-# Digital Sensors
+# Circuitry and Assembling the Shower Project 
+
+## Required Components
+The shower project makes use of the following electronic components;
+- ESP8266_012 full evaluation board. The project is compatible with any version of the ESP8266 that gives at access to at least 4 GPIO pins. **This means the project is not compatible with the ESP8266_01.**
+- Breadboard (refer to section 3: equipment, for a description of what one is and how to use it)
+- x12 female to male DuPont cables.
+- x1 male to male DuPont cable.
+- x2 female to female DuPont cables.
+- x3 AA batteries.
+- Microphone sensor module
+    - Simply put, when the microphone hears sound levels over a threshold, the out pin goes high.
+    - http://tronixlabs.com/breakout-boards/microphone/microphone-sensor-module/
+- Passive infra red motion detector
+    - Simply put, when motion occurs inside the sensors field of vision, the out pin goes high.
+    - http://tronixlabs.com/sensors/motion/adjustable-pir-passive-infra-red-motion-detector-module-hcsr501/
+- A button
+    - http://tronixlabs.com/components/buttons/mini-push-button-tactile-switch-20-pack/
+- A small speaker (such as found inside old computers...)
+
+## Assembly
+_refer to the images for assistance, the step is labeled to correspond to a #tag_
+1. Run the male to male dupont cable from the + battery pack on the ESP8266_12 to a channel on the breadboard (#1). This is done to get at the 4.5v output from the battery, avoiding the voltage regulator in the ESP8266_12 and thus creating a 4.5v channel on the breadboard.
+2. Connect a female to male DuPont cable from ESP8266_012 ground to a channel on the breadboard. (#2)
+3. Connect a female to male DuPont from the + pin on the IR sensor to the 4.5V power channel of the breadboard. (#3)
+4. Connect a female to male DuPont cable from the ground pin on the IR sensor to the ground channel on the breadboard. (#4)
+5. Connect a female to female DuPont cable from the out pin on the IR sensor to the GPIO2. (#4)
+
 
