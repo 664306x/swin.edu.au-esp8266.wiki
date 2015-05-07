@@ -18,8 +18,6 @@ __ESP8266-1 flash mode__
 __ESP8266-12 flash mode__   
 ![esp826612photoflashpins](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/esp8266%20picture%20jumper%20highlighted.jpg)   
 
-##Flashing using pyserial (Windows/Linux)
-
 ##Flashing using the NodeMCU Windows GUI 
 
 ###Objective:
@@ -48,7 +46,7 @@ The following are the additional tools that will be needed:
 5.When successfully flashed, a green check-mark will appear at the bottom left corner. The GPIO0 pin should now be disconnected from GND. (jumper on the GPIO0 and GND should now be removed).  
 ![nodemcuFlasherComplete](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/nodemcu%20windows%20flasher%20flashing%20complete.png)  
 
-6.To test if the firmware is working, open the ESPlorer with the ESP8266 connected to the computer and click on the ‘open’ button. (Make sure the GPIO0 is not stiil connected to to the GND).
+6.To test if the firmware is working, open the ESPlorer with the ESP8266 connected to the computer and click on the ‘open’ button. (Make sure the GPIO0 is not still connected to to the GND).
 ![esploreropenhighlighted](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/esplorer%20click%20open%20highlighted.png)
 **Note:** A glitch might occur that look like this. It can be ignored but can be fixed by clicking on the ‘close’ button and on the ‘open’ button again.  
 ![esplorerGlitchmay](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/esplorer%20an%20error%20might%20occur.png)   
