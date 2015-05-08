@@ -44,21 +44,17 @@ To start off, we want to know which index to use. NodeMCU needs the correspondin
 2.To turn on/off the LED on the breadboard, the GPIO0 needs to be set to output mode, and then set to high to turn on and low to turn off. The corresponding IO index to the GPIO0 is pin 3 from the table.  
 The code is as follows:
 
-	gpio.mode(3, gpio.OUTPUT) -- set GPIO0 to output mode
-	gpio.write(3, gpio.HIGH) -- set GPIO0 to high
+    gpio.mode(3, gpio.OUTPUT) -- set GPIO0 to output mode
+    gpio.write(3, gpio.HIGH) -- set GPIO0 to high
 
-Copy the codes and paste it on ESPlorer left panel.
-![on LED](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/on%20LED.jpg)
+Try this code out by copying and pasting it to one of the snippets in ESPlorer.
 
 3.Send the commands to the ESP8266 by clicking the ‘Send to ESP’ button. The LED will turn on.
-![off LED](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/off%20LED.jpg)
-
 
 4.In order to turn it back off, change the code to ‘gpio.HIGH’.
 
-     gpio.mode(3, gpio.OUTPUT) -- set pin index 6 to GPIO mode
-     gpio.write(3, gpio.HIGH) -- set GPIO0 to low
-![set high](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/set%20on%20LED.jpg)
+     gpio.mode(3, gpio.OUTPUT) -- set pin index 3 to GPIO mode
+     gpio.write(3, gpio.HIGH) -- set GPIO0 to high
 
 8.To turn on and off the LED repeatedly the timer alarm is used. Start by clicking the open folder at the left and choosing the file ‘led_blink_lua.lua’ that is provided at the example folder.
 ![import file](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/import%20file.jpg)
