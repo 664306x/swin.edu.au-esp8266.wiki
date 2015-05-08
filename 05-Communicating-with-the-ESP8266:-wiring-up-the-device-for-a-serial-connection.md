@@ -19,12 +19,14 @@ Most ESP8266 from manufacture, the firmware is usually AT firmware so this secti
 * A 3.3V capable Serial-USB adapter
 * Micro USB to USB cable
 * A breadboard
+* ESPlorer IDE
 
 ####For ESP8266-12 Full evaluation board
 * A Computer
 * 4 x Female-Male DuPont jumper wires
 * A 3.3V capable Serial-USB adapter
 * Micro USB to USB cable
+* ESPlorer IDE
 
 **Drivers**  
 By default, certain Serial-USB adapters like the FTDI-based adapter need driver to work, the computer needs to instal the driver manually. The way on installing the driver is shown and basically is the same for the other Serial-USB adapters that may need their own driver receptively.   
