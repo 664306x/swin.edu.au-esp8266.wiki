@@ -74,7 +74,7 @@ _Note RxD to RxD and TxD to TxD!! this is due to mislabeling on the evaluation b
 
 **Additionally** the CH_PD pin needs to be high. This should be achieved by connecting it to Vcc or to be on the safe side, connecting to Vcc via a resistor.
 
-![wiring ESP8266-1](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/wiringToPc/esp8266%20wiring.png)
+![wiring ESP8266-1](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/wiringToPc/ESP8266_1-Wiring.jpg)
 
 After ESP8266 and serial to USB device are connected, it is time to test the connection. By default most the ESP8266 firmware comes with the AT firmware which can be tested on the ESPlorer.  
 
