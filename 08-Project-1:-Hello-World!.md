@@ -41,7 +41,6 @@ To start off, we want to know which index to use. NodeMCU needs the correspondin
 |    6     |    GPIO12	 |          |              |
 
 1.Start by opening the ESPlorer with the ESP8266 connected to the computer and click on the ‘open’ port button.
-![open port](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/esplorer%20open%20port.jpg)
 
 2.To turn on/off the LED on the breadboard, the GPIO0 needs to be set to output mode, and then set to high to turn on and low to turn off. The corresponding IO index to the GPIO0 is pin 3 from the table.  
 The code is as follows:
@@ -74,10 +73,7 @@ Try this code out by copying and pasting it to one of the snippets in ESPlorer.
 
 10.The parameter of the timer is tmr.alarm(id, interval, repeat, function do()). To stop the timer alarm, use this command where 1 is the alarm id.
 
-	tmr.stop(1) -- stop timer alarm id 1
-
-11.To save the coding being done, ESPlorer can help save the file onto the ESP8266 flash memory so that it can be run for future purposes. This is done by clicking on the ‘Save to ESP’ button. The output is as shown if it is done successfully.
-![save to esp](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/save%20to%20esp.jpg)
+	tmr.stop(0) -- stop timer alarm id 0
 
 ## Code to blink LED through webserver
 
@@ -89,49 +85,49 @@ Try this code out by copying and pasting it to one of the snippets in ESPlorer.
 * Control the GPIO pin on ESP8266 from the webserver
 * Run program once ESP8266 boot up
 
-At this point you should be able to send command to the ESP8266 to control the GPIO to turn LED on/off. Cover at **Section 7 Project 1: Hello World! code to blink LED**.
+It's time to get connected.
 
 1.There are 3 Wi-Fi mode that can be set on the ESP8266, wifi.STATION, wifi.SOFTAP, and wifi.STATIONAP. In this section we are going to cover on all 3 modes.   
 
-* wifi.STATION acts as a client is to connect to the access point mainly to gain internet access.   
-* wifi.SOFTAP is broadcasting its own access point and create a local area network when a device connect to it.   
-* wifi.STATIONAP is a combination of both wifi.STATION and wifi.SOFTAP mode.
+* wifi.STATION acts as a wireless client and is used to connect to a wireless Access Point (AP).
+* wifi.SOFTAP acts as an Access Point - the ESP8266 will broadcast an SSID, and other wireless devices will be able to connect to it.
+* wifi.STATIONAP is when the ESP8266 functions in both of the previous modes at once, acting as both a wireless access point and as a client on an existing network.
 
-Depending on what you want to achieve, the following ways on how to setup the mode are as follow.  
+The following examples show how to set the mode for the ESP8266:  
 **Note: Replace the ‘SSID’ and ‘password’ to your own access point network connection.**
 
-Set STATION mode:   
+Set STATION mode:
 
-	wifi.setmode(wifi.STATION) -- set mode as station 
-	wifi.sta.config("SSID","password") -- configure network credential to connect to access point network
+    wifi.sta.config("SSID","password") -- set credentials to connect to the existing network
+    wifi.setmode(wifi.STATION) -- connect as a wireless client
 
 Set SOFTAP mode:   
 
-	wifi.setmode(wifi.SOFTAP) -- set mode as access point
-	wifi.ap.config({ssid= "ESP_TEST", pwd="123456789"}) -- configure own SSID as ‘ESP_TEST’ and password of ‘123456789’
-	
+    wifi.ap.config({ssid= "ESP_TEST", pwd="123456789"}) -- configure own SSID as ‘ESP_TEST’ and password as ‘123456789’
+    wifi.setmode(wifi.SOFTAP) -- set mode as access point
+
 Set STATIONAP mode:   
 
-	wifi.setmode(wifi. STATIONAP) -- set mode to station access point
-	wifi.sta.config("SSID","password") -- configure network credential to connect to access point network
-	wifi.ap.config({ssid= "ESP_TEST", pwd="123456789"}) -- configure own SSID as ‘ESP_TEST’ and password of ‘123456789’
+    wifi.sta.config("SSID","password") -- configure network credential to connect to access point network
+    wifi.ap.config({ssid= "ESP_TEST", pwd="123456789"}) -- configure own SSID as ‘ESP_TEST’ and password of ‘123456789’
+    wifi.setmode(wifi. STATIONAP) -- set mode to station access point
 
 To determine what mode you are in, mode 1 - STATION, mode 2 - SOFTAP, mode 3 - STATIONAP.  
 Use this command:   
 	
-	print(wifi.getmode())
+    print(wifi.getmode())
 
-2.To check if the ESP8266 is connected to the access point. The ip address, subnet mask, and gateway ip address will be shown using the following command. Some useful commands can also be found at the ESPlorer right panel at the bottom.   
+2.To check if the ESP8266 is connected to the access point. The ip address, subnet mask, and gateway ip address will be shown using the following command. Some useful commands can also be found at the ESPlorer right panel at the bottom.
+   
 If in STATION mode:
 
-	print(wifi.sta.getip()) -- show ip address that have been assign to the device
+    print(wifi.sta.getip()) -- show the IP address that has been assigned to the device
 
 If in SOFTAP mode:
 
-	print(wifi.ap.getip()) -- show ip address that have been assign to the device
-![check IP address](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/check%20ip%20address.jpg)
+    print(wifi.ap.getip()) -- show the IP address that has been assigned to the device
 
-3.Once verified that the ip address is assigned to the ESP8266. A simple http webserver can be created on the ESP8266 and host to any device connected to it.
+3.Once verified that the IP address is assigned to the ESP8266. A simple http webserver can be created on the ESP8266 and host to any device connected to it.
 Copy the following code to the ESPlorer:
 
 	srv=net.createServer(net.TCP)
@@ -144,10 +140,8 @@ Copy the following code to the ESPlorer:
 	end)
 
 4.To test if the webserver is working, open a web browser and type the ip address of the ESP8266 assigned to it on the URL. Go to step 2 to verify the ip address. If using the SOFTAP mode, make sure the device you want to check the webserver is connected to the ESP8266 broadcast SSID.
-![simple http](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/simple%20http.jpg)
 
 5.From the ESPlorer IDE it can be seen that the device is accessing the webserver that has been created on the ESP8266.
-![web access](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/web%20access.jpg)
 
 6.To control the GPIO pin through the webserver on the ESP8266 use the following code. The option list is added to the webserver allowing the option to set the GPIO pin high or low.      
 **Note: Remember to replace the ‘SSID’ and ‘password’ to your own access point network connection.**
