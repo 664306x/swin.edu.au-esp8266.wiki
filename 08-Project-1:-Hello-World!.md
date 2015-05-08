@@ -1,14 +1,10 @@
 ###Technologies, Tools, and Resources used:
-* NodeMCU firmware
-* ESPlorer IDE
-* ESP-01, or the ESP8266-12 Full evaluation board
+* An ESP-01 or the ESP8266-12 Full evaluation board, flashed with NodeMCU
 * A 3.3V capable Serial-USB adapter
-* 4 x Male to Female jumper cables
+* Jumper cables
 * A breadboard
 * An LED
 * A resistor to correct the voltage to the LED
-
-## Code to blink LED
 
 ###Objectives:   
 
