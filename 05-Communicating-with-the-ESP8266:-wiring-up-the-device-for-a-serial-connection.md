@@ -2,6 +2,7 @@
 * Supply power to an ESP8266 chip via USB
 * Achieve serial communication between ESP8266 and computer 
 * Verifying connection is setup correctly
+* Use and get familiar with the ESPlorer IDE
 
 The section will show how the wiring of the ESP8266 device to a computer is done. This is required in order to:
 - flash new firmware
