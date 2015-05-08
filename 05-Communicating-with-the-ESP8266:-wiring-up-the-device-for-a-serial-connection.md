@@ -30,7 +30,7 @@ Most ESP8266 from manufacture, the firmware is usually AT firmware so this secti
 By default, certain Serial-USB adapters like the FTDI-based adapter need driver to work, the computer needs to instal the driver manually. The way on installing the driver is shown and basically is the same for the other Serial-USB adapters that may need their own driver receptively.   
 
 You may find the driver for FTDI-based adapter at:
-http://www.ftdichip.com/Drivers/D2XX.htm
+http://www.ftdichip.com/Drivers/D2XX.htm   
 **Note: May need administrative privileges in order to install drivers**   
 1. Run ‘CMD_v2.12.00_WHQL_Certified.exe’   
 2. Choose ‘Extract’ and continue till the installation is finished.  
@@ -68,6 +68,7 @@ The connection setup between the ESP8266-12 and the 3.3V capable Serial-USB adap
 | TxD        | RxD                 | Enable communications to receive and transmit data |
 | GND        | GND                 | Common ground zero voltage reference for all pins  |
 | VCC        | VCC 3.3V            | Power supply                                       |
+| CH_PD      | VCC 3.3V            | To enable the chip                                 |
 
 **Additionally** the CH_PD pin needs to be high. This should be achieved by connecting it to Vcc or to be on the safe side, connecting to Vcc via a resistor.
 
