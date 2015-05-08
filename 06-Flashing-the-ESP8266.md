@@ -13,7 +13,7 @@ The following are the additional tools that will be needed to enter flash mode:
 ![jumper](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/jumper.jpg)
 
 __ESP8266-1 flash mode__   
-![esp8266-1 flash wiring](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/wiringToPc/esp8266%20wiring.png)   
+![esp8266-1 flash wiring](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/wiringToPc/ESP8266_1-Flash%20mode.jpg)   
 
 __ESP8266-12 flash mode__   
 ![esp826612photoflashpins](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/esp8266%20picture%20jumper%20highlighted.jpg)   
