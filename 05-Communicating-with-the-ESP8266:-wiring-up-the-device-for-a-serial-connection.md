@@ -1,46 +1,42 @@
-The section will show how the wiring of the ESP8266 device to a computer is done. This is required in order to;
+###Objective:
+* Supply power to an ESP8266 chip via USB
+* Achieve serial communication between ESP8266 and computer 
+* Verifying connection is setup correctly
+
+The section will show how the wiring of the ESP8266 device to a computer is done. This is required in order to:
 - flash new firmware
 - upload code
 - power the chip when not using a battery (useful during prototype/design stage)
 - helps with debugging
 
-It will also cover how to test if the wiring is done correctly for AT firmware as it is the most common default firmware for the ESP8266 from manufacturers. The general idea is however easily applied to any firmware.
+Most ESP8266 from manufacture, the firmware is usually AT firmware so this section will cover how to test if the connection is done correctly by issuing an AT command.   
 
-### Outcomes
-- Supply power to an ESP8266 chip via USB.
-- Achieve serial communication between an ESP8266 and a Windows PC.
-- Issue a command on the ESP8266.
+###Technologies, Tools, and Resources used:
 
-## Example USB to Serial Devices
-**FTDI Basic Breakout 5v/3.3v Micro USB**
-![ftdi breakout](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/wiringToPc/ftdi%20basic%20breakout%205v%203.3v%20micro%20usb%20serial.jpg)  
-The FTDI is a micro USB to serial converter that enables communication with the ESP8266 (or any serial device) over Universal Asynchronous Receiver/Transmitter (UART). The FTDI will be detected as a serial device if the drivers are installed. As there is a 3.3V and 5V switch regulator to supply the power, it is compatible with the the ESP8266 that requires 3.3V.  
-**Note: apply the jumper on the 3.3V side.**  
-![ftdijumper](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/wiringToPc/ftdi%20where%20to%20put%20voltage%20jumper.png)
+####For ESP8266-1
+* A Computer
+* 7 x Female-Male DuPont jumper wires
+* A 3.3V capable Serial-USB adapter
+* Micro USB to USB cable
+* A breadboard
 
-**Where can I get one?**  
-These are cheap and plentiful on Ebay (usually from Hong Kong) for under $3. Alternatively they can be sourced in Australia for a small premium ($9) from the link below  
-http://tronixlabs.com/usb-serial/ftdi-basic-breakout-5v-3-3v-micro-usb/
+####For ESP8266-12 Full evaluation board
+* A Computer
+* 4 x Female-Male DuPont jumper wires
+* A 3.3V capable Serial-USB adapter
+* Micro USB to USB cable
 
 **Drivers**  
-By default, windows does not have FTDI drivers installed. You may find them at,  
-http://www.ftdichip.com/FTDrivers.htm  
-_Note: May need administrative privileges in order to install drivers_   
-1. Run ‘CMD_v2.12.00_WHQL_Certified.exe’..  
+By default, certain Serial-USB adapters like the FTDI-based adapter need driver to work, the computer needs to instal the driver manually. The way on installing the driver is shown and basically is the same for the other Serial-USB adapters that may need their own driver receptively.   
+
+You may find the driver for FTDI-based adapter at:
+http://www.ftdichip.com/Drivers/D2XX.htm
+**Note: May need administrative privileges in order to install drivers**   
+1. Run ‘CMD_v2.12.00_WHQL_Certified.exe’   
 2. Choose ‘Extract’ and continue till the installation is finished.  
 3. If installation was successful, green check marks should be shown and USB serial port should be ready to use when the FTDI is connected to a computers USB port.  
 ![ftdidriversuccess](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/wiringToPc/ftdi%20installation%20complete%201.jpg)  
 4. The FTDI drivers have been successfully installed and can be used to communication with the ESP8266 using a terminal. 
-
-**Standard USB to serial and Voltage Regulator** 
-![](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/wiringToPc/usb%20to%20serial%20cable.jpg)  
-![](http://cdn3.bigcommerce.com/s-vt19phz/products/964/images/1717/TO_220__42115.1402526194.1280.1280.jpg?c=2)  
-![](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/wiringToPc/usb%20serial%20cable%20and%20volt%20reg.png)  
-Using this method you can connect directly to a USB cable, but you will need to step down the voltage. USB supplies 5V whereas the ESP8266 chips require 3.3v. This can be achieved by passing the power line through a Voltage regulator. The first pin on a volage regulator is the power in. You put source power here (in this case the power from the USB). The middle pin is ground, and the last pin is the out power, which has been reduced to whatever the voltage regular specs.
-
-**Where can I get one?**
-- Voltage Regulators can be sourced from any electronics store, but make sure to get a 5v to 3.3v such as LD1117AV33.  
-- USB to serial cables can be found on Ebay by searching keywords such as "usb to serial ttl".
 
 ##Connection wiring between the ESP8266 and a serial to USB device   
 This section shows how to wire up the ESP8266-1 and ESP8266-12 to a serial to USB device in order to be able to communicate the ESP8266 device with a terminal.
@@ -60,6 +56,7 @@ The table shows which pins are to be connected to corresponding port
 
 _Note RxD to RxD and TxD to TxD!! this is due to mislabeling on the evaluation board._
 
+The connection setup between the ESP8266-12 and the 3.3V capable Serial-USB adapter is using the male to female DuPont jumper wires represented at the figure below.
 
 ![wiring of ESP8266-12](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/wiringToPc/esp8266%20wiring%20guide.png)
 
@@ -73,6 +70,8 @@ _Note RxD to RxD and TxD to TxD!! this is due to mislabeling on the evaluation b
 | VCC        | VCC 3.3V            | Power supply                                       |
 
 **Additionally** the CH_PD pin needs to be high. This should be achieved by connecting it to Vcc or to be on the safe side, connecting to Vcc via a resistor.
+
+The connection setup between the ESP8266-1 and the 3.3V capable Serial-USB adapter is using the male to female DuPont jumper wires via a breadboard because CH_PD and VCC pin is needed to be connected to set the CH_PD to high and is fastest to achieve using breadboard for prototype represented at the figure below.
 
 ![wiring ESP8266-1](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/wiringToPc/ESP8266_1-Wiring.jpg)
 
