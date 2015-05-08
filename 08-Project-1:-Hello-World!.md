@@ -1,10 +1,12 @@
 ###Technologies, Tools, and Resources used:
 * An ESP-01 or the ESP8266-12 Full evaluation board, flashed with NodeMCU
+* A PC or laptop to program the device with
 * A 3.3V capable Serial-USB adapter
 * Jumper cables
 * A breadboard
 * An LED
 * A resistor to correct the voltage to the LED
+* A wireless network to connect to
 
 ###Objectives:   
 
@@ -44,7 +46,7 @@ To start off, we want to know which index to use. NodeMCU needs the correspondin
 2.To turn on/off the LED on the breadboard, the GPIO0 needs to be set to output mode, and then set to high to turn on and low to turn off. The corresponding IO index to the GPIO0 is pin 3 from the table.  
 The code is as follows:
 
-    gpio.mode(3, gpio.OUTPUT) -- set GPIO0 to output mode
+    gpio.mode(3, gpio.OUTPUT, gpio.PULLUP) -- set GPIO0 to output mode
     gpio.write(3, gpio.HIGH) -- set GPIO0 to high
 
 Try this code out by copying and pasting it to one of the snippets in ESPlorer.
@@ -53,14 +55,22 @@ Try this code out by copying and pasting it to one of the snippets in ESPlorer.
 
 4.In order to turn it back off, change the code to ‘gpio.HIGH’.
 
-     gpio.mode(3, gpio.OUTPUT) -- set pin index 3 to GPIO mode
-     gpio.write(3, gpio.HIGH) -- set GPIO0 to high
+    gpio.write(3, gpio.LOW) -- set GPIO0 to low
 
-8.To turn on and off the LED repeatedly the timer alarm is used. Start by clicking the open folder at the left and choosing the file ‘led_blink_lua.lua’ that is provided at the example folder.
-![import file](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/import%20file.jpg)
+5.To turn on and off the LED repeatedly the timer alarm is used. Try sending the following code snippet:
 
-9.Open the file and the codes will be loaded to the ESPlorer. Send to ESP and observe the blinking.
-![imported file](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/imported%20file.jpg)
+    -- Blink an LED light attached to GPIO0 on and off repeatedly
+    gpio.mode(3, gpio.OUTPUT, gpio.PULLUP)
+
+    function blinky()
+        if gpio.read(3) == 1 then
+            gpio.write(3, gpio.LOW)
+        else
+            gpio.write(3, gpio.HIGH)
+        end
+    end
+    
+    tmr.alarm(0, 500, 1, blinky)
 
 10.The parameter of the timer is tmr.alarm(id, interval, repeat, function do()). To stop the timer alarm, use this command where 1 is the alarm id.
 
