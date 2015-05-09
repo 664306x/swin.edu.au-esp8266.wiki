@@ -61,7 +61,7 @@ gpio.write(3, gpio.LOW) -- set GPIO0 to low
 5.To adjust the brightness of the LED, the PWM command is issued: pwm.setup(pin, clock, duty) where pin is the index 1-12, clock is the pwm frequency 1-1000 and duty is the duty cycle 0-1023 (the lower the duty cycle the lower the brightness the higher it is the brighter it gets)   
 
 ```lua
-pwm.setup(3, 100, 512) -- set pin index 6 as pwm output, frequency is 100Hz, duty cycle is half.
+pwm.setup(3, 100, 512) -- set pin index 3 as pwm output, frequency is 100Hz, duty cycle is half.
 pwm.start(3) -- start pwm          
 ```
 
