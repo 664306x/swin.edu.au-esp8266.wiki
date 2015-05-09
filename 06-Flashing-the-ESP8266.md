@@ -82,4 +82,4 @@ Reminder: To flash a firmware, the GND and GPIO0 need to be set low when power u
 
 4. Once the flash is successful a green mark is shown in the bottom left corner. Remove the jumper on the ESPP8266 GND and GPIO0 to finish the flashing process.  
 
-**Note**If you followed this flashing guide using the Iothings firmware and want to test it, continue from here in section ??? of the wiki 'using Iothings firmware with ESP8266'.  
+**Note**If you followed this flashing guide using the Iothings firmware and want to test it, continue from here in section (08A Project 1A: Hello World! using the RGB LED on the ESP 12) of the wiki 'using Iothings firmware with ESP8266_12 Full evaluation board'.  
