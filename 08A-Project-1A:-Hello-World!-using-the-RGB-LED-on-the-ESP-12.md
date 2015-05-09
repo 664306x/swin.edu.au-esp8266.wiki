@@ -98,3 +98,13 @@ end -- end of statement
 
 8.To save the coding being done, ESPlorer can help save the file onto the ESP8266 flash memory so that it can be run for future purposes. This is done by clicking on the ‘Save to ESP’ button. The output is as shown if it is done successfully.
 ![save to esp](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/save%20to%20esp.jpg)
+
+***
+
+# Testing of the IoT Demo Firmware
+
+###Technologies, Tools, and Resources used:
+* An ESP8266-12 Full evaluation board, flashed with IoT Demo
+* A Android phone with IoT.apk installed
+* 3 x AA cells battery
+
