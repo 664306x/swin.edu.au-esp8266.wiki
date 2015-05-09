@@ -4,6 +4,8 @@
 * Enter flash mode on the ESP8266-1 and ESP8266-12
 * Verify that it is in flash mode
 
+Before continuing you should be able to wire the serial connection and verify that it is working correctly (Section 5 - Communicating with the device).
+
 To enter flash mode you must set the ESP8266's GPIO0 to low before powering up. This is done by connecting the pins on GPIO0 and GND together using a jumper (ESP8266_12) or other method as shown below.   
 
 The following are the additional tools that will be needed to enter flash mode:
