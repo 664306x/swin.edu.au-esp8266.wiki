@@ -7,7 +7,7 @@
 To enter flash mode you must set the ESP8266's GPIO0 to low before powering up. This is done by connecting the pins on GPIO0 and GND together using a jumper (ESP8266_12) or other method as shown below.   
 
 The following are the additional tools that will be needed to enter flash mode:
-- 1 x Female to female DuPont jumper cable (if using other ESP8266)  
+- 1 x Male to female DuPont jumper cable (if using ESP8266_1)  
 ![fem fem dupont](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/female%20female%20dupont.jpg)   
 - 1 x Jumper (if using ESP8266_12 full evaluation board)  
 ![jumper](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/jumper.jpg)
