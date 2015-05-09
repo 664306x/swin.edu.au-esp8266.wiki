@@ -58,8 +58,21 @@ Try this code out by copying and pasting it to one of the snippets in ESPlorer.
 ```lua
 gpio.write(3, gpio.LOW) -- set GPIO0 to low              
 ```
+5.To adjust the brightness of the LED, the PWM command is issued: pwm.setup(pin, clock, duty) where pin is the index 1-12, clock is the pwm frequency 1-1000 and duty is the duty cycle 0-1023 (the lower the duty cycle the lower the brightness the higher it is the brighter it gets)   
 
-5.To turn on and off the LED repeatedly the timer alarm is used. Try sending the following code snippet:
+```lua
+pwm.setup(3, 100, 512) -- set pin index 6 as pwm output, frequency is 100Hz, duty cycle is half.
+pwm.start(3) -- start pwm          
+```
+
+To stop the pwm and quit the pwm mode, issue the following commands:
+
+```lua
+pwm.stop(3) -- stop pwm for pin index 3
+pwm.close(3) -- quit pwm for pin index 3        
+```
+
+6.To turn on and off the LED repeatedly the timer alarm is used. Try sending the following code snippet:
 
 ```lua
  -- Blink an LED light attached to GPIO0 on and off repeatedly
@@ -76,7 +89,7 @@ gpio.write(3, gpio.LOW) -- set GPIO0 to low
     tmr.alarm(0, 500, 1, blinky)
 ```
    
-10.The parameter of the timer is tmr.alarm(id, interval, repeat, function do()). To stop the timer alarm, use this command where 1 is the alarm id.
+7.The parameter of the timer is tmr.alarm(id, interval, repeat, function do()). To stop the timer alarm, use this command where 1 is the alarm id.
 ```lua
 tmr.stop(0) -- stop timer alarm id 0
 ```
