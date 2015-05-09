@@ -127,7 +127,7 @@ At this stage, the IoT Demo firmware should be flashed onto the device (Section 
 ![](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/IoT%20Demo/AI-Thinker%20Search.png)
 
 5.After discovering the device is successful, a screen like this will appear. This is where the brightness of the LED can be adjusted accordingly. GPIO12 controls Green, GPIO13 controls Blue and GPIO15 controls Red. Slides up or down the bar to see the brightness of the LED changes on the ESP8266 or tap on the light bulb to turn it off or on.   
-![](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/IoT%20Demo/AI-Thinker%20Bightness.png)
+![](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/IoT%20Demo/AI-Thinker%20Bightness.jpg)
 
 6.By clicking the next tab, more GPIO pins can be chosen to be control. The GPIO can be set to turn on or off and the lights on the ESP8266 will change with it.   
 ![](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/IoT%20Demo/AI%20Thinker%20GPIO.png)
