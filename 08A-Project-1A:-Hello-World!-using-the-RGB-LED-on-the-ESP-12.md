@@ -99,9 +99,7 @@ end -- end of statement
 8.To save the coding being done, ESPlorer can help save the file onto the ESP8266 flash memory so that it can be run for future purposes. This is done by clicking on the ‘Save to ESP’ button. The output is as shown if it is done successfully.
 ![save to esp](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/save%20to%20esp.jpg)
 
-That is the end of the guide on playing with the RBG LED on the ESP8266_12 Full evaluation board with the NodeMCU firmware. To enjoy more and allow easy access to all of the LED on the ESP8266 testing on Internet of Things the IoT Demo firmware can be flashed (06 Flashing the ESP8266 - Flash with IoT Demo Firmware on Windows). The section below show how to use the IoT Demo firmware. 
-
-***
+That is the end of the guide on playing with the RBG LED on the ESP8266_12 Full evaluation board with the NodeMCU firmware. To enjoy more and allow easy access to all of the LED on the ESP8266 testing on Internet of Things the IoT Demo firmware can be flashed (06 Flashing the ESP8266 - Flash with IoT Demo Firmware on Windows). The section below show how to use the IoT Demo firmware.
 
 # Testing of the IoT Demo Firmware
 
