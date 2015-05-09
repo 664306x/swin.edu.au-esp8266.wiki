@@ -3,7 +3,7 @@ The ESP8266-12 is mounted to a Printed Circuit Board (PCB), with all the GPIO pi
 ![ESP8266-12 layout](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Layout%20of%20ESP8266-12.jpg)   
 _Layout of the ESP8266 – 12 Full Evaluation Board_  
 
-The ESP8266-1 is.
+The ESP8266-1 chip and layout is shown below.
 ![ESP8266-1 layout](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Layout%20of%20ESP8266-1.jpg)   
 _Layout of the ESP8266 – 1_
 
