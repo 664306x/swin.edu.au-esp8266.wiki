@@ -16,7 +16,8 @@ Most ESP8266 from manufacture, the firmware is usually AT firmware so this secti
 
 ####For ESP8266-1
 * A Computer
-* 7 x Female-Male DuPont jumper wires
+* 5 x Female-Male DuPont jumper wires
+* 2 x Male-Male DuPont jumper wires
 * A 3.3V capable Serial-USB adapter
 * Micro USB to USB cable
 * A breadboard
@@ -65,13 +66,14 @@ The connection setup between the ESP8266-12 and the 3.3V capable Serial-USB adap
 
 ### ESP8266_01
 
-| ESP8266_01 | serial - USB        | Explanation                                        |
-|------------|---------------------|----------------------------------------------------|
-| RxD        | TxD                 | Enable communications to receive and transmit data |
-| TxD        | RxD                 | Enable communications to receive and transmit data |
-| GND        | GND                 | Common ground zero voltage reference for all pins  |
-| VCC        | VCC 3.3V            | Power supply                                       |
-| CH_PD      | VCC 3.3V            | To enable the chip                                 |
+
+| ESP8266_01 | Direct/breadboard | serial - USB | Explanation                                        |
+|------------|-------------------|--------------|----------------------------------------------------|
+| RxD        | Direct            | TxD          | Enable communications to receive and transmit data |
+| TxD        | Direct            | RxD          | Enable communications to receive and transmit data |
+| GND        | breadboard        | GND          | Common ground zero voltage reference for all pins  |
+| VCC        | breadboard        | VCC 3.3V     | Power supply                                       |
+| CH_PD      | breadboard        | VCC 3.3V     | To enable the chip                                 |
 
 **Additionally** the CH_PD pin needs to be high. This should be achieved by connecting it to Vcc or to be on the safe side, connecting to Vcc via a resistor.
 
