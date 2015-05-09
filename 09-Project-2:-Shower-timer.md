@@ -141,7 +141,7 @@ _refer to the images for assistance, the step is labeled to correspond to a #tag
 2. Connect a female to male DuPont cable from ESP8266_012 ground to a channel on the breadboard. (2)
 3. Connect a female to male DuPont from the + pin on the IR sensor to the 4.5V power channel of the breadboard. (3)
 4. Connect a female to male DuPont cable from the ground pin on the IR sensor to the ground channel on the breadboard. (4)
-5. Connect a female to female DuPont cable from the out pin on the IR sensor to the GPIO2. (5)
+5. Connect a female to female DuPont cable from the out pin on the IR sensor to the GPIO13. (5)
 ![](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/shower/IR%20sensor%20closeup.jpg)
 6. Using 2x female to male DuPont cables, connect the RXD and TXD pins on the esp8266_12 to the TXD and RXD pins on the USB to Serial board. (6)
 ![](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/shower/step%201%20overview.jpg)
