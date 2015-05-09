@@ -99,6 +99,8 @@ end -- end of statement
 8.To save the coding being done, ESPlorer can help save the file onto the ESP8266 flash memory so that it can be run for future purposes. This is done by clicking on the ‘Save to ESP’ button. The output is as shown if it is done successfully.
 ![save to esp](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/save%20to%20esp.jpg)
 
+That is the end of the guide on playing with the RBG LED on the ESP8266_12 Full evaluation board with the NodeMCU firmware. To allow easy access to all of the LED on the ESP8266 and testing on Internet of Things the IoT Demo firmware can be flashed (06 Flashing the ESP8266 - Flash with IoT Demo Firmware on Windows). The section below show how to use the IoT Demo firmware. 
+
 ***
 
 # Testing of the IoT Demo Firmware
@@ -108,3 +110,29 @@ end -- end of statement
 * A Android phone with IoT.apk installed
 * 3 x AA cells battery
 
+This section will cover how to use the IoT demo firmware. This firmware allow you to control all the GPIO pins on the ESP8266_12 Full evaluation board using a phone application (IoT.apk) from AI-Thinker.
+
+At this stage, the IoT Demo firmware should be flashed onto the device (Section 06 - Flashing the device). 
+
+## Instructions
+
+1.To test the firmware, your phone will need to install an application called IoT.apk (Section Installing the toolchain). Transfer the file to the phone and start the installation process. After installation is completed the application is as shown.
+![](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/IoT%20Demo/AI-Manager%20App.png)
+
+2.After installing the application on the phone, with the ESP8266-12 Full evaluation board turned on. Open the WiFi option on the phone, the ESP8266-12 Full evaluation board will broadcast its own access point SSID "AI-THINKER_9B9963". Connect to the ESP8266 using the phone with the default password "ai-thinker".
+![](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/IoT%20Demo/AI-Thinker.png)
+
+3.Once connected, open the application IOTManager. The start-up screen is as follow.
+![](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/IoT%20Demo/AI-Thinker%20Screen.png)
+
+4.During the start of the application, it will automatically search for the connection between the phone and ESP8266-12 Full evaluation board.
+![](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/IoT%20Demo/AI-Thinker%20Search.png)
+
+5.After discovering the device is successful, a screen like this will appear. This is where the brightness of the LED can be adjusted accordingly. GPIO12 controls Green, GPIO13 controls Blue and GPIO15 controls Red. Slides up or down the bar to see the brightness of the LED changes on the ESP8266 or tap on the light bulb to turn it off or on.
+![](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/IoT%20Demo/AI-Thinker%20Bightness.png)
+
+6.By clicking the next tab, more GPIO pins can be chosen to be control. The GPIO can be set to turn on or off and the lights on the ESP8266 will change with it.
+![](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/IoT%20Demo/AI%20Thinker%20GPIO.png)
+
+7.Adjust and play with the application to know which GPIO correspond to which LED on the ESP8266. This is a fun and quick way to test the ESP8266-12 Full evaluation board at the same time to see Internet of Things.
+![](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/IoT%20Demo/ESP8266%20Multi%20LED.jpg)
