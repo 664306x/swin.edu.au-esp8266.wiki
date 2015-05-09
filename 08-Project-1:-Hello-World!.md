@@ -45,20 +45,24 @@ To start off, we want to know which index to use. NodeMCU needs the correspondin
 2.To turn on/off the LED on the breadboard, the GPIO0 needs to be set to output mode, and then set to high to turn on and low to turn off. The corresponding IO index to the GPIO0 is pin 3 from the table.  
 The code is as follows:
 
-    gpio.mode(3, gpio.OUTPUT, gpio.PULLUP) -- set GPIO0 to output mode
-    gpio.write(3, gpio.HIGH) -- set GPIO0 to high
+```lua
+gpio.mode(3, gpio.OUTPUT, gpio.PULLUP) -- set GPIO0 to output mode
+gpio.write(3, gpio.HIGH) -- set GPIO0 to high               
+```    
 
 Try this code out by copying and pasting it to one of the snippets in ESPlorer.
 
 3.Send the commands to the ESP8266 by clicking the ‘Send to ESP’ button. The LED will turn on.
 
 4.In order to turn it back off, change the code to ‘gpio.HIGH’.
-
-    gpio.write(3, gpio.LOW) -- set GPIO0 to low
+```lua
+gpio.write(3, gpio.LOW) -- set GPIO0 to low              
+```
 
 5.To turn on and off the LED repeatedly the timer alarm is used. Try sending the following code snippet:
 
-    -- Blink an LED light attached to GPIO0 on and off repeatedly
+```lua
+ -- Blink an LED light attached to GPIO0 on and off repeatedly
     gpio.mode(3, gpio.OUTPUT, gpio.PULLUP)
 
     function blinky()
@@ -70,10 +74,12 @@ Try this code out by copying and pasting it to one of the snippets in ESPlorer.
     end
     
     tmr.alarm(0, 500, 1, blinky)
-
+```
+   
 10.The parameter of the timer is tmr.alarm(id, interval, repeat, function do()). To stop the timer alarm, use this command where 1 is the alarm id.
-
-	tmr.stop(0) -- stop timer alarm id 0
+```lua
+tmr.stop(0) -- stop timer alarm id 0
+```
 
 ## Code to blink LED through webserver
 
@@ -97,47 +103,53 @@ The following examples show how to set the mode for the ESP8266:
 **Note: Replace the ‘SSID’ and ‘password’ to your own access point network connection.**
 
 Set STATION mode:
-
-    wifi.sta.config("SSID","password") -- set credentials to connect to the existing network
-    wifi.setmode(wifi.STATION) -- connect as a wireless client
+```lua
+wifi.sta.config("SSID","password") -- set credentials to connect to the existing network
+wifi.setmode(wifi.STATION) -- connect as a wireless client
+```
 
 Set SOFTAP mode:   
-
-    wifi.ap.config({ssid= "ESP_TEST", pwd="123456789"}) -- configure own SSID as ‘ESP_TEST’ and password as ‘123456789’
-    wifi.setmode(wifi.SOFTAP) -- set mode as access point
+```lua
+wifi.ap.config({ssid= "ESP_TEST", pwd="123456789"}) -- configure own SSID as ‘ESP_TEST’ and password as ‘123456789’
+wifi.setmode(wifi.SOFTAP) -- set mode as access point
+```
 
 Set STATIONAP mode:   
-
-    wifi.sta.config("SSID","password") -- configure network credential to connect to access point network
-    wifi.ap.config({ssid= "ESP_TEST", pwd="123456789"}) -- configure own SSID as ‘ESP_TEST’ and password of ‘123456789’
-    wifi.setmode(wifi. STATIONAP) -- set mode to station access point
+```lua
+wifi.sta.config("SSID","password") -- configure network credential to connect to access point network
+wifi.ap.config({ssid= "ESP_TEST", pwd="123456789"}) -- configure own SSID as ‘ESP_TEST’ and password of ‘123456789’
+wifi.setmode(wifi. STATIONAP) -- set mode to station access point
+```
 
 To determine what mode you are in, mode 1 - STATION, mode 2 - SOFTAP, mode 3 - STATIONAP.  
-Use this command:   
-	
-    print(wifi.getmode())
-
+Use this command:
+```lua
+print(wifi.getmode())
+```
 2.To check if the ESP8266 is connected to the access point. The ip address, subnet mask, and gateway ip address will be shown using the following command. Some useful commands can also be found at the ESPlorer right panel at the bottom.
    
 If in STATION mode:
-
-    print(wifi.sta.getip()) -- show the IP address that has been assigned to the device
+```lua
+print(wifi.sta.getip()) -- show the IP address that has been assigned to the device
+```
 
 If in SOFTAP mode:
-
-    print(wifi.ap.getip()) -- show the IP address that has been assigned to the device
+```lua
+print(wifi.ap.getip()) -- show the IP address that has been assigned to the device
+```
 
 3.Once verified that the IP address is assigned to the ESP8266. A simple http webserver can be created on the ESP8266 and host to any device connected to it.
 Copy the following code to the ESPlorer:
-
-	srv=net.createServer(net.TCP)
-	srv:listen(80,function(conn)
-    	conn:on("receive",function(conn,payload)
-        	print(payload)
-       		conn:send("<h1> Hello, NodeMcu.</h1>")
-    	end)
-		conn:on("sent",function(conn) conn:close() end)
-	end)
+```lua
+srv=net.createServer(net.TCP)
+srv:listen(80,function(conn)
+    conn:on("receive",function(conn,payload)
+        print(payload)
+       	conn:send("<h1> Hello, NodeMcu.</h1>")
+    end)
+	conn:on("sent",function(conn) conn:close() end)
+end)
+```
 
 4.To test if the webserver is working, open a web browser and type the ip address of the ESP8266 assigned to it on the URL. Go to step 2 to verify the ip address. If using the SOFTAP mode, make sure the device you want to check the webserver is connected to the ESP8266 broadcast SSID.
 
@@ -145,13 +157,13 @@ Copy the following code to the ESPlorer:
 
 6.To control the GPIO pin through the webserver on the ESP8266 use the following code. The option list is added to the webserver allowing the option to set the GPIO pin high or low.      
 **Note: Remember to replace the ‘SSID’ and ‘password’ to your own access point network connection.**
-
-	wifi.setmode(wifi.STATIONAP);
-	wifi.sta.config("SSID","password");
-	wifi.ap.config({ssid="ESP_TEST",pwd="123456789"});
-	gpio.mode(1, gpio.OUTPUT)
-	srv=net.createServer(net.TCP) 
-	srv:listen(80,function(conn) 
+```lua
+wifi.setmode(wifi.STATIONAP);
+wifi.sta.config("SSID","password");
+wifi.ap.config({ssid="ESP_TEST",pwd="123456789"});
+gpio.mode(1, gpio.OUTPUT)
+srv=net.createServer(net.TCP) 
+srv:listen(80,function(conn) 
     conn:on("receive", function(client,request)
         local buf = "";
         local _, _, method, path, vars = string.find(request, "([A-Z]+) (.+)?(.+) HTTP");
@@ -178,7 +190,8 @@ Copy the following code to the ESPlorer:
         client:close();
         collectgarbage();
     end)
-	end)
+end)
+```
 
 7.Test it in the same way at step 4. Open the web browser and use the ESP8266 ip address at the URL to access the webserver. This time the option of setting the GPIO pin on/off can be seen.
 ![web toggle](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/web%20toggle.jpg)
@@ -188,6 +201,3 @@ Copy the following code to the ESPlorer:
 
 9.You can verify if the init.lua file is save to the ESP8266 by clicking on the reload button in the ESPlorer IDE.
 ![reload](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/reload.jpg)
-
-
- In this guide, the GPIO12, GPIO13 and GPIO15 will be used to turn on and off the LED. Each of this GPIO pins controls different colour GPIO12 – GREEN, GPIO13 – BLUE and GPIO15 – RED.
