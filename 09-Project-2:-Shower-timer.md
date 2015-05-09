@@ -126,6 +126,7 @@ The shower project makes use of the following electronic components;
 - Passive infra red motion detector
     - Simply put, when motion occurs inside the sensors field of vision, the out pin goes high.
     - http://tronixlabs.com/sensors/motion/adjustable-pir-passive-infra-red-motion-detector-module-hcsr501/
+    - ![](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/shower/ir%20sensor%20information.png)
 - A button
     - http://tronixlabs.com/components/buttons/mini-push-button-tactile-switch-20-pack/
 - A small speaker (such as found inside old computers...)
