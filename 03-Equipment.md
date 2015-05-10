@@ -52,6 +52,15 @@ The gap in the middle is used for certain components design to give all of its p
 ![](http://ecee.colorado.edu/~mathys/ecen2250/myDAQ01/breadboard_90.png)
 ![Breadboard with the backing removed](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/learn_arduino_breadboard_back_in_bits.jpg)
 
+##Bread Board Quick Lesson:
+Try connecting an LED:
+1. Connect the negative side of the LED to any row, then connect the positive side to a different row.
+2. Using a power source(Battery pack or otherwise) plug the positive (typically red) into the red power column on the side, now plug the Negative line (typically black) into the blue power column also on the side. make sure that the positive and the negative line aren't in the same column.
+3. Now using a jumper cable connect the red power column to the same row as the positive pin of the LED
+4. Finally connect with a jumper the blue power column to the same row as the negative pin of the LED
+
+The LED should be lit, if you have any problems make sure the LED's legs are in different rows and the power packs cables are in different columns. 
+
 ## Jumper Cables
 
 Jumper cables have pins that conveniently plug into the holes in a breadboard. They come in 3 types, based on whether the ends have pins (Male-Male) or pin plugs (Female-Female), or one of each (Male-Female). To make circuits on a breadboard, you are definitely going to need some Male-Male jumper cables, and Female-Male for connecting pins on the ESP8266 to the breadboard. You will also need either or both of Female-Male and Female-Female cables to connect your ESP8266 to the serial pins (or pin plugs) on your device. You can also use a Female-Female jumper cable in place of the jumper if your ESP-12 came without one, or on your USB-serial adapter if your device uses one to switch the voltage (see the next section). And of course, plugging a female and male end together can be used to make a longer cable of a different type, if you are short of one or the other.
