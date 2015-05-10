@@ -84,7 +84,7 @@ The ESP8266 requires between 3 and 3.6 Volts to work. When you're building, prog
 
 ##Voltage Regulator
 
-Used to lower voltages down to 3.3v for the ESP8266, remember that the higher the voltage the more heat the regulator will create and if it gets to hot it may break.
+Used to lower voltages, in this case we need to lower the voltage to 3.3v for the ESP8266. Remember that a voltage regulator can only take so much voltage above its output and will create a lot of heat, the more heat the voltage regulator endures will shorten its lifespan.
 
 ## Sensors used in the guide 
 
