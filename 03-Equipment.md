@@ -54,6 +54,7 @@ The gap in the middle is used for certain components design to give all of its p
 
 ##Bread Board Quick Lesson:
 Try connecting an LED:
+
 1. Connect the negative side of the LED to any row, then connect the positive side to a different row.
 
 2. Using a power source(Battery pack or otherwise) plug the positive (typically red) into the red power column on the side, now plug the Negative line (typically black) into the blue power column also on the side. make sure that the positive and the negative line aren't in the same column.
