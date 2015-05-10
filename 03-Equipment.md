@@ -45,7 +45,7 @@ TTL
 
 ##Bread Board/Prototype Board:
 Used to easily test circuitry before committing to soldering joints and components together, as well as looking for circuit problems.
-below you will find a picture of a Breadboard as well as a picture of a breadboards inner tracing
+below you will find a picture of a Breadboard, a picture of a breadboards inner tracing and a drawing of how the traces are connected.
 
 The long red and blue lines are one continues track and thus any pin within those columns will be connected, these lines are typical used for power and ground respectively
 In the middle the tracks connect sidewise in lines of 5 and are used to connect smaller components together
