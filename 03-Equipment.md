@@ -62,11 +62,13 @@ Try connecting an LED:
 
 2. Using a power source(Battery pack or otherwise) plug the positive (typically red) into the red power column on the side, now plug the Negative line (typically black) into the blue power column also on the side. make sure that the positive and the negative line aren't in the same column.
 
-![](http://imgur.com/py1uaSa)
+![](http://i.imgur.com/py1uaSa.jpg?1)
 
 3. Now using a jumper cable connect the red power column to the same row as the positive pin of the LED
 
 4. Finally connect with a jumper the blue power column to the same row as the negative pin of the LED
+
+![](http://i.imgur.com/qGCJCN1.jpg?1)
 
 The LED should be lit, if you have any problems make sure the LED's legs are in different rows and the power packs cables are in different columns. 
 
