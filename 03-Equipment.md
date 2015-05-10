@@ -30,7 +30,8 @@ PWM
 - Pulse width modulation
 - Creates a square wave though turning on and off a digital output
 Emulates an analogue signal
-http://i.stack.imgur.com/LykY8.png
+- Can be used in such applications as dimming lights or playing sounds
+![](http://i.stack.imgur.com/LykY8.png)
 
 RX and TX: Receive and Transmit respectively, this is how though the USB-Serial adapter the computer can program the ESP8266
 
