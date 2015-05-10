@@ -62,6 +62,8 @@ Try connecting an LED:
 
 2. Using a power source(Battery pack or otherwise) plug the positive (typically red) into the red power column on the side, now plug the Negative line (typically black) into the blue power column also on the side. make sure that the positive and the negative line aren't in the same column.
 
+![](http://imgur.com/py1uaSa)
+
 3. Now using a jumper cable connect the red power column to the same row as the positive pin of the LED
 
 4. Finally connect with a jumper the blue power column to the same row as the negative pin of the LED
