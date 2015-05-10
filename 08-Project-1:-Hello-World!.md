@@ -54,7 +54,7 @@ Try this code out by copying and pasting it to one of the snippets in ESPlorer.
 
 3.Send the commands to the ESP8266 by clicking the ‘Send to ESP’ button. The LED will turn on.
 
-4.In order to turn it back off, change the code to ‘gpio.HIGH’.
+4.In order to turn it back off, change the code to ‘gpio.LOW’.
 ```lua
 gpio.write(3, gpio.LOW) -- set GPIO0 to low              
 ```
