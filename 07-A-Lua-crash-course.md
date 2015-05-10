@@ -1,5 +1,5 @@
 ## Variables
-Variable names must be single words containing on characters, numbers or underscores. They can be local or global. As Lua is type free, there is no need to specify a type before the variable name (as in C languages).
+Variable names must be single words containing only characters, numbers or underscores. They can be local or global. As Lua is type free, there is no need to specify a type before the variable name (as in C languages).
 Lua supports the following variable types;
 ### Numbers
 As Lua is type free, you do not need to worry about ints or floats etc. Lua will handle the precision as needed.  
