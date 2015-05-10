@@ -170,7 +170,9 @@ end)
 
 6.To control the GPIO pin through the webserver on the ESP8266 use the following code. The option list is added to the webserver allowing the option to set the GPIO pin high or low.      
 **Note: Remember to replace the ‘SSID’ and ‘password’ to your own access point network connection.**
-```function checkWiFiStatus()
+
+```
+function checkWiFiStatus()
   local s = wifi.sta.status()
   print("WiFi Status: " .. s) 
   if s == 5 then
