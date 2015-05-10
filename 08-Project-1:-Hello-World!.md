@@ -94,7 +94,7 @@ pwm.close(3) -- quit pwm for pin index 3
 tmr.stop(0) -- stop timer alarm id 0
 ```
 
-## Code to blink LED through webserver
+## Controlling the LED through a simple web server
 
 ###The objective:   
 
