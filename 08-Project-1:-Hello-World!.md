@@ -182,7 +182,7 @@ function checkWiFiStatus()
 end
 
 wifi.setmode(wifi.STATION)
-wifi.sta.config("Chris-2.4G", "chris001")
+wifi.sta.config("SSID", "password")
 print('Attempting connection')
 wifi.sta.connect()
 tmr.alarm(0, 1000, 1, checkWifiStatus)
