@@ -170,38 +170,65 @@ end)
 
 6.To control the GPIO pin through the webserver on the ESP8266 use the following code. The option list is added to the webserver allowing the option to set the GPIO pin high or low.      
 **Note: Remember to replace the ‘SSID’ and ‘password’ to your own access point network connection.**
-```lua
-wifi.setmode(wifi.STATIONAP);
-wifi.sta.config("SSID","password");
-wifi.ap.config({ssid="ESP_TEST",pwd="123456789"});
-gpio.mode(1, gpio.OUTPUT)
-srv=net.createServer(net.TCP) 
+```function checkWiFiStatus()
+  local s = wifi.sta.status()
+  print("WiFi Status: " .. s) 
+  if s == 5 then
+    tmr.stop(0)
+    print("Connected on " .. wifi.sta.getip())
+  end
+end
+
+wifi.setmode(wifi.STATION)
+wifi.sta.config("Chris-2.4G", "chris001")
+print('Attempting connection')
+wifi.sta.connect()
+tmr.alarm(0, 1000, 1, checkWifiStatus)
+
+gpio.mode(3, gpio.OUTPUT, gpio.PULLUP)
+
+srv=net.createServer(net.TCP, 3)
 srv:listen(80,function(conn) 
-    conn:on("receive", function(client,request)
-        local buf = "";
-        local _, _, method, path, vars = string.find(request, "([A-Z]+) (.+)?(.+) HTTP");
-        if(method == nil)then 
-            _, _, method, path = string.find(request, "([A-Z]+) (.+) HTTP"); 
-        end
-        local _GET = {}
-        if (vars ~= nil)then 
-            for k, v in string.gmatch(vars, "(%w+)=(%w+)&*") do 
-                _GET[k] = v 
-            end 
-        end
-        buf = buf.."<h1> Hello, NodeMcu.</h1><form src=\"/\">Turn PIN1 <select name=\"pin\" onchange=\"form.submit()\">";
-        local _on,_off = "",""
-        if(_GET.pin == "ON")then
-              _on = " selected=true";
-              gpio.write(1, gpio.HIGH);
-        elseif(_GET.pin == "OFF")then
-              _off = " selected=\"true\"";
-              gpio.write(1, gpio.LOW);
-        end
-        buf = buf.."<option".._on..">ON</option><option".._off..">OFF</option></select></form>";
-        client:send(buf);
-        client:close();
-        collectgarbage();
+    conn:on("receive",function(conn,request)
+    print(request)
+
+    _, j = string.find(request, 'led_light_switch=')
+    if j ~= nil then
+        command = string.sub(request, j + 1)
+            if command == 'on' then
+                gpio.write(3, gpio.HIGH)
+            elseif command == 'off' then
+                gpio.write(3, gpio.LOW)
+            else
+                print('POST data not understood')
+            end
+    else
+        -- Start off with the light off
+        -- Without this, the light will show as on when first loaded - don't ask us why!
+        gpio.write(3, gpio.LOW)
+    end
+    
+    conn:send('<!DOCTYPE html>')
+    conn:send('<html lang="en">')
+    conn:send('<head><meta charset="utf-8" />')
+    conn:send('<title>Hello, World!</title></head>')
+    conn:send('<body><h1>Hello, World!</h1>')
+    
+    -- Send the current status of the LED
+    if gpio.read(3) == gpio.HIGH then
+        led = "ON"
+    elseif gpio.read(3) == gpio.LOW then
+        led = "OFF"
+    else
+        led = "not readable"
+    end
+    conn:send('<p>The light is ' .. led .. '</p>')
+    
+    conn:send('<form method="post">')
+    conn:send('<input type="radio" name="led_light_switch" value="on">ON</input><br />')
+    conn:send('<input type="radio" name="led_light_switch" value="off">OFF</input><br />')
+    conn:send('<input type="submit" value="Light Switch" />')
+    conn:send('</form></body></html>')
     end)
 end)
 ```
