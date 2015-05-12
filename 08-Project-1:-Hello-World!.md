@@ -44,6 +44,7 @@ To start off, we want to know which index to use. NodeMCU needs the correspondin
 
 2.To turn on/off the LED on the breadboard, the GPIO0 needs to be set to output mode, and then set to high to turn on and low to turn off. The corresponding IO index to the GPIO0 is pin 3 from the table.  
 The code is as follows:
+**Note:** for the ESP8266_12 besides the GPIO12,13,15 the rest of the GPIO pins works oppositely. The LED will turn on when set low and off when set high.
 
 ```lua
 gpio.mode(3, gpio.OUTPUT, gpio.PULLUP) -- set GPIO0 to output mode
@@ -58,6 +59,12 @@ Try this code out by copying and pasting it to one of the snippets in ESPlorer.
 ```lua
 gpio.write(3, gpio.LOW) -- set GPIO0 to low              
 ```
+
+To read the state of the pin use this command. 0 is set low, 1 is set high.
+```lua
+gpio.read(pin)
+```
+
 5.To adjust the brightness of the LED, the PWM command is issued: pwm.setup(pin, clock, duty) where pin is the index 1-12, clock is the pwm frequency 1-1000 and duty is the duty cycle 0-1023 (the lower the duty cycle the lower the brightness the higher it is the brighter it gets)   
 
 ```lua
