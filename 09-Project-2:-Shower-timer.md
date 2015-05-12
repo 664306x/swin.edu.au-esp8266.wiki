@@ -14,7 +14,8 @@ By completing this project, you should gain knowledge about using the ESP8266 in
 - Interacting with digital sensors in the interrupt and output modes.
 - Use of the NodeMCU timer functions.
 - Using the MQTT protocol.
-- ...
+- Using the ADC.
+- Using the Pulse width functions.
 
 # On State Machines
 
@@ -116,9 +117,9 @@ Do this in esplorer;
 The shower project makes use of the following electronic components;
 - ESP8266_012 full evaluation board. The project is compatible with any version of the ESP8266 that gives at access to at least 4 GPIO pins. **This means the project is not compatible with the ESP8266_01.**
 - Breadboard (refer to section 3: equipment, for a description of what one is and how to use it)
-- x12 female to male DuPont cables.
-- x1 male to male DuPont cable.
-- x2 female to female DuPont cables.
+- x7 female to male DuPont cables.
+- x4 male to male DuPont cable.
+- x4 female to female DuPont cables.
 - x3 AA batteries.
 - Microphone sensor module
     - Simply put, when the microphone hears sound levels over a threshold, the out pin goes high.
@@ -134,18 +135,35 @@ The shower project makes use of the following electronic components;
 - A small speaker (such as found inside old computers...)
 
 ## Assembly
-_refer to the images for assistance, the step is labeled to correspond to a #tag_
+_refer to the cabling table and images for further assistance assistance._
 
-1. Run the male to male dupont cable from the + battery pack on the ESP8266_12 to a channel on the breadboard (1). This is done to get at the 4.5v output from the battery, avoiding the voltage regulator in the ESP8266_12 and thus creating a 4.5v channel on the breadboard.
-![](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/shower/getting4.5Power.jpg)
-2. Connect a female to male DuPont cable from ESP8266_012 ground to a channel on the breadboard. (2)
-3. Connect a female to male DuPont from the + pin on the IR sensor to the 4.5V power channel of the breadboard. (3)
-4. Connect a female to male DuPont cable from the ground pin on the IR sensor to the ground channel on the breadboard. (4)
-5. Connect a female to female DuPont cable from the out pin on the IR sensor to the GPIO13. (5)
+_If using a different breadboard, follow the colour coding on the cabling table to create the channels, and ignore the references (eg. 'J30')_
+
+_Key_
+- FTDI serial - USB board: FTDI.
+- PIR motion sensor: PIR.
+- ESP8266_12 Full evaluation Board: ESP8266.
+
+1. Connect a male to female cable from the FTDI RXD to the ESP8266 RXD.
+2. Connect a male to female cable from the FTDI TXD to the ESP8266 TXD.
+3. Connect a male to male cable from the FTDI VCC to breadboard J30.
+4. Connect a male to male cable from the FTDI GRD to breadboard E30.
 ![](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/shower/IR%20sensor%20closeup.jpg)
-6. Using 2x female to male DuPont cables, connect the RXD and TXD pins on the esp8266_12 to the TXD and RXD pins on the USB to Serial board. (6)
-![](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/shower/step%201%20overview.jpg)
-[Click for larger image](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/shower/step%201%20overview.jpg)
+5. Connect a female to male cable, the PIR + to breadboard I30.
+6. Connect a female to male cable, the PIR GRD to breadboard D30.
+7. Connect a female to female cable from PIR out to ESP8266 ADC.
+8. Connect a female to male from Microphone sensor + to breadboard H30.
+9. Connect a female to male from microphone sensor GRD to breadboard A30.
+10. Connect a female to female from microphone DO to ESP8266 GPIO13.
+11. Connect male to female cable from speaker + to ESP8266 GPIO12.
+12. Connect male to male cable from speaker - to breadboard C28.
+13. Connect a male to male cable from breadboard B28 to breadboard B30. (We are doing this to make more ground channels available).
+14. Connect a female to female cable from any corner of the switch to ESP8266 VCC.
+15. Connect a female to female cable from the adjacent corner of the switch as used in step 14, to to ESP8266 GPIO14.
+16. Insert 3x AA batteries into the ESP8266 battery pack.
+17. Set the jumper on the FTDI to the 5v position. This is necessary as both the microphone sensor and PIR require 5v and thus cannot be powered by the ESP8266 directly.
+18. Connect the FTDI to the PC via micro USB cable.
+
 
 
 
