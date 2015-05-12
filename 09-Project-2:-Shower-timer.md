@@ -144,6 +144,9 @@ _Key_
 - PIR motion sensor: PIR.
 - ESP8266_12 Full evaluation Board: ESP8266.
 
+**Cabling Guide table**  
+![](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/shower/cableing%20guide%20table.png)
+
 1. Connect a male to female cable from the FTDI RXD to the ESP8266 RXD.
 2. Connect a male to female cable from the FTDI TXD to the ESP8266 TXD.
 3. Connect a male to male cable from the FTDI VCC to breadboard J30.
@@ -164,6 +167,7 @@ _Key_
 17. Set the jumper on the FTDI to the 5v position. This is necessary as both the microphone sensor and PIR require 5v and thus cannot be powered by the ESP8266 directly.
 18. Connect the FTDI to the PC via micro USB cable.
 
-
+**Complete circuit**  
+![](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/shower/shower%20circet.JPG)
 
 
