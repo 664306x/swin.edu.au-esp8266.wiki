@@ -99,17 +99,26 @@ _Shower projects setup.lua file_
 setup.lau handles the non application specific tasks of setting the wifi mode and connecting to a wifi and/or opening up to incoming connections. A connection is established by calling the nodeMCU function 'wifi.sta.getap', then passing the list of access points to the 'wifi_start' function until something from the config file matches. After connection is established we call the start method of our application in the 'wifi_wait_ip()' function.
 
 ## Using the Framework
-1. Upload the init.lua file to the ESP8266 via serial and Esplorer.
+1. Upload the files to the ESP8266 via serial and Esplorer.
 Do this in esplorer;
     1. Select file -> open from disk
     2. Select the init.lua file
-    3. Click "Save as Init" button.
+    3. Click "Save to ESP" button.
+    4. Keep the tab open for later use.
+    5. Repeat steps 1 to 4 for config.lua, setup.lua and shower_simple.lua.
 2. Compile config.lua, setup.lua and shower_simple.lua (your application) to the ESP via serial and Esplorer. 
 Do this in esplorer; 
-    1. Select file -> open from disk
-    2. Select the .lua file
-    3. Click "Save&Compile" button.
-3. When the ESP8266 is powered or reset, the init.lua will run and subsequently join the access point and boot shower_simple by running its start() function.
+    1. Open the tab for config.lua
+    2. Click the "Save&Compile" button.
+    3. Repeat steps 1 and 2 for setup.lua and shower_simple.lua.
+    4. You may now close the scripts tabs if you want.
+3. Run the code below by pasting it into a new tab and clicking "send to ESP".
+```lua
+file.remove("shower_simple.lua")
+file.remove("config.lua")
+file.remove("setup.lua")
+```
+4. When the ESP8266 is powered or reset, the init.lua will run and subsequently join the access point and boot shower_simple by running its start() function.
 
 # Circuitry and Assembling the Shower Project 
 
