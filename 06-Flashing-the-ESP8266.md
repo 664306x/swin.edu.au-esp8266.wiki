@@ -23,20 +23,20 @@ __ESP8266-12 flash mode__
 ##Flashing using the NodeMCU Windows GUI 
 
 ###Objective:
-* Flashed NodeMCU firmware to the ESP8266
-* Test firmware flashed is working   
+* Flash NodeMCU firmware to the ESP8266  
+* Test successful flash  
 
 In this section, a method for flashing the ESP8266 with NodeMCU firmware is given. NodeMCU is a LUA programming language based interpreter that runs directly on ESP8266. It is a flexible language, event-driven advanced API for hardware IO and network applications.
 The NodeMCU flasher is a firmware programmer for NodeMCU DEVKIT v0.9 and is available for both 32-bit and 64-bit windows.
 
-The following are the additional tools that will be needed:
+The following are the additional tools that will be needed(_both are included in the installer_):
 - NodeMCU Flasher (available from the installer or at https://github.com/nodemcu/nodemcu-flasher)  
 - NodeMCU firmware (available form the installer or at https://github.com/nodemcu/nodemcu-firmware)   
 
 1.Connect the ESP8266 with the serial interface to the PC, and power up the ESP8266 with GPIO0 connected to GND. A red light can be seen to indicate it is in flash mode.  
 ![esp8266_inflashmode](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/esp8266%2012%20led%20light%20flash%20mode.jpg)  
 
-2.Start the NodeMCU Flasher  software (ESP8266Flasher.exe). The COM Port should automatically detect which port is corresponding to the USB/serial adapter if it is connected to the computer.  
+2.Start the NodeMCU Flasher software (ESP8266Flasher.exe). The COM Port should automatically detect which port is corresponding to the USB/serial adapter if it is connected to the computer.  
 ![nodemcuFlashSofwareIdentifyCom](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/nodemcu%20windows%20flasher%20com%20port%20identified.png)  
 
 3.Click on the ‘Config’ tab menu to set the firmware path to be flash onto the ESP8266. Make sure it is INTERNAL://NODEMCU with binary 0x00000.  
