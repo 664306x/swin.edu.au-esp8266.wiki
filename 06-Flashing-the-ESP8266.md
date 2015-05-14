@@ -42,7 +42,7 @@ The following are the additional tools that will be needed(_both are included in
 3.Click on the ‘Config’ tab menu to set the firmware path to be flash onto the ESP8266. Default is INTERNAL://NODEMCU with binary 0x00000.  
 ![nodemcuFlashSoftwareConfigTab](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/nodemcu%20windows%20flasher%20config%20tab.png) 
 
-It is recommended to use the latest firmware, since NodeMCU is still young. In config tab click on the gear image to choose the firmware file to flash. Remove the tick for the INTERNAL://NODEMCU at the left side.
+It is recommended to use the latest firmware, since NodeMCU is still young. In config tab click on the gear image to choose the firmware file to flash. Uncheck the INTERNAL://NODEMCU at the left side.
 ![](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/flashlatest.png)
 
 4.Go back to the operation tab. Click on the ‘Flash(F)’ button to start the flashing process. The progress bar will start to increase and the MAC address for the ESP8266 Access Point(AP) and Station(STA) will be showed. The lights of the ESP8266 will flash multiple times during this process.  
