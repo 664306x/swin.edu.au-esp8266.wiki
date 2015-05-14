@@ -40,9 +40,9 @@ http://www.ftdichip.com/Drivers/VCP.htm
 2. Choose ‘Extract’ and continue till the installation is finished.  
 3. If installation was successful, green check marks should be shown and USB serial port should be ready to use when the FTDI is connected to a computers USB port.  
 ![ftdidriversuccess](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/wiringToPc/ftdi%20installation%20complete%201.jpg)  
-4. The FTDI drivers have been successfully installed and can be used to communication with the ESP8266 using a terminal. 
-5. Open control panel / hardware and sound / device manager, expand the section Ports (com and lpt)
-6. Find USB serial port (com_) where _ is a number. Make note of this com port number. If you dot see USB serial port (com_), then verify the driver installed correctly, and that the FTDI board is plugged into the pc via micro USB.
+4. The FTDI drivers have been successfully installed and can be used to communication with the ESP8266 using a terminal.  
+5. Open control panel / hardware and sound / device manager, expand the section Ports (com and lpt).  
+6. Find USB serial port (com_) where _ is a number. Make note of this com port number. If you dot see USB serial port (com_), then verify the driver installed correctly, and that the FTDI board is plugged into the pc via micro USB.  
 
 ##Connection wiring between the ESP8266 and a serial to USB device   
 This section shows how to wire up the ESP8266-1 and ESP8266-12 to a serial to USB device in order to be able to communicate the ESP8266 device with a terminal.
