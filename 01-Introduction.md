@@ -51,7 +51,7 @@ You've never built a circuit yourself before - no prior experience needed.
 
 ### Project 1: Hello World!
 
-We'll begin with the 'Hello World!' of hardware projects, which is to turn an LED light on and off in response to a button press. We'll then extend this to get the light turning on and off in response to submission of a web form running on the ESP8266.
+We'll begin with the 'Hello World!' of hardware projects, which is to turn an LED light on and off. We'll then extend this to get the light turning on and off in response to submission of a web form running on the ESP8266.
 
 **Learning Outcomes**
 - Connect and flash firmware to an ESP8266.
