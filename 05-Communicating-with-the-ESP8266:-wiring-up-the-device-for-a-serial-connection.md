@@ -34,9 +34,10 @@ Most ESP8266 comes from manufacture with stock AT firmware. This section will co
 By default, certain Serial-USB adapters like the FTDI-based adapter need driver to work, thus you needs to instal the driver manually. The way of installing the driver is shown and basically is the same for the other Serial-USB adapters that may need their own driver receptively.   
 
 A common type uses the FTDI chipset. You can verify if you are using one by reading if 'FTDI' is printed on the board or microchip. You may find the driver for FTDI-based adapter at:
-http://www.ftdichip.com/Drivers/VCP.htm
+http://www.ftdichip.com/Drivers/VCP.htm   
 **Note: May need administrative privileges in order to install drivers**   
-1. Download the driver for your platform. For Windows, as of 14/05/205 the latest available version was 2.12. Run ‘CMD_v2.12.00_WHQL_Certified.exe’   
+
+1. Download the driver for your platform. For Windows, as of 14/05/2015 the latest available version was 2.12. Run ‘CMD_v2.12.00_WHQL_Certified.exe’   
 2. Choose ‘Extract’ and continue till the installation is finished.  
 3. If installation was successful, green check marks should be shown and USB serial port should be ready to use when the FTDI is connected to a computers USB port.  
 ![ftdidriversuccess](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/wiringToPc/ftdi%20installation%20complete%201.jpg)  
@@ -86,12 +87,12 @@ The connection setup between the ESP8266-1 and the 3.3V capable Serial-USB adapt
 
 After ESP8266 and serial to USB device are connected, it is time to test the connection. The ESP8266 comes with the AT firmware which can be tested on the ESPlorer.  
 
-7.Connect the USB cable to the serial to USB device and the computer.  
+1.Connect the USB cable to the serial to USB device and the computer.  
 ![](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/wiringToPc/esp8266%20is%20connected%20to%20pc%20thru%20ftdi.jpg)  
 
-8.Open the ESPlorer that is provided (via the installer). Make sure the USB cable is connected to the computer so the ESPlorer can detect which COM port is available. This should be the same as the one you noted previously in step 6.   
+2.Open the ESPlorer that is provided (via the installer). Make sure the USB cable is connected to the computer so the ESPlorer can detect which COM port is available. This should be the same as the one you noted previously in step 6.   
 
-9.Click on the ‘open’ button to open the port and start communicating with the device. The ‘Open’ ‘DTR’ ‘RTS’ circles should display green if in the correct mode. The output might come out as ERROR if the NodeMCU or MicroPython firmware is not yet flashed.  
+3.Click on the ‘open’ button to open the port and start communicating with the device. The ‘Open’ ‘DTR’ ‘RTS’ circles should display green if in the correct mode. The output might come out as ERROR if the NodeMCU or MicroPython firmware is not yet flashed.  
 ![](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/wiringToPc/esplorer%20greenlights%20and%20error%20firmware.png)  
 
 4.Click on the ‘AT v0.20’ tab on the left panel to enter AT commands.    
