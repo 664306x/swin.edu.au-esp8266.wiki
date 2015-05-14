@@ -39,8 +39,11 @@ The following are the additional tools that will be needed(_both are included in
 2.Start the NodeMCU Flasher software (ESP8266Flasher.exe). The COM Port should automatically detect which port is corresponding to the USB/serial adapter if it is connected to the computer.  
 ![nodemcuFlashSofwareIdentifyCom](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/nodemcu%20windows%20flasher%20com%20port%20identified.png)  
 
-3.Click on the ‘Config’ tab menu to set the firmware path to be flash onto the ESP8266. Make sure it is INTERNAL://NODEMCU with binary 0x00000.  
-![nodemcuFlashSoftwareConfigTab](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/nodemcu%20windows%20flasher%20config%20tab.png)  
+3.Click on the ‘Config’ tab menu to set the firmware path to be flash onto the ESP8266. Default is INTERNAL://NODEMCU with binary 0x00000.  
+![nodemcuFlashSoftwareConfigTab](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/nodemcu%20windows%20flasher%20config%20tab.png) 
+
+It is recommended to use the latest firmware, since NodeMCU is still young. In config tab click on the gear image to choose the firmware file to flash. 
+![](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/flashlatest.png)
 
 4.Go back to the operation tab. Click on the ‘Flash(F)’ button to start the flashing process. The progress bar will start to increase and the MAC address for the ESP8266 Access Point(AP) and Station(STA) will be showed. The lights of the ESP8266 will flash multiple times during this process.  
 ![nodemcuFlasherInProgress](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/nodemcu%20windows%20flasher%20flashing%20progress.png)  
