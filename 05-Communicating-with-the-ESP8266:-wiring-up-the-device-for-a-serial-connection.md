@@ -102,7 +102,7 @@ After ESP8266 and serial to USB device are connected, it is time to test the con
 ![](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/wiringToPc/esplorer%20testing%20at.png)  
 
 ###Outcomes:
-You should now be able to,
+You should now be able to
 * Install FTDI drivers.
 * Achieve communication with ESP8266 via a PC.
 * Test if the connection of the wiring is done successfully.
