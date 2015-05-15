@@ -59,7 +59,7 @@ gpio.write(3, gpio.LOW) -- set GPIO0 to low
 
 To read the state of the pin use this command. 0 is set low, 1 is set high.
 ```lua
-gpio.read(pin)
+print(gpio.read(3))
 ```
 
 5.To adjust the brightness of the LED, the PWM command is issued: pwm.setup(pin, clock, duty) where pin is the index 1-12, clock is the pwm frequency 1-1000 and duty is the duty cycle 0-1023 (the lower the duty cycle the lower the brightness the higher it is the brighter it gets)   
