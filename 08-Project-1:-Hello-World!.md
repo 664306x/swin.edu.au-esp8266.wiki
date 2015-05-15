@@ -5,7 +5,6 @@
 * Jumper cables
 * A breadboard
 * An LED
-* A resistor to correct the voltage to the LED
 * A wireless network to connect to
 
 ###Objectives:   
