@@ -93,7 +93,7 @@ After ESP8266 and serial to USB device are connected, it is time to test the con
 
 2.Open the ESPlorer that is provided (via the installer). Make sure the USB cable is connected to the computer so the ESPlorer can detect which COM port is available. This should be the same as the one you noted previously in step 6.   
 
-3.Click on the ‘open’ button to open the port and start communicating with the device. The ‘Open’ ‘DTR’ ‘RTS’ circles should display green if in the correct mode. The output might come out as ERROR if the NodeMCU or MicroPython firmware is not yet flashed.  
+3.Click on the ‘open’ button to open the port and start communicating with the device. The ‘Open’ ‘DTR’ ‘RTS’ circles should display green if in the correct mode. The output come out as ERROR if the NodeMCU or MicroPython firmware is not yet flashed.  
 ![](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/wiringToPc/esplorer%20greenlights%20and%20error%20firmware.png)  
 
 4.Click on the ‘AT v0.20’ tab on the left panel to enter AT commands.    
