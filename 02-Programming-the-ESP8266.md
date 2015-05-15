@@ -10,7 +10,7 @@ The ESP8266 also has flash memory. The flash memory of the device when you purch
 
 NodeMCU is an open source project that has sprung up in the wake of the ESP8266's release, that promises faster and easier programming of the device than using the native Software Development Kit (SDK). NodeMCU provides an interpreter for Lua, a simple and very lightweight scripting language. This means no compilation is needed to program the device*. The other feature it provides is an Application Programming Interface (API). This is essentially a library of functions that allow you to access the features of the device such as input and output pins, timers and networking. We've used NodeMCU for this guide because, as of writing, it is by far the easiest way to program the ESP8266.
 
-* You can however, compile your scripts if you want to.
+\* You can however, compile your own scripts if you want to.
 
 ## The ESPlorer IDE
 
