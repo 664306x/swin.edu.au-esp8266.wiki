@@ -228,9 +228,3 @@ Copy to clipboard
 you do not need to "include" it, just simply call any math function
 
 `i=math.random()`
-
-##Object Orientated Programing 
- - todo
-
-
-## Gotchas 
