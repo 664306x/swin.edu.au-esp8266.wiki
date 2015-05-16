@@ -13,7 +13,9 @@ To enter flash mode you must set the ESP8266's GPIO0 to low before powering up. 
 
 **ESP8266-12 flash mode** 
 ![jumper](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/jumper.jpg)
-![esp826612photoflashpins](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/esp8266%20picture%20jumper%20highlighted.jpg)   
+![esp826612photoflashpins](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/esp8266%20picture%20jumper%20highlighted.jpg)  
+
+   
 
 ##Flashing using the NodeMCU Windows GUI 
 
