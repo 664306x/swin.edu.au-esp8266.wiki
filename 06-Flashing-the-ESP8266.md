@@ -8,14 +8,14 @@ Before continuing you should be able to wire the serial connection and verify th
 
 To enter flash mode you must set the ESP8266's GPIO0 to low before powering up. This is done by connecting the pins on GPIO0 and GND together.   
  
-**ESP8266-1 flash mode** 
+**ESP8266-1 flash mode**
+
 ![esp8266-1 flash wiring](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/wiringToPc/ESP8266_1-Flash%20mode.jpg)   
 
-**ESP8266-12 flash mode** 
+**ESP8266-12 flash mode**
+
 ![jumper](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/jumper.jpg)
 ![esp826612photoflashpins](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/esp8266%20picture%20jumper%20highlighted.jpg)  
-
-   
 
 ##Flashing using the NodeMCU Windows GUI 
 
