@@ -1,23 +1,18 @@
-##Wiring the chip to enter flash mode  
+Before continuing you should be able to wire the serial connection and verify that it is working correctly (Section 5 - Communicating with the device).
+
+##1. Wiring the chip to enter flash mode  
 
 ###Objective:
 * Enter flash mode on the ESP8266-1 and ESP8266-12
 * Verify that it is in flash mode
 
-Before continuing you should be able to wire the serial connection and verify that it is working correctly (Section 5 - Communicating with the device).
-
-To enter flash mode you must set the ESP8266's GPIO0 to low before powering up. This is done by connecting the pins on GPIO0 and GND together using a jumper (ESP8266_12) or other method as shown below.   
-
-The following are the additional tools that will be needed to enter flash mode:
-- 1 x Male to female DuPont jumper cable (if using ESP8266_1)  
-
-- 1 x Jumper (if using ESP8266_12 full evaluation board)  
-![jumper](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/jumper.jpg)
-
-__ESP8266-1 flash mode__   
+To enter flash mode you must set the ESP8266's GPIO0 to low before powering up. This is done by connecting the pins on GPIO0 and GND together.   
+ 
+**ESP8266-1 flash mode** 
 ![esp8266-1 flash wiring](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/wiringToPc/ESP8266_1-Flash%20mode.jpg)   
 
-__ESP8266-12 flash mode__   
+**ESP8266-12 flash mode** 
+![jumper](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/jumper.jpg)
 ![esp826612photoflashpins](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/esp8266%20picture%20jumper%20highlighted.jpg)   
 
 ##Flashing using the NodeMCU Windows GUI 
