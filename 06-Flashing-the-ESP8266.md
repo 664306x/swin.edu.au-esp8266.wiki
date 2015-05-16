@@ -23,40 +23,43 @@ To enter flash mode you must set the ESP8266's GPIO0 to low before powering up. 
 * Flash NodeMCU firmware to the ESP8266  
 * Test successful flash  
 
-In this section, a method for flashing the ESP8266 with NodeMCU firmware is given. NodeMCU is a LUA programming language based interpreter that runs directly on ESP8266. It is a flexible language, event-driven advanced API for hardware IO and network applications.
-The NodeMCU flasher is a firmware programmer for NodeMCU DEVKIT v0.9 and is available for both 32-bit and 64-bit windows.
+In this section, a method for flashing the ESP8266 with NodeMCU firmware is given. NodeMCU is a LUA programming language based interpreter that runs directly on ESP8266.
 
-The following are the additional tools that will be needed(_both are included in the installer_):
+The NodeMCU flasher is a firmware programmer for NodeMCU DEVKIT v0.9 and is available for both 32-bit and 64-bit windows. The flasher was developed by the NodeMCU team, but can be used to flash any firmware.
+
+The following will be needed(_both are included in the installer_):
 - NodeMCU Flasher (available from the installer or at https://github.com/nodemcu/nodemcu-flasher)  
 - NodeMCU firmware (available form the installer or at https://github.com/nodemcu/nodemcu-firmware)   
 
-1.Connect the ESP8266 with the serial interface to the PC, and power up the ESP8266 with GPIO0 connected to GND. A red light can be seen to indicate it is in flash mode.  
+1.Ensure ESP8266's GPIO0 is connected to GND. 
+2. Connect the ESP8266 with the serial interface to the PC.
+3. Provide power to the ESP8266. A red light can be seen to indicate it is in flash mode.  
 ![esp8266_inflashmode](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/esp8266%2012%20led%20light%20flash%20mode.jpg)  
 
-2.Start the NodeMCU Flasher software (ESP8266Flasher.exe). The COM Port should automatically detect which port is corresponding to the USB/serial adapter if it is connected to the computer.  
+4.Start the NodeMCU Flasher software (ESP8266Flasher.exe). The COM Port should automatically detect which port is corresponding to the USB/serial adapter if it is connected to the computer.  
 ![nodemcuFlashSofwareIdentifyCom](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/nodemcu%20windows%20flasher%20com%20port%20identified.png)  
 
-3.Click on the ‘Config’ tab menu to set the firmware path to be flash onto the ESP8266. Default is INTERNAL://NODEMCU with binary 0x00000.  
+5.Click on the ‘Config’ tab menu to set the firmware path to be flash onto the ESP8266. Default is INTERNAL://NODEMCU with binary 0x00000.  
 ![nodemcuFlashSoftwareConfigTab](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/nodemcu%20windows%20flasher%20config%20tab.png) 
 
-It is recommended to use the latest firmware, since NodeMCU is still young. In config tab click on the gear image to choose the firmware file to flash. Uncheck the INTERNAL://NODEMCU at the left side.
+It is recommended to use the latest firmware, since NodeMCU is still young. In config tab click on the gear image to choose the firmware file to flash. Make sure the firmware you want to flash has the check mark.
 ![](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/flashlatest.png)
 
-4.Go back to the operation tab. Click on the ‘Flash(F)’ button to start the flashing process. The progress bar will start to increase and the MAC address for the ESP8266 Access Point(AP) and Station(STA) will be showed. The lights of the ESP8266 will flash multiple times during this process.  
+6.Go back to the operation tab. Click on the ‘Flash(F)’ button to start the flashing process. The progress bar will start to increase and the MAC address for the ESP8266 Access Point(AP) and Station(STA) will be showed. The lights of the ESP8266 will flash multiple times during this process.  
 ![nodemcuFlasherInProgress](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/nodemcu%20windows%20flasher%20flashing%20progress.png)  
 
-5.When successfully flashed, a green check-mark will appear at the bottom left corner. The GPIO0 pin should now be disconnected from GND. (jumper on the GPIO0 and GND should now be removed).  
+7.When successfully flashed, a green check-mark will appear at the bottom left corner. The GPIO0 pin should now be disconnected from GND. (jumper on the GPIO0 and GND should now be removed).  
 ![nodemcuFlasherComplete](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/nodemcu%20windows%20flasher%20flashing%20complete.png)  
 
-6.To test if the firmware is working, open the ESPlorer with the ESP8266 connected to the computer and click on the ‘open’ button. (Make sure the GPIO0 is not still connected to to the GND).
+8.To test if the firmware is working, open the ESPlorer with the ESP8266 connected to the computer and click on the ‘open’ button. (Make sure the GPIO0 is not still connected to to the GND).
 ![esploreropenhighlighted](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/esplorer%20click%20open%20highlighted.png)
 **Note:** A glitch might occur that look like this. It can be ignored but can be fixed by clicking on the ‘close’ button and on the ‘open’ button again.  
 ![esplorerGlitchmay](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/esplorer%20an%20error%20might%20occur.png)   
 
-7.An output like in the screenshot below should be shown.‘=node.heap()’ is a LAU API command which returns a heap size. successfully issuing the command indicates that the LUA firmware is successfully installed.
+9.An output like in the screenshot below should be shown.‘=node.heap()’ is a LAU API command which returns a heap size. successfully issuing the command indicates that the LUA firmware is successfully installed.
 ![esplorerheap](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/esplorer%20click%20issuing%20node%20heap.png)  
 
-8.Now to send a command to the ESP8266 and get a response. Type ‘print(“Hello World”)’ on the left panel and click on the button ‘Send to ESP’ at the bottom of the left panel. If in the correct mode, it will response with Hello World.  
+10.Now to send a command to the ESP8266 and get a response. Type ‘print(“Hello World”)’ on the left panel and click on the button ‘Send to ESP’ at the bottom of the left panel. If in the correct mode, it will response with Hello World.  
 ![esplorerhelloworld](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/esplorer%20an%20error%20send%20hello%20world.png)  
 
 ###Outcome:
