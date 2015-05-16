@@ -43,8 +43,14 @@ This section shows how to wire up the ESP8266-1 and ESP8266-12 to a serial to US
 
 ![wiring ESP8266-1](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/wiringToPc/ESP8266_1-Wiring.jpg)
 
-7. aaa
-8. bbb
+1. Connect the RxD pin on the ESP8266-01 to the TxD on the USB to serial device.
+2. Connect the TxD pin on the ESP8266-01 to the RxD on the USB to serial device.
+3. Connect the ground pin on the ESP8266-01 to ground on the USB serial device. This can be done directly or through a common ground.
+4. Connect the VCC pin on the ESP8266-01 to the VCC (votage out or Voltage +) on the USB to serial device. this can be done directly or via a common power line. Ensure that the voltage is 3.3 volts!
+5. Connect the CH_PD pin on the ESP8266-01 to VCC or any 3.3v power source.
+6. Ensure that GPIO0 on the ESP8266 is **not** set low via a ground.
+
+_refer to the table below for a summary_
 
 | ESP8266_01 | Direct/breadboard | serial - USB | Explanation                                        |
 |------------|-------------------|--------------|----------------------------------------------------|
@@ -56,20 +62,24 @@ This section shows how to wire up the ESP8266-1 and ESP8266-12 to a serial to US
 
 **Note: In order to communicate with the ESP8266, the GPIO0 pin IS NOT TO BE set low (by connecting to GND) unless wanting to enter flash mode.**
 
-After ESP8266 and serial to USB device are connected, it is time to test the connection. The ESP8266 comes with the AT firmware which can be tested on the ESPlorer.  
+**Testing the Connection**
 
 1.Connect the USB cable to the serial to USB device and the computer.  
 ![](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/wiringToPc/esp8266%20is%20connected%20to%20pc%20thru%20ftdi.jpg)  
 
-2.Open the ESPlorer that is provided (via the installer). Make sure the USB cable is connected to the computer so the ESPlorer can detect which COM port is available. This should be the same as the one you noted previously in step 6.   
+2.Open the ESPlorer that is provided (via the installer). Make sure the USB cable is connected to the computer so the ESPlorer can detect which COM port is available. **This should be the same as the one you noted previously in step 6.**   
 
-3.Click on the ‘open’ button to open the port and start communicating with the device. The ‘Open’ ‘DTR’ ‘RTS’ circles should display green if in the correct mode. The output come out as ERROR if the NodeMCU or MicroPython firmware is not yet flashed.  
-![](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/wiringToPc/esplorer%20greenlights%20and%20error%20firmware.png)  
+3.Click on the ‘open’ button to open the port and start communicating with the device. The ‘Open’ ‘DTR’ ‘RTS’ circles should display green if in the correct mode. The output may come out as ERROR if the NodeMCU or MicroPython firmware is not yet flashed.  
+![](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/wiringToPc/esplorer%20greenlights%20and%20error%20firmware.png)
+if NodeMCU firmware **is** detected, please do step 4. Otherwise, please do step 5. 
 
-4.Click on the ‘AT v0.20’ tab on the left panel to enter AT commands.    
-![](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/wiringToPc/esploer%20circle%20at%20tab.png)    
-
-5.AT command can be issued to the ESP8266 by clicking the ‘AT’ button on the left hand side on the panel. This is just a hello message, and if the ESP8266 is in the correct mode the output should return with an ‘OK’ message. The port can now be closed by clicking the ‘close’ button, and the USB cable can be disconnected from the computer.
+4.(NODEMCU FIRMWARE DETECTED) Depending on which firmware is detected, do the following
+    - If NodeMCU: Issue the command node.heap(). Do this by typing it in, then clicking send to ESP.
+    - a response will come with the heap size. The port can now be closed by clicking the ‘close’ button, and the USB cable can be disconnected from the computer.
+   
+5.(NODEMCU FIRMWARE NOT DETECTED)Click on the ‘AT v0.20’ tab on the left panel to enter AT commands.    
+![](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/wiringToPc/esploer%20circle%20at%20tab.png) 
+AT command can be issued to the ESP8266 by clicking the ‘AT’ button on the left hand side on the panel. This is just a hello message, and if the ESP8266 is in the correct mode the output should return with an ‘OK’ message. The port can now be closed by clicking the ‘close’ button, and the USB cable can be disconnected from the computer.
 ![](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/wiringToPc/esplorer%20testing%20at.png)  
 
 ###Outcomes:
