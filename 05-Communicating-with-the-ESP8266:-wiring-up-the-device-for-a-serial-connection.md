@@ -11,10 +11,8 @@ The section will show how the wiring of the ESP8266 device to a computer is done
 - helps with debugging
 
 Most ESP8266 comes from manufacture with stock AT firmware. This section will cover how to test if the connection is done correctly by issuing an AT command.   
-
+## ESP8266-01
 ###Technologies, Tools, and Resources used:
-
-####For ESP8266-1
 * A Computer
 * 5 x Female-Male DuPont jumper wires
 * 2 x Male-Male DuPont jumper wires
@@ -23,45 +21,30 @@ Most ESP8266 comes from manufacture with stock AT firmware. This section will co
 * A breadboard
 * ESPlorer IDE
 
-1. **Installing drivers for serial to usb adapter**    
+### ESP8266 Connectivity Guide  
+**Installing drivers for serial to usb adapter**    
 By default, certain Serial-USB adapters like the FTDI-based adapter need driver to work, thus you needs to instal the driver manually. The way of installing the driver is shown and basically is the same for the other Serial-USB adapters that may need their own driver receptively.   
 
 A common type uses the FTDI chipset. You can verify if you are using one by reading if 'FTDI' is printed on the board or microchip. You may find the driver for FTDI-based adapter at:
 http://www.ftdichip.com/Drivers/VCP.htm   
 **Note: May need administrative privileges in order to install drivers**   
 
-2. Download the driver for your platform. For Windows, as of 14/05/2015 the latest available version was 2.12. Run ‘CMD_v2.12.00_WHQL_Certified.exe’   
-3. Choose ‘Extract’ and continue till the installation is finished.  
-4. If installation was successful, green check marks should be shown and USB serial port should be ready to use when the FTDI is connected to a computers USB port.  
+1. Download the driver for your platform. For Windows, as of 14/05/2015 the latest available version was 2.12. Run ‘CMD_v2.12.00_WHQL_Certified.exe’   
+2. Choose ‘Extract’ and continue till the installation is finished.  
+3. If installation was successful, green check marks should be shown and USB serial port should be ready to use when the FTDI is connected to a computers USB port.  
 ![ftdidriversuccess](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/wiringToPc/ftdi%20installation%20complete%201.jpg)  
-5. The FTDI drivers have been successfully installed and can be used to communication with the ESP8266 using a terminal.  
-6. Open control panel / hardware and sound / device manager, expand the section Ports (com and lpt).  
-7. Find USB serial port (com_) where _ is a number. Make note of this com port number. If you dot see USB serial port (com_), then verify the driver installed correctly, and that the FTDI board is plugged into the pc via micro USB.   
+4. The FTDI drivers have been successfully installed and can be used to communication with the ESP8266 using a terminal.  
+5. Open control panel / hardware and sound / device manager, expand the section Ports (com and lpt).  
+6. Find USB serial port (com_) where _ is a number. Make note of this com port number. If you dot see USB serial port (com_), then verify the driver installed correctly, and that the FTDI board is plugged into the pc via micro USB.   
 ![](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/DeviceManager.jpg)
 
-8. **Connection wiring between the ESP8266 and a serial to USB device**   
+**Connection wiring between the ESP8266-01 and a serial to USB device**   
 This section shows how to wire up the ESP8266-1 and ESP8266-12 to a serial to USB device in order to be able to communicate the ESP8266 device with a terminal.
 
-**Note: In order to communicate with the ESP8266, the GPIO0 pin IS NOT TO BE set low (by connecting to GND) unless wanting to enter flash mode.**
+![wiring ESP8266-1](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/wiringToPc/ESP8266_1-Wiring.jpg)
 
-### ESP8266_12 Full Evaluation Board
-
-The table shows which pins are to be connected to corresponding port   
-
-| ESP8266 12 Full Eval. Board | serial-USB | Explanation                                        |
-|-----------------------------|------------|----------------------------------------------------|
-| TxD                         | TxD        | Enable communications to receive and transmit data |
-| RxD                         | RxD        | Enable communications to receive and transmit data |
-| GND                         | GND        | Common ground zero voltage reference for all pins  |
-| VCC                         | VCC 3.3V   | Power supply (optional if using batteries)         | 
-
-_Note RxD to RxD and TxD to TxD!! this is due to mislabeling on the evaluation board._
-
-The connection setup between the ESP8266-12 and the 3.3V capable Serial-USB adapter is using the male to female DuPont jumper wires represented at the figure below.
-
-![wiring of ESP8266-12](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/wiringToPc/esp8266%20wiring%20guide.png)
-
-### ESP8266_01
+7. aaa
+8. bbb
 
 | ESP8266_01 | Direct/breadboard | serial - USB | Explanation                                        |
 |------------|-------------------|--------------|----------------------------------------------------|
@@ -71,13 +54,7 @@ The connection setup between the ESP8266-12 and the 3.3V capable Serial-USB adap
 | VCC        | via breadboard    | VCC          | Power supply                                       |
 | CH_PD      | via breadboard    | VCC 3.3V     | To enable the chip                                 |
 
-**Additionally** the CH_PD pin needs to be high. This should be achieved by connecting it to Vcc or to be on the safe side, connecting to Vcc via a resistor.
-
-The connection setup between the ESP8266-1 and the 3.3V capable Serial-USB adapter is using the male to female DuPont jumper wires and male to male DuPont jumper wires via a breadboard. This is because CH_PD and VCC pin need to be connected, and is fastest to achieve using breadboard for prototype represented at the figure below. You may directly connect them by soldering a wire or resistor for more permanent solution.
-
-**Note** (M-M) is Male-Male cable (F-M) is Female-Male cable
-
-![wiring ESP8266-1](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/wiringToPc/ESP8266_1-Wiring.jpg)
+**Note: In order to communicate with the ESP8266, the GPIO0 pin IS NOT TO BE set low (by connecting to GND) unless wanting to enter flash mode.**
 
 After ESP8266 and serial to USB device are connected, it is time to test the connection. The ESP8266 comes with the AT firmware which can be tested on the ESPlorer.  
 
