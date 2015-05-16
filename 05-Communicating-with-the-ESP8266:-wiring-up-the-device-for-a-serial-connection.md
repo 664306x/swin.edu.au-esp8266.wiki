@@ -14,14 +14,12 @@ Most ESP8266 comes from manufacture with stock AT firmware. This section will co
 ## ESP8266-01
 ###Technologies, Tools, and Resources used:
 * A Computer
-* 5 x Female-Male DuPont jumper wires
-* 2 x Male-Male DuPont jumper wires
+* Cables
 * A 3.3V capable Serial-USB adapter
 * Micro USB to USB cable
-* A breadboard
 * ESPlorer IDE
 
-### ESP8266 Connectivity Guide  
+### ESP8266-01 Connectivity Guide  
 **Installing drivers for serial to usb adapter**    
 By default, certain Serial-USB adapters like the FTDI-based adapter need driver to work, thus you needs to instal the driver manually. The way of installing the driver is shown and basically is the same for the other Serial-USB adapters that may need their own driver receptively.   
 
@@ -39,7 +37,7 @@ http://www.ftdichip.com/Drivers/VCP.htm
 ![](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/DeviceManager.jpg)
 
 **Connection wiring between the ESP8266-01 and a serial to USB device**   
-This section shows how to wire up the ESP8266-1 and ESP8266-12 to a serial to USB device in order to be able to communicate the ESP8266 device with a terminal.
+This section shows how to wire up the ESP8266-1 to USB device in order to be able to communicate the ESP8266 device with a terminal.
 
 ![wiring ESP8266-1](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/wiringToPc/ESP8266_1-Wiring.jpg)
 
@@ -73,9 +71,9 @@ _refer to the table below for a summary_
 ![](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/wiringToPc/esplorer%20greenlights%20and%20error%20firmware.png)
 if NodeMCU firmware **is** detected, please do step 4. Otherwise, please do step 5. 
 
-4.(NODEMCU FIRMWARE DETECTED) Depending on which firmware is detected, do the following
-    - If NodeMCU: Issue the command node.heap(). Do this by typing it in, then clicking send to ESP.
-    - a response will come with the heap size. The port can now be closed by clicking the ‘close’ button, and the USB cable can be disconnected from the computer.
+4.(NODEMCU FIRMWARE DETECTED) Depending on which firmware is detected, do the following  
+    - Issue the command node.heap(). Do this by typing it in, then clicking send to ESP.  
+    - a response will come with the heap size. The port can now be closed by clicking the ‘close’ button, and the USB cable can be disconnected from the computer.  
    
 5.(NODEMCU FIRMWARE NOT DETECTED)Click on the ‘AT v0.20’ tab on the left panel to enter AT commands.    
 ![](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/wiringToPc/esploer%20circle%20at%20tab.png) 
@@ -85,5 +83,44 @@ AT command can be issued to the ESP8266 by clicking the ‘AT’ button on the l
 ###Outcomes:
 You should now be able to
 * Install FTDI drivers.
-* Achieve communication with ESP8266 via a PC.
+* Achieve communication with ESP8266-01 via a PC.
 * Test if the connection of the wiring is done successfully.
+
+## ESP8266-012
+###Technologies, Tools, and Resources used:
+* A Computer.
+* Cables.
+* A 3.3V capable Serial-USB adapter.
+* Micro USB to USB cable.
+* ESPlorer IDE.
+* ESP8266-012 full evaluation board.
+* 3x aa batteries.
+
+### ESP8266-012 Connectivity Guide  
+**Installing drivers for serial to usb adapter**  
+Please refer to the esp8266-01 section for guidance on driver installation.  
+
+**Connection wiring between the ESP8266-012 and a serial to USB device**   
+This section shows how to wire up the ESP8266-012 to USB device in order to be able to communicate the ESP8266 device with a terminal.
+
+![wiring of ESP8266-12](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/wiringToPc/esp8266%20wiring%20guide.png)
+
+1. Connect the RxD pin on the ESP8266-12 to the RxD pin on the USB serial device.
+2. Connect the TxD pin on the ESP8266-12 to the TxD pin on the USB serial device.
+3. Connect the ground pin on the ESP8266-01 to a ground. This can be done directly by connecting to ground on the usb to serial device, or through a common ground which both connect too.
+4. Insert 3x aa batteries into the esp8266-012 battery pack. (alternatively connect to the VCC on the usb serial device, ensuring that the voltage is 3.3v)
+5. Ensure the jumper pin between gpio0 and ground is not inserted. This is the two pins just below the ground pin.
+
+_refer to the table below for a summary_  
+
+| ESP8266 12 Full Eval. Board | serial-USB | Explanation                                        |
+|-----------------------------|------------|----------------------------------------------------|
+| TxD                         | TxD        | Enable communications to receive and transmit data |
+| RxD                         | RxD        | Enable communications to receive and transmit data |
+| GND                         | GND        | Common ground zero voltage reference for all pins  |
+| VCC                         | VCC 3.3V   | Power supply (optional if using batteries)         | 
+
+_Note RxD to RxD and TxD to TxD!! this is due to mislabeling on the evaluation board._
+
+**Testing the Connection**  
+refer to the same section in the esp8266-01 guidance section.
