@@ -21,6 +21,14 @@ This project will cover the 'Hello World!' of hardware, getting a light to turn 
 
 A picture of the breadboard setup is presented below. We have the voltage and ground connections from the power source - at this stage, the connected USB-Serial adapter set to 3.3V - delivering power to the circuit. An additional voltage and ground wire are attached via the breadboard rails to power the ESP8266. There is an additional voltage wire going to CH_PD (this is only required for the ESP-01, as the ESP-12 evaluation board has this connection built in). There is then a lead from the GPIO0 pin on the ESP8266 connecting to the resistor and LED in series, which then loops back to ground to complete the circuit.
 
+<figure class="img-caption" itemscope itemtype="http://schema.org/ImageObject">
+  <img src="https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/helloworld_esp1.JPG" alt="Picture of the breadboard setup" itemprop="contentURL">
+  <figcaption itemprop="description">
+    The setup of the breadboard, pictured here with an ESP-01. Voltage to the board is being supplied by the USB-Serial adapter (the red wire connected to VCC, and the black wire connected to GND). The green wire connects Rx on the adapter to Tx on the ESP-01, and the white wire connects Tx on the adapter to Rx. The other red and black wires are connecting voltage and ground to the ESP-01, and the yellow wire connnects CH_PD to voltage (only needed if you are using the ESP-01, the ESP-12 is manufactured with this connection). The grey wire connects GPIO0 to the positive side of the LED, and the resistor connects the negative side to ground. The blue cable is attached to the Reset (RST) pin on the ESP8266; you can quickly insert and remove the pin on the ground rail of the breadboard to perform a hardware reset of the device.
+  </figcaption>
+</figure>
+
+
 ![Picture of the breadboard setup](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/helloworld_esp1.JPG)
 
 ## Instructions
