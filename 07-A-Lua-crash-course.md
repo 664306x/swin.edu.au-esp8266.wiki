@@ -1,3 +1,6 @@
+**Table of Contents**
+[Boolens](#bool)
+
 ## Variables
 Variable names must be single words containing only characters, numbers or underscores. They can be local or global. As Lua is type free, there is no need to specify a type before the variable name (as in C languages).
 Lua supports the following variable types;
@@ -46,8 +49,9 @@ Strings, ("a string"). Using double or single quotes is fine, but end with the s
 | string.rep(string, n)) |  Returns a string by repeating the same string n number times.                                                                                |
 |                                  |   |
 | ..   | Thus operator concatenates two strings.                                                                                                |
-|                                                           |   |                       
-
+|                                                           |   |              
+         
+[Boolean](#bool)
 ### Boolean
 Boolean, a true or false variable. The keywords are lower case "true" and "false".
 ### nil
