@@ -128,21 +128,21 @@ It's time to get connected.
 
 Set STATION mode:
 ```lua
-wifi.sta.config("SSID","password") -- set credentials to connect to the existing network
 wifi.setmode(wifi.STATION) -- connect as a wireless client
+wifi.sta.config("SSID","password") -- set credentials to connect to the existing network
 ```
 
 Set SOFTAP mode:   
 ```lua
-wifi.ap.config({ssid= "ESP_TEST", pwd="123456789"}) -- configure own SSID as ‘ESP_TEST’ and password as ‘123456789’
 wifi.setmode(wifi.SOFTAP) -- set mode as access point
+wifi.ap.config({ssid= "ESP_TEST", pwd="123456789"}) -- configure own SSID as ‘ESP_TEST’ and password as ‘123456789’
 ```
 
 Set STATIONAP mode:   
 ```lua
+wifi.setmode(wifi. STATIONAP) -- set mode to station access point
 wifi.sta.config("SSID","password") -- configure network credential to connect to access point network
 wifi.ap.config({ssid= "ESP_TEST", pwd="123456789"}) -- configure own SSID as ‘ESP_TEST’ and password of ‘123456789’
-wifi.setmode(wifi. STATIONAP) -- set mode to station access point
 ```
 
 To determine what mode you are in, mode 1 - STATION, mode 2 - SOFTAP, mode 3 - STATIONAP.  
