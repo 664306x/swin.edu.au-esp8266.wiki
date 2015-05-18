@@ -31,7 +31,10 @@ PWM
 - Creates a square wave though turning on and off a digital output
 Emulates an analogue signal
 - Can be used in such applications as dimming lights or playing sounds
-![](http://i.stack.imgur.com/LykY8.png)
+- Voltage is contorted by the duty cycle, if the voltage is applied for half the time you will get 50% duty cycle as seen in the accompanying picture
+- Frequency is how often the duty cycle is output
+- If connected to an LED a Duty cycle of 50% will half the amount of light produced by the LED
+![PWM Explained](http://i.imgur.com/g6XamnG.jpg)
 
 RX and TX 
 - Receive and Transmit respectively, this is how though the USB-Serial adapter the computer can program the ESP8266
