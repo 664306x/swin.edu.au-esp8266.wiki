@@ -165,6 +165,7 @@ print(wifi.ap.getip()) -- show the IP address that has been assigned to the devi
 3.Once verified that the IP address is assigned to the ESP8266. A simple http webserver can be created on the ESP8266 and host to any device connected to it.
 
 
+
 **Try out the following code, just copy it to the ESPlorer:**
 ```lua
 srv=net.createServer(net.TCP)
