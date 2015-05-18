@@ -56,7 +56,7 @@ It is recommended to use the latest firmware, since NodeMCU is still young. In c
 **Note:** A glitch might occur that look like this. It can be ignored but can be fixed by clicking on the ‘close’ button and on the ‘open’ button again.  
 ![esplorerGlitchmay](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/esplorer%20an%20error%20might%20occur.png)   
 
-9.An output like in the screenshot below should be shown.‘=node.heap()’ is a LAU API command which returns a heap size. successfully issuing the command indicates that the LUA firmware is successfully installed.
+9.An output like in the screenshot below should be shown.‘=node.heap()’ is a LAU API command which returns a heap size. Successfully issuing the command indicates that the LUA firmware is successfully installed.
 ![esplorerheap](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/esplorer%20click%20issuing%20node%20heap.png)  
 
 10.Now to send a command to the ESP8266 and get a response. Type ‘print(“Hello World”)’ on the left panel and click on the button ‘Send to ESP’ at the bottom of the left panel. If in the correct mode, it will response with Hello World.  
