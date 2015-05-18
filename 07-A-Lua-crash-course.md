@@ -1,4 +1,4 @@
-**Table of Contents**
+**Table of Contents**  
 [Boolens](#bool)
 
 ## Variables
@@ -50,8 +50,8 @@ Strings, ("a string"). Using double or single quotes is fine, but end with the s
 |                                  |   |
 | ..   | Thus operator concatenates two strings.                                                                                                |
 |                                                           |   |              
-         
-[Boolean](#bool)
+        
+<a name="bool"/>
 ### Boolean
 Boolean, a true or false variable. The keywords are lower case "true" and "false".
 ### nil
