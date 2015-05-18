@@ -1,0 +1,115 @@
+In this project we will build a home security system (We take no responsibility if your things get stolen, this is a hobby/proof of concept project!) for about $6, demonstrating one of the ESP8266's biggest advantages... its darn cheap!
+
+##Outcomes##  
+- Using digital sensors with the ESP8266.
+- Using the PWM functions of NodeMCU.
+- Understanding and using the MQTT protocol for Internet of Things.
+
+##Equipment##  
+For this project I have used the following equipment. I will upload a neater, non prototype version in the future (solder instead of breadboard etc.)
+- ESP8266_012 evaluation board. _You can use an esp8266-01 for this project as you only require 2 GPIO pins, however please read the note under wiring step X_
+- Small breadboard.
+- PIR motion detector.
+- DuPont cables.
+
+##Wiring##  
+_Refer to the table at the end for a summary_  
+1. Connect the ESP8266 to your PC via TxD and RxD.
+2. Create a ground channel on the breadboard(refereed to herein as BbA) from the ESP8266
+3. Connect an internal PC speakers (square wave speaker) ground to the breadboard ground channel(BbA), and its postive to an ESP8266 GPIO. For the code example to run, we are using GPIO12.
+4. Connect the PIR motion sensor.
+   1. Ground to the breadboard ground channel(BbA).
+   2. Out to an ESP8266 GPIO, For the code example to run, we are using GPIO13.
+   3. Positive volts to a new breadboard channel (refereed to herein as BbB).
+5. Connect from a 3.3v power source to BbB. In my setup I used the Vcc out from my USB with voltage regulator for this power line.
+6. Provide the ESP8266 chip with 3.3v power from another source, such as batteries and a voltage regulator.
+
+**We are not sharing power between the PIR and ESP8266 as the battery on the ESP8266_012 doesn't seem to supply adequate amperage for both during WiFi connection**You may experiment freely with power to find what works, but if you are having trouble connecting to your WiFi try looking here.
+
+##Lua Code##
+1. Open ESPlorer and open the com connection.
+2. Send the following code to the ESP8266. Take note to replace "YourSSID" and "YourPassword" with you networks SSID and WiFi password. 
+```lua
+wifi.setmode(wifi.STATION)
+wifi.sta.config("YourSSID", "YourPassword")
+wifi.sta.connect()
+tmr.delay(1000000)
+print("status: "..wifi.sta.status())
+print(wifi.sta.getip())
+```
+The reason we call tmr.delay() after the call to wifi.sta.connect() is to allow the chip some time to authenticate and connect. If you do not get output "status: 5", troubleshoot according to the output of the wifi.sta.status() call, as per the table below.
+
+    0: STATION_IDLE,  
+    1: STATION_CONNECTING,       --the delay may have been too short, try issuing a call to status again.
+    2: STATION_WRONG_PASSWORD,  
+    3: STATION_NO_AP_FOUND,  
+    4: STATION_CONNECT_FAIL,  
+    5: STATION_GOT_IP.  
+
+3. Send the following code to the esp8266. Don't worry about the meaning yet, we will explain each section below in the code explanation section.
+```lua
+tmr.stop(0)
+
+gpio.write(7,gpio.LOW)
+gpio.mode(7,gpio.INPUT)
+gpio.write(6,gpio.LOW)
+gpio.mode(6,gpio.OUTPUT)
+pwm.setup(6, 500, 512)
+
+published=false
+
+m = mqtt.Client("clientid", 120, "user", "password")
+m:lwt("/lwt", "offline", 0, 0)
+m:on("connect", function(con) print ("connected") end)
+m:on("offline", function(con) print ("offline") end)
+
+m:on("message", function(conn, topic, data)
+  print(topic .. ":" )
+  if data ~= nil then
+    print(data)
+  end
+end)
+
+m:connect("iot.eclipse.org", 1883, 0, function(conn) print("connected") end)
+tmr.delay(1000000)
+m:subscribe("/cab309eb-d5c1-47b3-b65f-90056d70d71d",0, function(conn) print("subscribe success") end)
+
+function poll()
+ a = gpio.read(7)
+ print('gpio13: '..a)
+ if a==1 then
+  if not published then
+   pwm.start(6)
+   writeToServer('motion detected at: '..tmr.now())
+   published=true
+  end
+ else
+  pwm.stop(6)
+  published=false
+ end
+end
+
+function writeToServer(msg)
+    --m:connect("iot.eclipse.org", 1883, 0, function(conn) print("connected") end)
+    --m:subscribe("/cab309eb-d5c1-47b3-b65f-90056d70d71d",0, function(conn) print("subscribe success") end)
+    m:publish("/cab309eb-d5c1-47b3-b65f-90056d70d71d",msg,0,0, function(conn) print("sent") end)
+    --m:close();
+end
+
+tmr.alarm(0,500,1,poll)
+```
+4. You should now see print statements polling in ESPlorer. A 0 shows the PIR motion sensor is not reading motion, Whilst a 1 shows there is motion. Try sticking your hand in front of the PIR motion sensor.
+5. Did you feel the nostalgia? You should have noticed three things then,
+    1. The ESPlorer output started showing 1's.
+    2. The Speaker made sounds.
+    3. You saw a GUID, and a message like "motion detected at ###". This message was sent to a server on the internet by the MQTT protocol, then read of the server, back to the ESP8266! Don't believe me? I will prove it in the next step. 
+
+##MQTT##  
+MQTT is a protocol designed for the sending and receiving of small amounts of data, specifically for the Internet of Things. In order to use MQTT there are 3 basic steps.
+1. Set up a 'Broker' server. A Broker server listens for messages and then sends them out to all clients who are subscribed to its 'topic'. You can build and run your own, or take advantage of open servers like I have in this project. Off course outside the prototyping realm we would not want to use an open server for our security system! You can see the server I'm using in the code explanation section.
+2. Set up a Client. A Client connects to a Broker server, subscribes to a topic and then either (or both) publishes messages and receives messages.
+3. Set up a second Client. There really wouldn't be much point in using MQTT if you don't need the data to get somewhere else would there? Just subscribe to the same topic, and you have communication.
+
+
+
+
