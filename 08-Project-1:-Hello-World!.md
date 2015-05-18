@@ -37,7 +37,7 @@ To start off, we want to know which index to use. NodeMCU needs the correspondin
 |    5     |    GPIO14	 |    12    |  GPIO10      |
 |    6     |    GPIO12	 |          |              |
 
-* 0 (GPIO16) can only be used as gpio read/write. no interrupt supported. no pwm/i2c/ow supported.
+*0 (GPIO16) can only be used as gpio read/write. no interrupt supported. no pwm/i2c/ow supported.
 This my become a problem in your own personal projects however it will not interfere with this guide
 
 
