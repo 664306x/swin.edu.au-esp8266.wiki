@@ -126,10 +126,78 @@ Lets listen to our ESP8266. You could easily do this on another ESP8266, but sin
     7. Select the iot.eclipse.org tab at the top, you should have a tab with our topic's name.
     8. Right click it and subscribe to it.
 3. OK! now MQTT-spy is running, lets see if its paying attention... So, wave your handing in front of the PIR motion sensor.
-4. Enjoy reading your wonderful message on your computer screen, all the way from a few centimeters to your left (or right?)
+4. Enjoy reading your wonderful message on your computer screen, all the way from a few centimeters to your left (or right?) ...via Ottawa, Canada!* 
+
+*the iot.eclipse.org server is in Canada
 
 ##Code Explanation  
- 
+In this section various parts of the code are explained.    
+- The PIR sensor works by putting out a high voltage when it detects motion.  
+- PWM is essentially, the ESP8266 is switching this pin from high to low at a frequency of 500 times per second (the second argument).  
+```lua
+gpio.write(7,gpio.LOW)
+gpio.mode(7,gpio.INPUT)   -- with gpio13 as an input, we can read the PIR Motion sensors output.
+gpio.write(6,gpio.LOW)
+gpio.mode(6,gpio.OUTPUT)  -- this line is a bug fix, and might not be required in newer firmware versions
+pwm.setup(6, 500, 512)    -- GPIO12 (index 6) is set up as a Pulse Width Modulator. 
+```  
+- An alternative method would have been to set it as gpio.INTERRUPT, then code it to call the function 'poll' on change, removing the need for alarm 0 and the status boolean flag. 
+```lua
+gpio.mode(7,gpio.INTERUPT)
+gpio.trig(7,"both",poll) 
+```
+
+Next we have the poll function, which is where the code is run from.
+```lua
+function poll()
+ a = gpio.read(7)       --read the current state of the PIR Motion sensor
+ print('gpio13: '..a)   --print (more for debugging that anything else)
+ if a==1 then           --a 1 indicates motion
+  if not published then --we want to avoid spamming the server
+   pwm.start(6)         --start the square wave on the gpio, thus starting the sound in the speaker
+   writeToServer('motion detected at: '..tmr.now())  --call the function which sends a message over MQTT
+   published=true
+  end
+ else
+  pwm.stop(6)           --stop the square wave on gpio
+  published=false
+ end
+end
+```  
+The poll function is called every half second by this line.   
+```lua
+tmr.alarm(0,500,1,poll) --args{0}: ID,args{1}: Milli-seconds,args{2}: repeat,args{3}: function to call,
+```
+
+Finally we have the code relating to the MQTT protocol
+```lua
+m = mqtt.Client("clientid", 120, "user", "password")     --as we are using an open server that does not authenticate, we can use anything for our id, user and password. '120' is our keepalive. If we do not receive anything for 120 seconds, the connection is closed (server goes down, WiFi connection lost ..etc.)
+m:lwt("/lwt", "offline", 0, 0)                           --this is the "last will testament" if the keepalive fails, this function runs (we will print "offline")
+m:on("connect", function(con) print ("connected") end)   -- we assign a function to successful "connect" (we will print "connected")
+m:on("offline", function(con) print ("offline") end)     -- we assign a function to successful "offline" (we will print "offline")
+
+m:on("message", function(conn, topic, data)              -- we assign a function to successful "message" (we will print the received message, if it contains data"). This is where we receive messages.
+  print(topic .. ":" )
+  if data ~= nil then
+    print(data)
+  end
+end)
+
+m:connect("iot.eclipse.org", 1883, 0, function(conn) print("connected") end)  -- Define the connect function. args are [server, port, secure, function to call when connected]
+tmr.delay(1000000)     --we are just giving the internet time to establish the connection.
+m:subscribe("/cab309eb-d5c1-47b3-b65f-90056d70d71d",0, function(conn) print("subscribe success") end)  --define the subscribe function. Args are [topic identifier. You should use a GUID or other random,QoS level, function to call when subscribed]. This is where we choose what messages to receive.
+```
+```lua
+function writeToServer(msg)
+    --m:connect("iot.eclipse.org", 1883, 0, function(conn) print("connected") end)
+    --m:subscribe("/cab309eb-d5c1-47b3-b65f-90056d70d71d",0, function(conn) print("subscribe success") end)
+    m:publish("/cab309eb-d5c1-47b3-b65f-90056d70d71d",msg,0,0, function(conn) print("sent") end)  --this is how we actually send a message to the broker.
+    --m:close();
+end
+```
+
+
+
 
 
 
