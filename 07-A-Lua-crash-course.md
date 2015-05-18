@@ -1,4 +1,4 @@
-**Table of Contents**
+**Table of Contents**  
 [Variables](#variables)    
 [Numbers](#numbers)    
 [Strings](#string)      
