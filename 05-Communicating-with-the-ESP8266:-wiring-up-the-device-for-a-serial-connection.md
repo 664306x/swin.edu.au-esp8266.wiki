@@ -63,7 +63,7 @@ _refer to the table below for a summary_
 **Testing the Connection**
 
 1.Connect the USB cable to the serial to USB device and the computer.  
-![](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/wiringToPc/esp8266%20is%20connected%20to%20pc%20thru%20ftdi.jpg)  
+![](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/wiringToPc/esp8266%20is%20connected%20to%20pc.jpg)  
 
 2.Open the ESPlorer that is provided (via the installer). Make sure the USB cable is connected to the computer so the ESPlorer can detect which COM port is available. **This should be the same as the one you noted previously in step 6.**   
 
