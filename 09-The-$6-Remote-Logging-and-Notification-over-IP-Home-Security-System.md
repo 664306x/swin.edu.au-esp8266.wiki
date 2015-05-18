@@ -1,34 +1,34 @@
-In this project we will build a home security system (We take no responsibility if your things get stolen, this is a hobby/proof of concept project!) for about $6, demonstrating one of the ESP8266's biggest advantages... its darn cheap!
+In this project we will build a home security system for about $6 (We take no responsibility if your things get stolen, this is a hobby/proof of concept project!), demonstrating one of the ESP8266's biggest advantages... its darn cheap!
 
-##Outcomes##  
+##Outcomes   
 - Using digital sensors with the ESP8266.
 - Using the PWM functions of NodeMCU.
 - Understanding and using the MQTT protocol for Internet of Things.
 
-##Equipment##  
+##Equipment  
 For this project I have used the following equipment. I will upload a neater, non prototype version in the future (solder instead of breadboard etc.)
 - ESP8266_012 evaluation board. _You can use an esp8266-01 for this project as you only require 2 GPIO pins, however please read the note under wiring step X_
 - Small breadboard.
 - PIR motion detector.
 - DuPont cables.
 
-##Wiring##  
+##Wiring  
 _Refer to the table at the end for a summary_  
-1. Connect the ESP8266 to your PC via TxD and RxD.
-2. Create a ground channel on the breadboard(refereed to herein as BbA) from the ESP8266
-3. Connect an internal PC speakers (square wave speaker) ground to the breadboard ground channel(BbA), and its postive to an ESP8266 GPIO. For the code example to run, we are using GPIO12.
-4. Connect the PIR motion sensor.
-   1. Ground to the breadboard ground channel(BbA).
-   2. Out to an ESP8266 GPIO, For the code example to run, we are using GPIO13.
-   3. Positive volts to a new breadboard channel (refereed to herein as BbB).
-5. Connect from a 3.3v power source to BbB. In my setup I used the Vcc out from my USB with voltage regulator for this power line.
-6. Provide the ESP8266 chip with 3.3v power from another source, such as batteries and a voltage regulator.
+1. Connect the ESP8266 to your PC via TxD and RxD.  
+2. Create a ground channel on the breadboard(refereed to herein as BbA) from the ESP8266.  
+3. Connect an internal PC speakers (square wave speaker) ground to the breadboard ground channel(BbA), and its postive to an ESP8266 GPIO. For the code example to run, we are using GPIO12.  
+4. Connect the PIR motion sensor.  
+   1. Ground to the breadboard ground channel(BbA).  
+   2. Out to an ESP8266 GPIO, For the code example to run, we are using GPIO13.  
+   3. Positive volts to a new breadboard channel (refereed to herein as BbB).  
+5. Connect from a 3.3v power source to BbB. In my setup I used the Vcc out from my USB with voltage regulator for this power line.  
+6. Provide the ESP8266 chip with 3.3v power from another source, such as batteries and a voltage regulator.  
 
-**We are not sharing power between the PIR and ESP8266 as the battery on the ESP8266_012 doesn't seem to supply adequate amperage for both during WiFi connection**You may experiment freely with power to find what works, but if you are having trouble connecting to your WiFi try looking here.
+**We are not sharing power between the PIR and ESP8266 as the battery on the ESP8266_012 doesn't seem to supply adequate amperage for both during WiFi connection.** You may experiment freely with power to find what works, but if you are having trouble connecting to your WiFi try looking here.
 
-##Lua Code##
-1. Open ESPlorer and open the com connection.
-2. Send the following code to the ESP8266. Take note to replace "YourSSID" and "YourPassword" with you networks SSID and WiFi password. 
+##Lua Code
+1. Open ESPlorer and open the com connection.  
+2. Send the following code to the ESP8266. Take note to replace "YourSSID" and "YourPassword" with your networks SSID and WiFi password.   
 ```lua
 wifi.setmode(wifi.STATION)
 wifi.sta.config("YourSSID", "YourPassword")
@@ -46,7 +46,7 @@ The reason we call tmr.delay() after the call to wifi.sta.connect() is to allow 
     4: STATION_CONNECT_FAIL,  
     5: STATION_GOT_IP.  
 
-3. Send the following code to the esp8266. Don't worry about the meaning yet, we will explain each section below in the code explanation section.
+3. Send the following code to the esp8266. Don't worry about the meaning yet, we will explain each section below in the code explanation section.  
 ```lua
 tmr.stop(0)
 
@@ -98,17 +98,36 @@ end
 
 tmr.alarm(0,500,1,poll)
 ```
-4. You should now see print statements polling in ESPlorer. A 0 shows the PIR motion sensor is not reading motion, Whilst a 1 shows there is motion. Try sticking your hand in front of the PIR motion sensor.
+4. You should now see print statements polling in ESPlorer. A 0 shows the PIR motion sensor is not reading motion, Whilst a 1 shows there is motion. Try sticking your hand in front of the PIR motion sensor.  
 5. Did you feel the nostalgia? You should have noticed three things then,
-    1. The ESPlorer output started showing 1's.
-    2. The Speaker made sounds.
-    3. You saw a GUID, and a message like "motion detected at ###". This message was sent to a server on the internet by the MQTT protocol, then read of the server, back to the ESP8266! Don't believe me? I will prove it in the next step. 
+    1. The ESPlorer output started showing 1's.  
+    2. The Speaker made sounds.  
+    3. You saw a GUID, and a message like "motion detected at ###". This message was sent to a server on the internet by the MQTT protocol, then read back of the server, then printed by the ESP8266! Don't believe me? I will prove it in the next step.   
 
 ##MQTT##  
-MQTT is a protocol designed for the sending and receiving of small amounts of data, specifically for the Internet of Things. In order to use MQTT there are 3 basic steps.
-1. Set up a 'Broker' server. A Broker server listens for messages and then sends them out to all clients who are subscribed to its 'topic'. You can build and run your own, or take advantage of open servers like I have in this project. Off course outside the prototyping realm we would not want to use an open server for our security system! You can see the server I'm using in the code explanation section.
-2. Set up a Client. A Client connects to a Broker server, subscribes to a topic and then either (or both) publishes messages and receives messages.
-3. Set up a second Client. There really wouldn't be much point in using MQTT if you don't need the data to get somewhere else would there? Just subscribe to the same topic, and you have communication.
+MQTT is a protocol designed for the sending and receiving of small amounts of data, specifically for the Internet of Things. 
+
+In order to use MQTT there are 3 basic steps.
+1. Set up a 'Broker' server. A Broker server listens for messages and then sends them out to all clients who are subscribed to its 'topic'. You can build and run your own, or take advantage of open servers like I have in this project. Off course outside the prototyping realm we would not want to use an open server for our security system! You can see the server I'm using in the code explanation section.  
+2. Set up a Client. A Client connects to a Broker server, subscribes to a topic and then either (or both) publishes messages and receives messages.  
+3. Set up a second Client. There really wouldn't be much point in using MQTT if you don't need the data to get somewhere else would there? Just subscribe to the same topic, and you have communication.  
+
+Lets listen to our ESP8266. You could easily do this on another ESP8266, but since I'm a little low on power... I'm going to show you how to do it on your PC.
+1. Browse to the GIT page of the program called 'MQTT-spy' [MQTT-spy](https://github.com/kamilfb/mqtt-spy/wiki/Downloads). MQTT-spy is a GUI application for using MQTT. If you want to know more about it, the git page is right there!
+2. After running MQTT-spy, click 'Connections'/'new connections'.
+    1. Use the default connection name (or you could use your name...)
+    2. In the 'Connectivity' tab, in the 'server URIs' field enter 'iot.eclipse.org'
+    3. In the 'security' tab, encryption should be off.
+    4. In the 'subscriptions' tab, click 'add topic' and replace the topic with '/cab309eb-d5c1-47b3-b65f-90056d70d71d'
+    5. Make sure 'create tab' is clicked.
+    6. Apply, and then close and reopen the connection.
+    7. Select the iot.eclipse.org tab at the top, you should have a tab with our topic's name.
+    8. Right click it and subscribe to it.
+3. OK! now MQTT-spy is running, lets see if its paying attention... So, wave your handing in front of the PIR motion sensor.
+4. Enjoy reading your wonderful message on your computer screen, all the way from a few centimeters to your left (or right?)
+
+##Code Explanation  
+ 
 
 
 
