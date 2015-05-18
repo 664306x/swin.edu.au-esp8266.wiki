@@ -41,9 +41,9 @@ To start off, we want to know which index to use. NodeMCU needs the correspondin
 This my become a problem in your own personal projects however it will not interfere with this guide
 
 
-1.Start by opening the ESPlorer with the ESP8266 connected to the computer and click on the ‘open’ port button.
+1.Start by opening the ESPlorer with the ESP8266 connected to the computer and click on the ‘open’ port button.  
+**Note:** If there is no COM port in the text box above you may need to click the refresh button on the right hand side of the open button. Also Make sure the COM port is the same as you discovered in Section 5 (Communicating with the ESP8266: wiring up the device for a serial connection, Step 6)  
 
-Note: If there is no COM port in the text box above you may need to click the refresh button on the right hand side of the open button. Also Make sure the COM port is the same as you discovered in Section 5 (Communicating with the ESP8266: wiring up the device for a serial connection, Step 6)
 2.To turn on/off the LED on the breadboard, the GPIO0 needs to be set to output mode, and then set to high to turn on and low to turn off. The corresponding IO index to the GPIO0 is pin 3 from the table.  
 The code is as follows:    
 **Note:** for the ESP8266_12 besides the GPIO12,13,15 the rest of the GPIO pins works oppositely. The LED will turn on when set low and off when set high.
