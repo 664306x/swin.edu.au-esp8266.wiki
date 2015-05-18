@@ -156,9 +156,9 @@ There is no native "switch" in Lua, but the same functionality can be achieved b
 ```
 Our 'switch' can be used as below   
 ```lua
-    case[1](x)
+    case[1]("no ip address")
 ```  
-The output would be: "fail with exit code: 1"
+The output would be: "fail with exit code: no ip address"
 <a name="functions"/>
 ## Functions
 Lua function example  
