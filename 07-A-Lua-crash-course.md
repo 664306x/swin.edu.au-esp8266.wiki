@@ -156,8 +156,9 @@ There is no native "switch" in Lua, but the same functionality can be achieved b
 ```
 Our 'switch' can be used as below   
 ```lua
-    action[case](params)
-```
+    case[1](x)
+```  
+The output would be: "fail with exit code: 1"
 <a name="functions"/>
 ## Functions
 Lua function example  
