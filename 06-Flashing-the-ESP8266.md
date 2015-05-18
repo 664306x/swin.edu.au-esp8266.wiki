@@ -1,6 +1,6 @@
 Before continuing you should be able to wire the serial connection and verify that it is working correctly (Section 5 - Communicating with the device).
 
-##1. Wiring the chip to enter flash mode  
+##Wiring the chip to enter flash mode  
 
 ###Objective:
 * Enter flash mode on the ESP8266-1 and ESP8266-12
