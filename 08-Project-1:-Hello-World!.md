@@ -37,6 +37,10 @@ To start off, we want to know which index to use. NodeMCU needs the correspondin
 |    5     |    GPIO14	 |    12    |  GPIO10      |
 |    6     |    GPIO12	 |          |              |
 
+* 0 (GPIO16) can only be used as gpio read/write. no interrupt supported. no pwm/i2c/ow supported.
+This my become a problem in your own personal projects however it will not interfere with this guide
+
+
 1.Start by opening the ESPlorer with the ESP8266 connected to the computer and click on the ‘open’ port button.
 
 2.To turn on/off the LED on the breadboard, the GPIO0 needs to be set to output mode, and then set to high to turn on and low to turn off. The corresponding IO index to the GPIO0 is pin 3 from the table.  
