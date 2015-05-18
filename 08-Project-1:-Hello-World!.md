@@ -43,6 +43,7 @@ This my become a problem in your own personal projects however it will not inter
 
 1.Start by opening the ESPlorer with the ESP8266 connected to the computer and click on the ‘open’ port button.
 
+Note: If there is no COM port in the text box above you may need to click the refresh button on the right hand side of the open button. Also Make sure the COM port is the same as you discovered in Section 5 (Communicating with the ESP8266: wiring up the device for a serial connection, Step 6)
 2.To turn on/off the LED on the breadboard, the GPIO0 needs to be set to output mode, and then set to high to turn on and low to turn off. The corresponding IO index to the GPIO0 is pin 3 from the table.  
 The code is as follows:    
 **Note:** for the ESP8266_12 besides the GPIO12,13,15 the rest of the GPIO pins works oppositely. The LED will turn on when set low and off when set high.
@@ -56,6 +57,8 @@ Try this code out by copying and pasting it to one of the snippets in ESPlorer.
 
 3.Send the commands to the ESP8266 by clicking the ‘Send to ESP’ button. The LED will turn on.
 
+![Example Picture of running a script](http://imgur.com/YHEKsXcG)
+
 4.In order to turn it back off, change the code to ‘gpio.LOW’.
 ```lua
 gpio.write(3, gpio.LOW) -- set GPIO0 to low              
@@ -66,18 +69,18 @@ To read the state of the pin use this command. 0 is set low, 1 is set high.
 print(gpio.read(3))
 ```
 
-5.To adjust the brightness of the LED, the PWM command is issued: pwm.setup(pin, clock, duty) where pin is the index 1-12, clock is the pwm frequency 1-1000 (the lower the clock the slower the LED flicker the higher the clock the faster the LED flicker) and duty is the duty cycle 0-1023 (the lower the duty cycle the lower the brightness the higher it is the brighter it gets)   
+5.To adjust the brightness of the LED, the PWM (Pulse Width Modulation, Read more about this in Section 3 Equipment) command is issued: pwm.setup(pin, clock, duty) where pin is the index 1-12, clock is the PWM frequency 1-1000 (the lower the clock the slower the LED flicker the higher the clock the faster the LED flicker) and duty is the duty cycle 0-1023 (the lower the duty cycle the lower the brightness the higher it is the brighter it gets)   
 
 ```lua
-pwm.setup(3, 100, 512) -- set pin index 3 as pwm output, frequency is 100Hz, duty cycle is half.
-pwm.start(3) -- start pwm          
+pwm.setup(3, 100, 512) -- set pin index 3 as PWM output, frequency is 100Hz, duty cycle is half.
+pwm.start(3) -- start PWM          
 ```
 
-To stop the pwm and quit the pwm mode, issue the following commands:
+To stop the pwm and quit the PWM mode, issue the following commands:
 
 ```lua
-pwm.stop(3) -- stop pwm for pin index 3
-pwm.close(3) -- quit pwm for pin index 3        
+pwm.stop(3) -- stop PWM for pin index 3
+pwm.close(3) -- quit PWM for pin index 3        
 ```
 
 6.To turn on and off the LED repeatedly the timer alarm is used. Try sending the following code snippet:
