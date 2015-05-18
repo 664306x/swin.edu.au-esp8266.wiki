@@ -1,13 +1,29 @@
-**Table of Contents**  
-[Boolens](#bool)
+**Table of Contents**
+[Variables](#variables)    
+[Numbers](#numbers)    
+[Strings](#string)      
+[Boolens](#bool)  
+[Operators](#operators)  
+[If](#if)  
+[Loop](#loop)  
+[Switch](#switch)  
+[Function](#function)  
+[Table](#table)  
+[Modules](#modules)  
+[Math](#math)  
 
+<a name="variables"/>
 ## Variables
 Variable names must be single words containing only characters, numbers or underscores. They can be local or global. As Lua is type free, there is no need to specify a type before the variable name (as in C languages).
 Lua supports the following variable types;
+
+<a name="numbers"/>
 ### Numbers
 As Lua is type free, you do not need to worry about ints or floats etc. Lua will handle the precision as needed.  
 For negatives, use the '-'(minus) character BEFORE the number.  
 For decimals, use the '.'(dot) character at the decimal place, NOT the ','(comma) character.
+
+<a name="strings"/>
 ### Strings
 Strings, ("a string"). Using double or single quotes is fine, but end with the same one as started with.
 
@@ -59,6 +75,8 @@ Nil means nothing, and as such you will get it back whenever you call something 
 nil can be used to destroy a variable as well, in the following manner;  
 `killMe = nil`  
 Lua garbage collector will free the memory up on its next pass.
+
+<a name="operators"/>
 ## Operators / Conditionals
 ### Arithmetic
 | Operator | Description        |
@@ -86,6 +104,7 @@ Lua garbage collector will free the memory up on its next pass.
 | >=       | True if the value of left operand is greater than or equal to the value of right operand. |
 | <=       | True if the value of left operand is less than or equal to the value of right operand.    |
 
+<a name="if"/>
 ## If Statements
 ```lua
 if a == 1 then       
@@ -97,6 +116,7 @@ else
 end                
 ```
 
+<a name="loops"/>
 ## Loops
 **While**  
 ```lua
@@ -123,6 +143,22 @@ until( a > 5 )
 ```  
 
 Loops can be nested, and using the 'break' keyword, you can exit them early.
+
+<a name="switch"/>
+##Switch  
+There is no native "switch" in Lua, but the same functionality can be achieved by using many if / elseif statements. A more elegant solution however would be to use tables.  
+```lua
+    case = {
+      [1] = function (x) print('fail with exit code: '..x) end,
+      [0] = function (x) print('success with exit code: '..x) end,
+      ["three"] = function (x) print('error message: '..x) end,
+    }
+```
+Our 'switch' can be used as below   
+```lua
+    action[case](params)
+```
+<a name="functions"/>
 ## Functions
 Lua function example  
 ```lua
@@ -147,6 +183,8 @@ And then calling,
 func = sum()
 a = multiply(2,2,func)
 ```
+
+<a name="tables"/>
 ## Tables (Lists, Dictionaries, Modules, Objects ...etc)
 A table is a collection of objects (of any type). As such it can be used for something as simple as a array or list, to more advanced collections like a dictionary/hashmap. It is also the way OOP like coding is implemented in LUA.
 
@@ -180,6 +218,7 @@ print(table1[1],table1["two"] )
 | table.sort (table [, comp])                                                                   |   |
 | Sorts the table based on optional comparator argument.                                        |   | 
 
+<a name="modules"/>
 ##Modules
 ```lua
 local speech =  {}
@@ -207,6 +246,7 @@ speech.sad("Beetroot")
 - The module and the file that uses it need to be same directory.
 - Module name and its file name should be the same.
 
+<a name="math"/>
 ## Math
 
 
