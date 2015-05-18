@@ -104,15 +104,17 @@ tmr.alarm(0,500,1,poll)
     2. The Speaker made sounds.  
     3. You saw a GUID, and a message like "motion detected at ###". This message was sent to a server on the internet by the MQTT protocol, then read back of the server, then printed by the ESP8266! Don't believe me? I will prove it in the next step.   
 
-##MQTT##  
+##MQTT  
 MQTT is a protocol designed for the sending and receiving of small amounts of data, specifically for the Internet of Things. 
 
 In order to use MQTT there are 3 basic steps.
+
 1. Set up a 'Broker' server. A Broker server listens for messages and then sends them out to all clients who are subscribed to its 'topic'. You can build and run your own, or take advantage of open servers like I have in this project. Off course outside the prototyping realm we would not want to use an open server for our security system! You can see the server I'm using in the code explanation section.  
 2. Set up a Client. A Client connects to a Broker server, subscribes to a topic and then either (or both) publishes messages and receives messages.  
 3. Set up a second Client. There really wouldn't be much point in using MQTT if you don't need the data to get somewhere else would there? Just subscribe to the same topic, and you have communication.  
 
 Lets listen to our ESP8266. You could easily do this on another ESP8266, but since I'm a little low on power... I'm going to show you how to do it on your PC.
+
 1. Browse to the GIT page of the program called 'MQTT-spy' [MQTT-spy](https://github.com/kamilfb/mqtt-spy/wiki/Downloads). MQTT-spy is a GUI application for using MQTT. If you want to know more about it, the git page is right there!
 2. After running MQTT-spy, click 'Connections'/'new connections'.
     1. Use the default connection name (or you could use your name...)
