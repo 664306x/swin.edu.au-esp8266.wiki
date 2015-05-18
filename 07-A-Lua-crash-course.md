@@ -7,6 +7,7 @@
 [If](#if)  
 [Loop](#loop)  
 [Switch](#switch)  
+[Iterators](#iterators)   
 [Function](#function)  
 [Table](#table)  
 [Modules](#modules)  
@@ -159,6 +160,41 @@ Our 'switch' can be used as below
     case[1]("no ip address")
 ```  
 The output would be: "fail with exit code: no ip address"
+
+<a name="iterators"/>
+## Iterators
+**For**    
+Lua has a for iterator, which will simply iterate. It takes 3 numbers.  
+1)The starting place, written as i = ~.  
+2)The end place inclusive, given as a number.  
+3)The amount i changes AFTER each iterator.  
+```lua
+for i=10,0,-1.5 do print(i) end
+```    
+the output from the above would be,  
+10  
+8.5  
+7  
+5.5  
+4  
+2.5  
+1  
+**Pairs**  
+You may also iterate both sides of a table by using the in build iterator with the name 'pairs'. If you have a table like below,  
+```lua
+tbl = {
+  Snes = { 'Super Nintendo', '16', 'chrono trigger' }
+  Nes = { 'Nintendo Entertainment System', '8', 'Mario' }
+  N64 = { 'Nintendo 64', '32 (x2)', 'Goldeneye' }
+}
+```  
+You can iterate it by key and value, and index each element in the values.
+```lua
+for k, v in pairs(tbl) do
+  print(k, v[1], v[2], v[3])
+end
+```  
+ 
 <a name="functions"/>
 ## Functions
 Lua function example  
