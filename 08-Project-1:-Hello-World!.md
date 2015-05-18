@@ -57,7 +57,7 @@ Try this code out by copying and pasting it to one of the snippets in ESPlorer.
 
 3.Send the commands to the ESP8266 by clicking the ‘Send to ESP’ button. The LED will turn on.
 
-![Example Picture of running a script](http://imgur.com/YHEKsXcG)
+![Example Picture of running a script](http://i.imgur.com/YHEKsXc.jpg)
 
 4.In order to turn it back off, change the code to ‘gpio.LOW’.
 ```lua
@@ -123,8 +123,8 @@ It's time to get connected.
 * wifi.SOFTAP acts as an Access Point - the ESP8266 will broadcast an SSID, and other wireless devices will be able to connect to it.
 * wifi.STATIONAP is when the ESP8266 functions in both of the previous modes at once, acting as both a wireless access point and as a client on an existing network.
 
-The following examples show how to set the mode for the ESP8266:  
-**Note: Replace the ‘SSID’ and ‘password’ to your own access point network connection.**
+**The following examples show how to set the mode for the ESP8266:**  
+**Note:** Replace the ‘SSID’ and ‘password’ to your own access point network connection.
 
 Set STATION mode:
 ```lua
@@ -163,7 +163,9 @@ print(wifi.ap.getip()) -- show the IP address that has been assigned to the devi
 ```
 
 3.Once verified that the IP address is assigned to the ESP8266. A simple http webserver can be created on the ESP8266 and host to any device connected to it.
-Copy the following code to the ESPlorer:
+
+
+**Try out the following code, just copy it to the ESPlorer:**
 ```lua
 srv=net.createServer(net.TCP)
 srv:listen(80,function(conn)
@@ -180,7 +182,7 @@ end)
 5.From the ESPlorer IDE it can be seen that the device is accessing the webserver that has been created on the ESP8266.
 
 6.To control the GPIO pin through the webserver on the ESP8266 use the following code. The option list is added to the webserver allowing the option to set the GPIO pin high or low.      
-**Note: Remember to replace the ‘SSID’ and ‘password’ to your own access point network connection.**
+**Try this code out and remember to replace the ‘SSID’ and ‘password’ to your own access point network connection.**
 
 ```lua
 -- Simple web server for the ESP8266, for turning an LED on and off
