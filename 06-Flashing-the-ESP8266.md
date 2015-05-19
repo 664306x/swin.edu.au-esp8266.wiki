@@ -33,9 +33,9 @@ The following will be needed(_both are included in the installer_):
 
 **IMPORTANT: Before trying to flash, make sure the ESPlorer "open" port is closed to prevent flashing issue**
 
-1.Ensure ESP8266's GPIO0 is connected to GND.  
+1. Ensure ESP8266's GPIO0 is connected to GND.  
 2. Connect the ESP8266 with the serial interface to the PC.  
-3. Provide power to the ESP8266. A red light can be seen to indicate the GND is set on GPIO0 on the ESP8266_12. Unfortunately, for the ESP8266_1 there is no straight forward way to verify it as the red light is always on.     
+3. Provide power to the ESP8266. A red light can be seen to indicate the GND is set on GPIO0 on the ESP8266-12. To verify if the GND is set on GPIO0 for the ESP8266-1 is through proper cabling, as the red light is always on.     
 ![esp8266_inflashmode](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/esp8266%2012%20led%20light%20flash%20mode.jpg)  
 
 4.Start the NodeMCU Flasher software (ESP8266Flasher.exe). The COM Port should automatically detect which port is corresponding to the USB/serial adapter if it is connected to the computer.  
