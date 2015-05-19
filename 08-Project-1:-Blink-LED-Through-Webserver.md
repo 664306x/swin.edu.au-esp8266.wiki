@@ -75,6 +75,8 @@ print(wifi.ap.getip()) -- show the IP address that has been assigned to the devi
 
 **Try out the following example code from the NodeMCU website (http://nodemcu.com/index_en.html), by copying it to ESPlorer:**
 ```lua
+-- Simple web server for the ESP8266
+-- Author: NodeMCU.com
 srv=net.createServer(net.TCP)
 srv:listen(80,function(conn)
     conn:on("receive",function(conn,payload)
