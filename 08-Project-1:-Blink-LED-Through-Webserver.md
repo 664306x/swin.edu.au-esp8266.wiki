@@ -1,5 +1,14 @@
 ## Controlling the LED through a simple web server
 
+###Technologies, Tools, and Resources used:
+* An ESP-01 or the ESP8266-12 Full evaluation board, flashed with NodeMCU
+* A PC or laptop to program the device with
+* A 3.3V capable Serial-USB adapter
+* Jumper cables
+* A breadboard
+* An LED
+* A wireless network to connect to
+
 ###The objective:   
 
 * Connect the ESP8266 to an access point
