@@ -48,7 +48,7 @@ This section shows how to wire up the ESP8266-1 to USB device in order to be abl
 5. Connect the CH_PD pin on the ESP8266-01 to VCC or any 3.3v power source.
 6. Ensure that GPIO0 on the ESP8266 is **not** set low via a ground.
 
-_refer to the table below for a summary_
+_Refer to the table below for a summary_   
 
 | ESP8266_01 | Direct/breadboard | serial - USB | Explanation                                        |
 |------------|-------------------|--------------|----------------------------------------------------|
@@ -65,7 +65,7 @@ _refer to the table below for a summary_
 1.Connect the USB cable to the serial to USB device and the computer.  
 ![](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/wiringToPc/esp8266%20is%20connected%20to%20pc.jpg)  
 
-2.Open the ESPlorer that is provided (via the installer). Make sure the USB cable is connected to the computer so the ESPlorer can detect which COM port is available. **This should be the same as the one you noted previously in step 6.**   
+2.Open the ESPlorer that is provided (via the installer). Make sure the USB cable is connected to the computer so the ESPlorer can detect which COM port is available. **This should be the same as the one you noted previously in step 6 installing driver.**   
 
 3.Click on the ‘open’ button to open the port and start communicating with the device. The ‘Open’ ‘DTR’ ‘RTS’ circles should display green if in the correct mode. The output may come out as ERROR if the NodeMCU or MicroPython firmware is not yet flashed.  
 ![](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/wiringToPc/esplorer%20greenlights%20and%20error%20firmware.png)
@@ -109,8 +109,10 @@ This section shows how to wire up the ESP8266-012 to USB device in order to be a
 3. Connect the ground pin on the ESP8266-01 to a ground. This can be done directly by connecting to ground on the usb to serial device, or through a common ground which both connect too.
 4. Connect the VCC pin on the ESO8266-12 to the VCC on the usb serial device, ensuring that the voltage is 3.3v.
 5. Ensure the jumper pin between gpio0 and ground is not inserted. This is the two pins just below the ground pin.
+![jumper](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/jumper.jpg)   
+_Image of a jumper_
 
-_refer to the table below for a summary_  
+_Refer to the table below for a summary_   
 
 | ESP8266 12 Full Eval. Board | serial-USB | Explanation                                        |
 |-----------------------------|------------|----------------------------------------------------|
@@ -122,4 +124,4 @@ _refer to the table below for a summary_
 _Note RxD to RxD and TxD to TxD!! this is due to mislabeling on the evaluation board._
 
 **Testing the Connection**  
-refer to the same section in the esp8266-01 guidance section.
+Refer to the same section in the esp8266-01 guidance section.
