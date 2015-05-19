@@ -19,7 +19,7 @@
 
 It's time to get connected.
 
-1.Connect to an access point and gain internet access, use the following code to achieve this:   
+1.Connect to an access point, use the following code to achieve this:   
 **Note:** Replace the ‘**SSID**’ and ‘**password**’ with the correct name and password for your own wireless network connection.
 ```lua
 wifi.setmode(wifi.STATION) -- connect as a wireless client
