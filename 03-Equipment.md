@@ -7,6 +7,9 @@ The ESP8266-1 chip and layout is shown below.
 ![ESP8266-1 layout](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Layout%20of%20ESP8266-1.jpg)   
 _Layout of the ESP8266 – 1_
 
+![Pin layout of the ESP-01](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/esp-01%20pins.png)
+_The pin layout of the ESP-01 as seen from the bottom_
+
 ESP8266-01 and ESP8266-12 boards are vastly different despite having the same chip.
 
 ESP8266-01 is much simpler and only provides the user with 2 GPIOs (GPIO 0 and GPIO 2), the reset pin and the serial connections (RX and TX)
