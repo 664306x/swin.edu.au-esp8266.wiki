@@ -107,3 +107,5 @@ pwm.close(3) -- quit PWM for pin index 3
 ```lua
 tmr.stop(0) -- stop timer alarm id 0
 ```
+
+Go to [08 Project 1: Blink LED Through Webserver](https://github.com/664306x/swin.edu.au-esp8266/wiki/08-Project-1:-Blink-LED-Through-Webserver) for continuation and extension of the Project 1.  
