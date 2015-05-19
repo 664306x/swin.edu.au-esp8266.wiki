@@ -6,26 +6,26 @@ In this project we will build a home security system for about $6 (We take no re
 - Understanding and using the MQTT protocol for Internet of Things.
 
 ##Equipment  
-For this project I have used the following equipment. I will upload a neater, non prototype version in the future (solder instead of breadboard etc.)
-- ESP8266_012 evaluation board. _You can use an esp8266-01 for this project as you only require 2 GPIO pins, however please read the note under wiring step X_
-- Small breadboard.
+For this project I have used the following equipment.
+- ESP8266_012 evaluation board. _You can use an esp8266-01 for this project as you only require 2 GPIO pins, however please read the note under wiring step 3_
+- Small breadboard. _You could do this without one, but I didn't have a soldering iron_
 - PIR motion detector.
 - DuPont cables.
 
 ##Wiring  
 _Refer to the table at the end for a summary_  
 1. Connect the ESP8266 to your PC via TxD and RxD.  
-2. Create a ground channel on the breadboard(refereed to herein as BbA) from the ESP8266.  
-3. Connect an internal PC speakers (square wave speaker) ground to the breadboard ground channel(BbA), and its postive to an ESP8266 GPIO. For the code example to run, we are using GPIO12.  
+2. Create a ground row on the breadboard(refereed to herein as Bb_G) from the ESP8266.  
+3. Connect an internal PC speakers (square wave speaker) ground to the breadboard ground row(Bb_G), and its positive (+) to an ESP8266 GPIO. For the code example to run without modification, we are using GPIO12.  
 4. Connect the PIR motion sensor.  
 ![PIR Pinout](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/shower/ir%20sensor%20information.png)
-   1. Ground to the breadboard ground channel(BbA).  
-   2. Out to an ESP8266 GPIO, For the code example to run, we are using GPIO13.  
-   3. Positive volts to a new breadboard channel (refereed to herein as BbB).  
-5. Connect from a 3.3v power source to BbB. In my setup I used the Vcc out from my USB with voltage regulator for this power line.  
+   1. Ground to the breadboard ground channel(Bb_G).  
+   2. Out to an ESP8266 GPIO, For the code example to run without modification, we are using GPIO13.  
+   3. Positive volts to a new breadboard channel (refereed to herein as Bb_P).  
+5. Connect from a 3.3v power source to Bb_P. In my setup I used the Vcc out from my USB to serial board.  
 6. Provide the ESP8266 chip with 3.3v power from another source, such as batteries and a voltage regulator.  
 
-**We are not sharing power between the PIR and ESP8266 as the battery on the ESP8266_012 doesn't seem to supply adequate amperage for both during WiFi connection.** You may experiment freely with power to find what works, but if you are having trouble connecting to your WiFi try looking here.
+**We are not using the same power source for the PIR and ESP8266 as the battery on the ESP8266_012 doesn't seem to supply adequate amperage for both during WiFi connection.** You may experiment freely with power to find what works, but if you are having trouble connecting to your WiFi try looking here.
 
 ##Lua Code
 1. Open ESPlorer and open the com connection.  
