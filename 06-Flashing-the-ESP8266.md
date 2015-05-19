@@ -89,4 +89,4 @@ Reminder: To flash a firmware, the GND and GPIO0 need to be set low when power u
 
 4. Once the flash is successful a green mark is shown in the bottom left corner. Remove the jumper on the ESPP8266 GND and GPIO0 to finish the flashing process.  
 
-**Note** If you followed this flashing guide using the IoT Demo firmware and want to test it, continue from here in section ([08A Project 1A: Hello World! using the RGB LED on the ESP 12](#Testing of the IoT Demo Firmware)) of the wiki using "IoT Demo firmware with ESP8266_12 Full evaluation board".
+**Note** If you followed this flashing guide using the IoT Demo firmware and want to test it, continue from here in section ([08A Project 1A: Hello World! using the RGB LED on the ESP 12](https://github.com/664306x/swin.edu.au-esp8266/wiki/08A-Project-1A:-Hello-World!-using-the-RGB-LED-on-the-ESP-12)) of the wiki using "IoT Demo firmware with ESP8266_12 Full evaluation board".
