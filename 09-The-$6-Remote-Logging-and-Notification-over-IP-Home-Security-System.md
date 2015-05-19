@@ -57,6 +57,7 @@ The reason we loop via the alarm is to allow the chip some time to authenticate 
     5: STATION_GOT_IP.  
 
 3. Send the following code to the esp8266. Don't worry about the meaning yet, we will explain each section below in the code explanation section.  
+**You should replace "client:d5c1-47b3-b65f"(ln.11) with something unique**  
 ```lua
 tmr.stop(0)
 
