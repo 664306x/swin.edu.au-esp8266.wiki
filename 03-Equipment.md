@@ -64,14 +64,18 @@ The gap in the middle is used for certain components design to give all of its p
 ##Bread Board Quick Lesson:
 Try connecting an LED:
 
-1. Connect the negative side of the LED (The shorter of the two legs or the flattened side of the bulb of the LED) to any row, then connect the positive side (The longer of the two legs) to a different row.
-2. Using a power source(Battery pack or otherwise) plug the positive (typically red) into the red power column on the side, now plug the Negative line (typically black) into the blue power column also on the side. make sure that the positive and the negative line aren't in the same column.
+1. Connect the negative side of the LED (The shorter of the two legs or the flattened side of the bulb of the LED) to any row within the center area (Typical numbered), then connect the positive side (The longer of the two legs) to a different row. (I.E negative side to row 1 and Positive to Row 3 ) **Remember where you put the Negative and Positive legs as this will be important later**
+
+2. Using a power source(Battery pack or otherwise) plug the positive (typically red) into the red power column on the side (The one right where the red line is), now plug the Negative line (typically black) into the blue power column also on the side (The one right where the blue line is). make sure that the positive and the negative line aren't in the same column.
 ![](http://i.imgur.com/py1uaSa.jpg?1)
-3. Now using a jumper cable connect the red power column to the same row as the positive pin of the LED
-4. Finally connect with a jumper the blue power column to the same row as the negative pin of the LED
+3. Now using a jumper cable connect the red power column to the same row as the positive pin of the LED (Go back to step one and remember which way you plugged it in)
+4. Finally connect with a jumper the blue power column to the same row as the negative pin of the LED (Go back to step one and remember which way you plugged it in)
+
+**The LED should be lit, if you have any problems make sure the LED's legs are in different rows and the power packs cables are in different columns. Check the accompanying picture for an example**
+
 ![](http://i.imgur.com/qGCJCN1.jpg?1)
 
-The LED should be lit, if you have any problems make sure the LED's legs are in different rows and the power packs cables are in different columns. 
+ 
 
 ## Jumper Cables
 
@@ -121,4 +125,4 @@ LEDs must be connected in a circuit the right way. If you connect an LED the wro
 
 Resistors exist simply to reduce voltage and/or current in a circuit. Resistance, voltage and current are all linearly related (a relationship known as Ohm's Law), so increasing resistance will cause a corresponding decrease in the other two. Resistors can be connected in any direction.
 
-Resistors are marked with a standardised series of coloured bands that state their level of resistance.
+Resistors are marked with a standardized series of colored bands that state their level of resistance.
