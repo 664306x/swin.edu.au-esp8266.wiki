@@ -18,10 +18,12 @@ _Refer to the table at the end for a summary_
 2. Create a ground row on the breadboard(refereed to herein as Bb_G) from the ESP8266.  
 3. Connect an internal PC speakers (square wave speaker) ground to the breadboard ground row(Bb_G), and its positive (+) to an ESP8266 GPIO. For the code example to run without modification, we are using GPIO12.  
 4. Connect the PIR motion sensor.  
-![PIR Pinout](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/shower/ir%20sensor%20information.png)
-   1. Ground to the breadboard ground channel(Bb_G).  
-   2. Out to an ESP8266 GPIO, For the code example to run without modification, we are using GPIO13.  
-   3. Positive volts to a new breadboard channel (refereed to herein as Bb_P).  
+![PIR Pinout](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/shower/ir%20sensor%20information.png)  
+
+    1. Ground to the breadboard ground channel(Bb_G).  
+    2. Out to an ESP8266 GPIO, For the code example to run without modification, we are using GPIO13.  
+    3. Positive volts to a new breadboard channel (refereed to herein as Bb_P).  
+**Power**     
 5. Connect from a 3.3v power source to Bb_P. In my setup I used the Vcc out from my USB to serial board.  
 6. Provide the ESP8266 chip with 3.3v power from another source, such as batteries and a voltage regulator.  
 
@@ -31,14 +33,21 @@ _Refer to the table at the end for a summary_
 1. Open ESPlorer and open the com connection.  
 2. Send the following code to the ESP8266. Take note to replace "YourSSID" and "YourPassword" with your networks SSID and WiFi password.   
 ```lua
+function w()
+  status = wifi.sta.status()
+  print("status: "..status)
+  if status ~= 5 then
+     tmr.alarm(0,500,0,w)
+  else
+     print(wifi.sta.getip())
+  end
+end
+
 wifi.setmode(wifi.STATION)
 wifi.sta.config("YourSSID", "YourPassword")
-wifi.sta.connect()
-tmr.delay(1000000)
-print("status: "..wifi.sta.status())
-print(wifi.sta.getip())
+w()
 ```
-The reason we call tmr.delay() after the call to wifi.sta.connect() is to allow the chip some time to authenticate and connect. If you do not get output "status: 5", troubleshoot according to the output of the wifi.sta.status() call, as per the table below.
+The reason we loop via the alarm is to allow the chip some time to authenticate and connect. If you do not get output "status: 5" after 3 or 4 seconds, troubleshoot according to the output of the wifi.sta.status() call, as per the table below.
 
     0: STATION_IDLE,  
     1: STATION_CONNECTING,       --the delay may have been too short, try issuing a call to status again.
@@ -59,7 +68,7 @@ pwm.setup(6, 500, 512)
 
 published=false
 
-m = mqtt.Client("clientid", 120, "user", "password")
+m = mqtt.Client("client:d5c1-47b3-b65f", 120, "user", "password")
 m:lwt("/lwt", "offline", 0, 0)
 m:on("connect", function(con) print ("connected") end)
 m:on("offline", function(con) print ("offline") end)
@@ -70,10 +79,6 @@ m:on("message", function(conn, topic, data)
     print(data)
   end
 end)
-
-m:connect("iot.eclipse.org", 1883, 0, function(conn) print("connected") end)
-tmr.delay(1000000)
-m:subscribe("/cab309eb-d5c1-47b3-b65f-90056d70d71d",0, function(conn) print("subscribe success") end)
 
 function poll()
  a = gpio.read(7)
@@ -97,7 +102,13 @@ function writeToServer(msg)
     --m:close();
 end
 
-tmr.alarm(0,500,1,poll)
+function w()
+    print("connected")
+    m:subscribe("/cab309eb-d5c1-47b3-b65f-90056d70d71d",0, function(conn) print("subscribe success") end)
+    tmr.alarm(0,500,1,poll)
+end
+
+m:connect("iot.eclipse.org", 1883, 0, function(conn) w() end)
 ```
 4. You should now see print statements polling in ESPlorer. A 0 shows the PIR motion sensor is not reading motion, Whilst a 1 shows there is motion. Try sticking your hand in front of the PIR motion sensor.  
 5. Did you feel the nostalgia? You should have* noticed three things then,
@@ -126,12 +137,12 @@ Lets listen to our ESP8266. You could easily do this on another ESP8266, but sin
 2. After running MQTT-spy, click 'Connections'/'new connections'.
     1. Use the default connection name (or you could use your name...)
     2. In the 'Connectivity' tab, in the 'server URIs' field enter 'iot.eclipse.org'
-    3. In the 'security' tab, encryption should be off.
-    4. In the 'subscriptions' tab, click 'add topic' and replace the topic with '/cab309eb-d5c1-47b3-b65f-90056d70d71d'
+    3. In the 'security' tab, enable user authentication should be off.
+    4. In the 'subscriptions' tab, click 'add topic' and replace the topic with '/cab309eb-d5c1-47b3-b65f-90056d70d71d' **press enter key after pasting that in** (you weren't crazy enough to type that in right?)
     5. Make sure 'create tab' is clicked.
-    6. Apply, and then close and reopen the connection.
-    7. Select the iot.eclipse.org tab at the top, you should have a tab with our topic's name.
-    8. Right click it and subscribe to it.
+    6. Apply, and then open the connection.
+    7. Select the iot.eclipse.org tab at the top. You should have a tab with our topic's name.
+    8. Right click it and resubscribe to it.
 3. OK! now MQTT-spy is running, lets see if its paying attention... So, wave your handing in front of the PIR motion sensor.
 4. Enjoy reading your wonderful message on your computer screen, all the way from a few centimeters to your left (or right?) ...via Ottawa, Canada!* 
 
@@ -184,14 +195,14 @@ tmr.alarm(0,500,1,poll)
 
 Finally we have the code relating to the MQTT protocol
 ```lua
---as we are using an open server that does not authenticate, we can use anything for our id, user and password. '120' is our keepalive. 
+--as we are using an open server that does not authenticate, we can use anything unique for our id, anything for user and password. '120' is our keepalive. 
 --If we do not receive anything for 120 seconds, the connection is closed (server goes down, WiFi connection lost ..etc.)
-m = mqtt.Client("clientid", 120, "user", "password") 
+m = mqtt.Client("client:d5c1-47b3-b65f", 120, "user", "password") 
 
 --this is the "last will testament" if the keepalive fails, this function runs (we will print "offline")    
 m:lwt("/lwt", "offline", 0, 0) 
 
--- we assign a function to successful "connect" (we will print "connected")                          
+-- we assign a function to successful on "connect"                         
 m:on("connect", function(con) print ("connected") end)
 
 -- we assign a function to successful "offline" (we will print "offline")   
@@ -203,25 +214,25 @@ m:on("message", function(conn, topic, data)
   if data ~= nil then
     print(data)
   end
-end)
-
--- Define the connect function. args are [server, port, secure, function to call when connected]
-m:connect("iot.eclipse.org", 1883, 0, function(conn) print("connected") end)  
-tmr.delay(1000000) --we are just giving the internet time to establish the connection.
---define the subscribe function. Args are [topic identifier. You should use a GUID or other random,
---QoS level, function to call when subscribed]. This is where we choose what messages to receive.
-m:subscribe("/cab309eb-d5c1-47b3-b65f-90056d70d71d",0, function(conn) print("subscribe success") end)  
+end) 
 ```
 ```lua
 function writeToServer(msg)
     --this is how we actually send a message to the broker.
     m:publish("/cab309eb-d5c1-47b3-b65f-90056d70d71d",msg,0,0, function(conn) print("sent") end)  
 end
+
+function w()
+    print("connected")
+    --define the subscribe function. Args are [topic identifier. You should use a GUID or other random,
+    --QoS level, function to call when subscribed]. This is where we choose what messages to receive.
+    m:subscribe("/cab309eb-d5c1-47b3-b65f-90056d70d71d",0, function(conn) print("subscribe success") end)
+    tmr.alarm(0,500,1,poll) -- begin running the program
+end
+
+-- Define the connect function. args are [server, port, secure, function to call when connected]
+-- once connection is complete, it will call w() which starts the program running.
+m:connect("iot.eclipse.org", 1883, 0, function(conn) w() end)  
 ```
-
-
-
-
-
 
 
