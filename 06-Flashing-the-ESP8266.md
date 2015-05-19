@@ -31,9 +31,11 @@ The following will be needed(_both are included in the installer_):
 - NodeMCU Flasher (available from the installer or at https://github.com/nodemcu/nodemcu-flasher)  
 - NodeMCU firmware (available form the installer or at https://github.com/nodemcu/nodemcu-firmware)   
 
+**IMPORTANT: Before trying to flash, make sure the ESPlorer "open" port is closed to prevent flashing issue**
+
 1.Ensure ESP8266's GPIO0 is connected to GND.  
 2. Connect the ESP8266 with the serial interface to the PC.  
-3. Provide power to the ESP8266. A red light can be seen to indicate it is in flash mode.    
+3. Provide power to the ESP8266. A red light can be seen to indicate the GND is set on GPIO0.    
 ![esp8266_inflashmode](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/esp8266%2012%20led%20light%20flash%20mode.jpg)  
 
 4.Start the NodeMCU Flasher software (ESP8266Flasher.exe). The COM Port should automatically detect which port is corresponding to the USB/serial adapter if it is connected to the computer.  
@@ -42,7 +44,7 @@ The following will be needed(_both are included in the installer_):
 5.Click on the ‘Config’ tab menu to set the firmware path to be flash onto the ESP8266. Default is INTERNAL://NODEMCU with binary 0x00000.  
 ![nodemcuFlashSoftwareConfigTab](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/nodemcu%20windows%20flasher%20config%20tab.png) 
 
-It is recommended to use the latest firmware, since NodeMCU is still young. In config tab click on the gear image to choose the firmware file to flash. Make sure the firmware you want to flash has the check mark.
+It is recommended to use the latest firmware, since NodeMCU is still young. In config tab click on the gear image to choose the firmware file to flash. Make sure the firmware you want to flash has the check mark and have the binary set with 0x00000.
 ![](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/flashlatest.png)
 
 6.Go back to the operation tab. Click on the ‘Flash(F)’ button to start the flashing process. The progress bar will start to increase and the MAC address for the ESP8266 Access Point(AP) and Station(STA) will be showed. The lights of the ESP8266 will flash multiple times during this process.  
