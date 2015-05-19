@@ -10,14 +10,20 @@
 
 It's time to get connected.
 
-1.There are 3 Wi-Fi mode that can be set on the ESP826. In this section we are going to cover on all 3 modes.   
+1.Connect to an access point and gain internet access, use the following code to achieve this:   
+**Note:** Replace the ‘**SSID**’ and ‘**password**’ with the correct name and password for your own wireless network connection.
+```lua
+wifi.setmode(wifi.STATION) -- connect as a wireless client
+wifi.sta.config("SSID", "password") -- set credentials to connect to the existing network
+```
+
+**Information:** There are 3 Wi-Fi mode that can be set on the ESP8266.
 
 * wifi.STATION acts as a wireless client and is used to connect to a wireless Access Point (AP).
 * wifi.SOFTAP acts as an Access Point - the ESP8266 will broadcast an SSID, and other wireless devices will be able to connect to it.
 * wifi.STATIONAP is when the ESP8266 functions in both of the previous modes at once, acting as both a wireless access point and as a client on an existing network.
 
-**The following examples show how to set the mode for the ESP8266:**  
-**Note:** Replace the ‘SSID’ and ‘password’ with the correct name and password for your own wireless network connection.
+The following are the **examples** how to set the mode for the ESP8266:   
 
 Set STATION mode:
 ```lua
@@ -38,11 +44,12 @@ wifi.sta.config("SSID","password") -- configure network credential to connect to
 wifi.ap.config({ssid= "ESP_TEST", pwd="123456789"}) -- configure own SSID as ‘ESP_TEST’ and password of ‘123456789’
 ```
 
-To determine what mode you are in (mode 1 - STATION, mode 2 - SOFTAP, mode 3 - STATIONAP),  
+To **verify** what mode you are in (mode 1 - STATION, mode 2 - SOFTAP, mode 3 - STATIONAP),  
 use this command:
 ```lua
 print(wifi.getmode())
 ```
+
 2.To check if the ESP8266 is connected to the access point. The IP address, subnet mask, and gateway IP address will be shown using the following command. Some useful commands can also be found at the ESPlorer right panel at the bottom.
    
 If in STATION mode:
@@ -56,8 +63,6 @@ print(wifi.ap.getip()) -- show the IP address that has been assigned to the devi
 ```
 
 3.Once verified that the IP address is assigned to the ESP8266. A simple HTTP web server can be created on the ESP8266.
-
-
 
 **Try out the following example code from the NodeMCU website (http://nodemcu.com/index_en.html), by copying it to ESPlorer:**
 ```lua
