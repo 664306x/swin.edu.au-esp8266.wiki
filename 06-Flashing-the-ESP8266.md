@@ -53,7 +53,7 @@ It is recommended to use the latest firmware, since NodeMCU is still young. In c
 7.When successfully flashed, a green check-mark will appear at the bottom left corner. The GPIO0 pin should now be disconnected from GND. (jumper on the GPIO0 and GND should now be removed).  
 ![nodemcuFlasherComplete](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/nodemcu%20windows%20flasher%20flashing%20complete.png)  
 
-8.To test if the firmware is working, open the ESPlorer with the ESP8266 connected to the computer and click on the ‘open’ button. (Make sure the GPIO0 is not still connected to to the GND).
+8.To test if the firmware is working, open the ESPlorer with the ESP8266 connected to the computer and click on the ‘open’ button. (**Make sure the GPIO0 is not still connected to to the GND**).
 ![esploreropenhighlighted](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/esplorer%20click%20open%20highlighted.png)
 **Note:** A glitch might occur that look like this. It can be ignored but can be fixed by clicking on the ‘close’ button and on the ‘open’ button again.  
 ![esplorerGlitchmay](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/esplorer%20an%20error%20might%20occur.png)   
@@ -89,4 +89,4 @@ Reminder: To flash a firmware, the GND and GPIO0 need to be set low when power u
 
 4. Once the flash is successful a green mark is shown in the bottom left corner. Remove the jumper on the ESPP8266 GND and GPIO0 to finish the flashing process.  
 
-**Note** If you followed this flashing guide using the IoT Demo firmware and want to test it, continue from here in section ([08A Project 1A: Hello World! using the RGB LED on the ESP 12](https://github.com/664306x/swin.edu.au-esp8266/wiki/08A-Project-1A:-Hello-World!-using-the-RGB-LED-on-the-ESP-12)) of the wiki using "IoT Demo firmware with ESP8266_12 Full evaluation board".  
+**Note** If you followed this flashing guide using the IoT Demo firmware and want to test it, continue from here in section ([08A Project 1A: Hello World! using the RGB LED on the ESP 12](#Testing of the IoT Demo Firmware)) of the wiki using "IoT Demo firmware with ESP8266_12 Full evaluation board".
