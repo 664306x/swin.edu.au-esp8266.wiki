@@ -26,9 +26,6 @@ This project will cover the 'Hello World!' of hardware, getting a light to turn 
   </figcaption>
 </figure>
 
-
-![Picture of the breadboard setup](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/helloworld_esp1.JPG)
-
 ## Instructions
 
 To start off, we want to know which index to use. NodeMCU needs the corresponding IO index to the GPIO pin. These are presented below. This index is used as the argument to the NodeMCU function for reading a GPIO pin, gpio.read(index).
