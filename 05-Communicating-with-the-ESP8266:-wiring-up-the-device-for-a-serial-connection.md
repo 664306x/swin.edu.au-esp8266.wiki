@@ -94,7 +94,6 @@ You should now be able to
 * Micro USB to USB cable.
 * ESPlorer IDE.
 * ESP8266-012 full evaluation board.
-* 3x aa batteries.
 
 ### ESP8266-012 Connectivity Guide  
 **Installing drivers for serial to usb adapter**  
@@ -108,7 +107,7 @@ This section shows how to wire up the ESP8266-012 to USB device in order to be a
 1. Connect the RxD pin on the ESP8266-12 to the RxD pin on the USB serial device.
 2. Connect the TxD pin on the ESP8266-12 to the TxD pin on the USB serial device.
 3. Connect the ground pin on the ESP8266-01 to a ground. This can be done directly by connecting to ground on the usb to serial device, or through a common ground which both connect too.
-4. Insert 3x aa batteries into the esp8266-012 battery pack. (alternatively connect to the VCC on the usb serial device, ensuring that the voltage is 3.3v)
+4. Connect the VCC pin on the ESO8266-12 to the VCC on the usb serial device, ensuring that the voltage is 3.3v.
 5. Ensure the jumper pin between gpio0 and ground is not inserted. This is the two pins just below the ground pin.
 
 _refer to the table below for a summary_  
