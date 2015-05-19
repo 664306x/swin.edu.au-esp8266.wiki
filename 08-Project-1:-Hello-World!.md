@@ -113,21 +113,21 @@ tmr.stop(0) -- stop timer alarm id 0
 ###The objective:   
 
 * Connect the ESP8266 to an access point
-* Setup the ESP8266 to become its own access point
-* Create and host webserver on the ESP8266 that allow device to connect to it through TCP/IP
-* Control the GPIO pin on ESP8266 from the webserver
-* Run program once ESP8266 boot up
+* Set up the ESP8266 to become a wireless access point
+* Create and host a web server on the ESP8266, that allow device to connect to it through TCP/IP
+* Control the GPIO pin on ESP8266 from the web server
+* Learn how to make a Lua script run automatically on booting the ESP8266
 
 It's time to get connected.
 
-1.There are 3 Wi-Fi mode that can be set on the ESP8266, wifi.STATION, wifi.SOFTAP, and wifi.STATIONAP. In this section we are going to cover on all 3 modes.   
+1.There are 3 Wi-Fi mode that can be set on the ESP826. In this section we are going to cover on all 3 modes.   
 
 * wifi.STATION acts as a wireless client and is used to connect to a wireless Access Point (AP).
 * wifi.SOFTAP acts as an Access Point - the ESP8266 will broadcast an SSID, and other wireless devices will be able to connect to it.
 * wifi.STATIONAP is when the ESP8266 functions in both of the previous modes at once, acting as both a wireless access point and as a client on an existing network.
 
 **The following examples show how to set the mode for the ESP8266:**  
-**Note:** Replace the ‘SSID’ and ‘password’ to your own access point network connection.
+**Note:** Replace the ‘SSID’ and ‘password’ with the correct name and password for your own wireless network connection.
 
 Set STATION mode:
 ```lua
@@ -148,12 +148,12 @@ wifi.sta.config("SSID","password") -- configure network credential to connect to
 wifi.ap.config({ssid= "ESP_TEST", pwd="123456789"}) -- configure own SSID as ‘ESP_TEST’ and password of ‘123456789’
 ```
 
-To determine what mode you are in, mode 1 - STATION, mode 2 - SOFTAP, mode 3 - STATIONAP.  
-Use this command:
+To determine what mode you are in (mode 1 - STATION, mode 2 - SOFTAP, mode 3 - STATIONAP),  
+use this command:
 ```lua
 print(wifi.getmode())
 ```
-2.To check if the ESP8266 is connected to the access point. The ip address, subnet mask, and gateway ip address will be shown using the following command. Some useful commands can also be found at the ESPlorer right panel at the bottom.
+2.To check if the ESP8266 is connected to the access point. The IP address, subnet mask, and gateway IP address will be shown using the following command. Some useful commands can also be found at the ESPlorer right panel at the bottom.
    
 If in STATION mode:
 ```lua
@@ -165,11 +165,11 @@ If in SOFTAP mode:
 print(wifi.ap.getip()) -- show the IP address that has been assigned to the device
 ```
 
-3.Once verified that the IP address is assigned to the ESP8266. A simple http webserver can be created on the ESP8266 and host to any device connected to it.
+3.Once verified that the IP address is assigned to the ESP8266. A simple HTTP web server can be created on the ESP8266.
 
 
 
-**Try out the following code, just copy it to the ESPlorer:**
+**Try out the following example code from the NodeMCU website (http://nodemcu.com/index_en.html), by copying it to ESPlorer:**
 ```lua
 srv=net.createServer(net.TCP)
 srv:listen(80,function(conn)
@@ -181,11 +181,11 @@ srv:listen(80,function(conn)
 end)
 ```
 
-4.To test if the webserver is working, open a web browser and type the ip address of the ESP8266 assigned to it on the URL. Go to step 2 to verify the ip address. If using the SOFTAP mode, make sure the device you want to check the webserver is connected to the ESP8266 broadcast SSID.
+4.To test if the web server is working, open a web browser and type the IP address of the ESP8266 assigned to it on the URL. Go to step 2 to verify the IP address. If using the SOFTAP mode, make sure the device you want to check the web server is connected to the ESP8266 broadcast SSID.
 
-5.From the ESPlorer IDE it can be seen that the device is accessing the webserver that has been created on the ESP8266.
+5.From the ESPlorer IDE, you can see that the device is accessing the web server that has been created on the ESP8266.
 
-6.To control the GPIO pin through the webserver on the ESP8266 use the following code. The option list is added to the webserver allowing the option to set the GPIO pin high or low.      
+6.Now let's add some code that will control the LED attached to the GPIO pin through the web server on the ESP8266. The option list is added to the web server, allowing the option to set the GPIO pin to high or low.      
 **Try this code out and remember to replace the ‘SSID’ and ‘password’ to your own access point network connection.**
 
 ```lua
@@ -246,11 +246,11 @@ srv:listen(80,function(conn)
 end)
 ```
 
-7.Test it in the same way at step 4. Open the web browser and use the ESP8266 ip address at the URL to access the webserver. This time the option of setting the GPIO pin on/off can be seen.
+7.Test it in the same way at step 4. Open the web browser and use the ESP8266 IP address at the URL to access the web server. This time the option of setting the GPIO pin on/off can be seen.
 ![web toggle](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/web%20toggle.jpg)
 
-8.The program code for the ESP8266 on ESPlorer IDE can be saved to an init.file so when the ESP8266 is booted up, it will run the program directly from the init.file automatically.
+8.The program code for the ESP8266 on ESPlorer IDE can be saved to an init.lua file. When the ESP8266 is booted up, the Lua interpreter searches for this file, and will run the program automatically.
 ![save to init](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/save%20to%20init.jpg)
 
-9.You can verify if the init.lua file is save to the ESP8266 by clicking on the reload button in the ESPlorer IDE.
+9.You can verify if the init.lua file is saved to the ESP8266 by clicking on the reload button in the ESPlorer IDE.
 ![reload](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/reload.jpg)
