@@ -64,10 +64,12 @@ It is recommended to use the latest firmware, since NodeMCU is still young. In c
 10.Now to send a command to the ESP8266 and get a response. Type ‘print(“Hello World”)’ on the left panel and click on the button ‘Send to ESP’ at the bottom of the left panel. If in the correct mode, it will response with Hello World.  
 ![esplorerhelloworld](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/esplorer%20an%20error%20send%20hello%20world.png)  
 
-###Outcome:
-* Able to enter flash mode for the ESP8266 device
-* Able to flash a different firmware to the ESP8266
-* Able to test that the firmware flashed is working   
+###Outcomes:
+
+You should now be able to:   
+* Enter flash mode for the ESP8266 device
+* Flash a different firmware to the ESP8266
+* Test that the firmware flashed is working   
 
 ##Flash with IoT Demo Firmware on Windows
 In this section, we are going to flash a alternate firmware called 'IoT Demo Firmware'. These method will however work for any other firmware you may wish to flash.
@@ -89,4 +91,4 @@ Reminder: To flash a firmware, the GND and GPIO0 need to be set low when power u
 
 4. Once the flash is successful a green mark is shown in the bottom left corner. Remove the jumper on the ESPP8266 GND and GPIO0 to finish the flashing process.  
 
-**Note** If you followed this flashing guide using the IoT Demo firmware and want to test it, continue from here in section ([08A Project 1A: Hello World! using the RGB LED on the ESP 12](https://github.com/664306x/swin.edu.au-esp8266/wiki/08A-Project-1A:-Hello-World!-using-the-RGB-LED-on-the-ESP-12)) of the wiki using "IoT Demo firmware with ESP8266_12 Full evaluation board".
+**Note** If you followed this flashing guide using the IoT Demo firmware and want to test it, continue from here in section ([08A Project 1A: Hello World! using the RGB LED on the ESP 12](https://github.com/664306x/swin.edu.au-esp8266/wiki/08A-Project-1A:-Using-the-RGB-LED-on-the-ESP8266-12)) of the wiki using "IoT Demo firmware with ESP8266_12 Full evaluation board".
