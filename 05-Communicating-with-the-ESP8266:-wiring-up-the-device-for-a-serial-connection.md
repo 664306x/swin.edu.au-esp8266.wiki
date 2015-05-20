@@ -39,7 +39,7 @@ http://www.ftdichip.com/Drivers/VCP.htm
 **Connection wiring between the ESP8266-01 and a serial to USB device**   
 This section shows how to wire up the ESP8266-1 to USB device in order to be able to communicate the ESP8266 device with a terminal.
 
-![wiring ESP8266-1](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/wiringToPc/ESP8266_1-Wiring.jpg)
+![wiring ESP8266-1](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/wiringToPc/esp-01_pins.jpg)
 
 1. Connect the RxD pin on the ESP8266-01 to the TxD on the USB to serial device.
 2. Connect the TxD pin on the ESP8266-01 to the RxD on the USB to serial device.
