@@ -58,8 +58,10 @@ The long red and blue lines are one continues track and thus any pin within thos
 In the middle the tracks connect sidewise in lines of 5 and are used to connect smaller components together
 The gap in the middle is used for certain components design to give all of its pins to different rows and have no short circuiting. The ESP-01 is not designed for this gap
 
-![](http://cdn.instructables.com/F4P/UCSC/GT8EUHQ9/F4PUCSCGT8EUHQ9.LARGE.jpg)
-![](http://ecee.colorado.edu/~mathys/ecen2250/myDAQ01/breadboard_90.png)
+![](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Breadboard%2001.jpg)   
+(Cdn.instructables.com 2015)   
+![](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/breadboard_2%20Layout.png)   
+(Ecee.colorado.edu 2015)
 ![Breadboard with the backing removed](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/learn_arduino_breadboard_back_in_bits.jpg)
 
 ##Bread Board Quick Lesson:
