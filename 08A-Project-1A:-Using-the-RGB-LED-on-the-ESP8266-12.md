@@ -25,6 +25,7 @@ To start off, we want to know which index to use. NodeMCU needs the correspondin
 |    4     |    GPIO2	 |    11    |  GPIO9       |
 |    5     |    GPIO14	 |    12    |  GPIO10      |
 |    6     |    GPIO12	 |          |              |
+(GitHub 2015)
 
 1.Start by opening the ESPlorer with the ESP8266 connected to the computer and click on the ‘open’ port button.
 ![openESPlorer](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Blink%20LED/esplorer%20open%20port.jpg)
