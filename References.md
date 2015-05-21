@@ -2,9 +2,13 @@
 
 1.bp.blogspot.com, 2015, viewed 21 May, 2015, <http://1.bp.blogspot.com/-8pCgyw2MfGs/VIMI1iANukI/AAAAAAAAALA/lrXSNkMoZ68/s1600/ESP8266_pinout.pn>.
 
+Drive.google.com, 2015, 'esp12iot', viewed 21 May, 2015, <https://drive.google.com/folderview?id=0B-HltbDb0OA_NGlaODdaZk1oajA&usp=sharing#>.
+
 GitHub, 2015, 'nodemcu/nodemcu-firmware', viewed 21 May, 2015, <https://github.com/nodemcu/nodemcu-firmware/wiki/nodemcu_api_en>.
 
 GitHub, 2015, 'nodemcu/nodemcu-firmware', viewed 21 May, 2015, <https://github.com/nodemcu/nodemcu-firmware>.
+
+Nodemcu.com, 2015, 'NodeMCU -- An open-source firmware based on ESP8266 wifi-soc.', viewed 21 May, 2015, <http://nodemcu.com/index_en.html>.
 
 Seeedstudio.com, 2015, viewed 21 May, 2015, <http://www.seeedstudio.com/depot/images/product/WiFi%20Serial%20Transceiver%20Module.jpg>.
 
