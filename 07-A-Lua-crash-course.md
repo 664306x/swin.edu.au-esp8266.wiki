@@ -257,23 +257,31 @@ print(table1[1],table1["two"] )
 
 <a name="modules"/>
 ##Modules
+To create a library like set of functions and variables with lua, enclose your code in  
 ```lua
-local speech =  {}
-function speech.happy(a)
+local module =  {}
+...
+return module
+```  
+For variables and functions that you want to be accessible, define them as 'module.~' . What we have actually created is just a table, but it functions like a library class.    
+An example below shows this in action.
+
+```lua
+local module =  {}
+function module.happy(a)
    print(a.."is the best, I love"..a)
 end
 
-function speech.sad(a)
+function module.sad(a)
    print(a.."Is the worst, just forget"..a)
 end
 
-return speech
+return module
 ```  
-Then, you can use the table like a module
-
+Then, you can use the table like a module. The speech.lua file needs to be in the same folder as where you call it from. On the ESP8266 uploading the code is sufficient for this.
 
 ```lua
-speech = require("speech")              
+speech =require("speech")              
 speech.happy("Chicken")                      
 speech.sad("Beetroot")                     
 ```
