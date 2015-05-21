@@ -95,7 +95,8 @@ We will provide examples of devices that use the 3 common chips currently availa
 
 This is a USB-Serial adapter from an Australian company called [Freetronics](http://www.freetronics.com.au/collections/modules/products/usb-serial-adapter), which uses the ATmega16u2 MCU chip. It is dearer than the other adapters we looked at, but also functions as a full breakout board for this chip, which you may like if you pursue more electronics projects later. It also comes with the cable included. This device can be switched between 3.3V and 5V using the marked switch on the front. It also has female connectors (pin plugs) for the cables, so you will need 2 male-male cables for powering the breadboard, and 2 male-female cables for attaching to the serial pins of the ESP8266.
 
-![FTDI-based USB-serial adapter from TInysine](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/FTDI%20BASIC-MICOR-6.jpg)
+![FTDI-based USB-serial adapter from TInysine](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/FTDI%20BASIC-MICOR-6.jpg)   
+(Tinyosshop.com 2015)
 
 This is an example of an FTDI-based adapter. This particular device is from a manufacturer called [Tinysine](http://www.tinyosshop.com/index.php?route=product/product&product_id=600), but there are innumerable other adapters based on this chip. Switching between 3.3V and 5V on this device is done by moving the jumper onto the pin nearest the desired voltage marking (the middle pin is always connected). This device also features female connections for connecting the jumper cables.
 
