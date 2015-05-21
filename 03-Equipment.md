@@ -5,6 +5,7 @@ _Layout of the ESP8266 – 12 Full Evaluation Board_
 
 The ESP8266-1 chip and layout is shown below.
 ![ESP8266-1 layout](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/Layout%20of%20ESP8266-1.jpg)   
+(Seeedstudio.com 2015 & 1.bp.blogspot.com 2015)   
 _Layout of the ESP8266 – 1_
 
 ![Pin layout of the ESP-01](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/esp-01_pins.jpg)
