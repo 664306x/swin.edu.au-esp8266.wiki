@@ -108,7 +108,7 @@ This section shows how to wire up the ESP8266-012 to USB device in order to be a
 2. Connect the TxD pin on the ESP8266-12 to the TxD pin on the USB serial device.
 3. Connect the ground pin on the ESP8266-01 to a ground. This can be done directly by connecting to ground on the usb to serial device, or through a common ground which both connect too.
 4. Connect the VCC pin on the ESO8266-12 to the VCC on the usb serial device, ensuring that the voltage is 3.3v.
-5. Ensure the jumper pin between gpio0 and ground is not inserted. This is the two pins just below the ground pin.
+5. Ensure the jumper pin between gpio0 and ground is not inserted. This is the two pins just below the ground pin.   
 ![jumper](https://github.com/664306x/swin.edu.au-esp8266/blob/master/guide_pictures/jumper.jpg)   
 _Image of a jumper_
 
