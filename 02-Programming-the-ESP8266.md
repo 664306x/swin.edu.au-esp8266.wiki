@@ -4,7 +4,7 @@ The ESP8266 is a microcontroller - a small computer on a single integrated circu
 
 ## Need for flashing and the flashing process
 
-The ESP8266 also has flash memory. The flash memory of the device when you purchase it will contain whatever firmware the manufacturer has decided to put on it. If it isn't to your taste, you can change it easily by starting up the device in flash mode, and sending a different firmware to the device using the serial connection. For following this guide, NodeMCU will be installed on the device, which will allow us to build Lua scripts, and control the hardware aspects of the device using the Application Programming Interface (API). We will be using a cross-platform program called esptool to handle flashing of the device.
+The ESP8266 also has flash memory. The flash memory of the device when you purchase it will contain whatever firmware the manufacturer has decided to put on it. If it isn't to your taste, you can change it easily by starting up the device in flash mode, and sending a different firmware to the device using the serial connection. For following this guide, NodeMCU will be installed on the device, which will allow us to build Lua scripts, and control the hardware aspects of the device using the Application Programming Interface (API). We will be using NodeMCU flasher program to handle flashing of the device.
 
 ## The NodeMCU Lua interpreter and API
 
