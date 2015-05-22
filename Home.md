@@ -58,25 +58,25 @@ You've never built a circuit yourself before - no prior experience needed.
 
 ## A preview of the guides chapters
 
-### 02 Programming the ESP
+## 02 Programming the ESP
 This section gives general information on the tools and firmware used.
 
-### 03 Equipment
+## 03 Equipment
 Various information on the chip and technologies used is given. A brief crash course in general electronics is offered.
 
-### 04 Installing the environment
+## 04 Installing the environment
 Explains what is included in the install, which can be found in the repository.
 
-### 05 Communicating with the ESP
+## 05 Communicating with the ESP
 Gives instructions on achieving a serial connection with a computer. 
 
-### 06 Flashing the ESP
+## 06 Flashing the ESP
 Gives instructions on flashing new firmware to the ESP8266.
 
-### 07 A Lua Crash Course
+## 07 A Lua Crash Course
 Offers users who haven't used lua before, but already have general programming skill a way to quickly understand lua. an also be used as a reference for various syntax like logic operators.
 
-### 08 Hello World, blink LED
+## 08 Hello World, blink LED
 We'll begin with the 'Hello World!' of hardware projects, which is to turn an LED light on and off. We'll then extend this to get the light turning on and off in response to submission of a web form running on the ESP8266.
 
 **Learning Outcomes**
@@ -85,21 +85,22 @@ We'll begin with the 'Hello World!' of hardware projects, which is to turn an LE
 - Upload and execute code.
 - Connect to ESP8266 through WiFi TCP/IP.
 
-### 08 Hello World, blink LED via a Webserver
+## 08 Hello World, blink LED via a Webserver
 As above, separated for readability.
 
-### 08a Control the RGB light on an ESP8266-12
+## 08a Control the RGB light on an ESP8266-12
 Demonstrates some of the features of the ESP8266-12 evaluation board.
 
-### The Home security system
+## The Home security system
 In this project we will build a home security system for about $6 (We take no responsibility if your things get stolen, this is a hobby/proof of concept project!), demonstrating one of the ESP8266's biggest advantages... its darn cheap!
 
-##Outcomes   
+**Learning Outcomes** 
+
 - Using digital sensors with the ESP8266.
 - Using the PWM functions of NodeMCU.
 - Understanding and using the MQTT protocol for Internet of Things.
 
-### The Wireless cookie crumb trail
+## The Wireless cookie crumb trail
 Our final project will take a sneak peek at the frontier of Internet of Things applications. This will feature a game where several ESP8266 devices all act as one server and each instance must be hunted for and discovered within a geographical area. The game will make use of a Javascript cookie to track the level of completion of the participants.
 
 **Learning Outcomes**
@@ -107,8 +108,8 @@ Our final project will take a sneak peek at the frontier of Internet of Things a
 - Upload files other than Lua scripts onto the device
 - Learn how to pre-compile Lua scripts, to reduce their size on the device and to improve performance
 
-### Music Library
-A Secrity Intrustion Detection System for ESP8266.  It aims to prototype and demonstrate the ESP8266 working as a motion detector server for home security (or just motion detection in some local), and to example various abilities of the ESP8266 chip running NodeMCU.
+## Music Library
+A Security Intrusion Detection System for ESP8266.  It aims to prototype and demonstrate the ESP8266 working as a motion detector server for home security (or just motion detection in some local), and to example various abilities of the ESP8266 chip running NodeMCU.
 
 **Learning Outcomes**
 - Use of a digital sensor.
