@@ -47,7 +47,7 @@ document.write("<p>You've found "+get_tally(r,e)+" out of "+e+" cookies. Your co
 ```
 It's important to note that the content of the page is written dynamically, so unless the Javascript runs, the body of the displayed page will be empty. Javascript fails silently, so if your browser encounters an error when trying to process it, the html in the page won't be written. As our game requires Javascript, we've also included a message to turn on Javascript between the 'noscript' tags. This will only be visible if the user has turned off Javascript in their browser settings.
 
-3. You may have noticed that there are 2 script sections inside the page. The first is easy to read:
+3. Now let's look at the Javascript. You may have noticed that there are 2 script sections inside the page. The first is easy to read:
 
 ```Javascript
    var station_id = 2;
@@ -59,7 +59,7 @@ This sets the ID of the station in the Javascript code. IDs for each ESP8266 sho
 The second script is a hot mess, but that's because it's been minified using a free online service (just do a search for 'javascript minify' to find a number of free services to choose from). We've then split the lines so that they are 255 characters or less, to avoid any problems with buffering on the ESP8266. Here is the 'unminified' version:
 
 ```Javascript
-    "use strict";
+"use strict";
 var total_stations = 3; // Change to however many stations you desire.
 var COOKIE_LIFETIME = 3600 * 24 * 1000; // = 24 hours in milliseconds
 
@@ -161,3 +161,6 @@ function write_page(station_id, total_stations, cookie) {
 }
 window.onload = write_page(station_id, total_stations, cookie);
 ```
+This script both checks and sets the cookie for the page. The cookie keeps the 'score' as a single number, and then calculates the real score (the tally of how many stations the player has connected to) by performing a bitwise 'AND' operation, to check if the unique 'station score' of each station has been added to the cookie. The station store is the station ID as a power of 2, so station 0 = 2^0 = 1, station 1 = 2^1 = 2, station 3 = 2^3 = 8, and so on. Once the score is identified, the page is written dynamically according to whether this station (the ESP8266 device) has been connected to before, or whether all of the stations have been found. The number of stations visited is displayed, as well as a rating which is determined by the percentage of the total stations that you've found.
+
+4. Let's load the page onto the device. From the 
