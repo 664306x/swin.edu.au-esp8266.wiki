@@ -5,7 +5,7 @@ Our final project will take a sneak peek at the frontier of Internet of Things a
 - Learn how to pre-compile Lua scripts, to reduce their size on the device and to improve performance
 - Learn how to upload other files onto the device.
 
-1. Wire up your ESP-01 or ESP-12 to your PC and start up ESPlorer. You may want to format your device and restart it, if it contains a lot of files already and/or is set to run programs on booting up.
+1. Wire up your ESP-01 or ESP-12 to your PC and start up ESPlorer. You may want to format your device and restart it, if it contains a lot of files already and/or is set to run programs automatically on booting.
 
 2. Let's have a look at the page we're serving (index.html), which contains html 5 and Javascript to maintain state through the use of the cookie:
 
