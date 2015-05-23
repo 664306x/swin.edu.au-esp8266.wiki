@@ -8,7 +8,7 @@ Our final project will take a sneak peek at the frontier of Internet of Things a
 
 2. Let's have a look at the page we're serving (index_unminified.html), which contains html 5 and Javascript to maintain state through the use of the cookie:
 
-'''html
+```html
 <!DOCTYPE html>
 <html lang="en">
 
@@ -36,4 +36,4 @@ Our final project will take a sneak peek at the frontier of Internet of Things a
     </script>
 </body>
 </html>
-'''
+```
