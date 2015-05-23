@@ -45,7 +45,7 @@ document.write("<p>You've found "+get_tally(r,e)+" out of "+e+" cookies. Your co
 </body>
 </html>
 ```
-It's important to note that unless the unless the Javascript runs then the body of the displayed will be empty. Javascript fails silently, so if your browser encounters an error when trying to process it, the html in the page won't be written. As our game requires Javascript, we've also included a message to turn on Javascript between the '<noscript>' tags. This will only be visible if the user has turned off Javascript in their browser settings.
+It's important to note that the content of the page is written dynamically, so unless the Javascript runs, the body of the displayed page will be empty. Javascript fails silently, so if your browser encounters an error when trying to process it, the html in the page won't be written. As our game requires Javascript, we've also included a message to turn on Javascript between the 'noscript' tags. This will only be visible if the user has turned off Javascript in their browser settings.
 
 3. You may have noticed that there are 2 script sections inside the page. The first is easy to read:
 
