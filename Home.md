@@ -85,11 +85,6 @@ We'll begin with the 'Hello World!' of hardware projects, which is to turn an LE
 - Upload and execute code.
 - Connect to ESP8266 through WiFi TCP/IP.
 
-## 08 Hello World, blink LED via a Webserver
-As above, separated for readability.
-
-## 08a Control the RGB light on an ESP8266-12
-Demonstrates some of the features of the ESP8266-12 evaluation board.
 
 ## The Home security system
 In this project we will build a home security system for about $6 (We take no responsibility if your things get stolen, this is a hobby/proof of concept project!), demonstrating one of the ESP8266's biggest advantages... its darn cheap!
