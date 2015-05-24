@@ -95,7 +95,7 @@ In this project we will build a home security system for about $6 (We take no re
 - Using the PWM functions of NodeMCU.
 - Understanding and using the MQTT protocol for Internet of Things.
 
-## The Wireless cookie crumb trail
+## Project 3: Cookie Hunt
 Our final project will take a sneak peek at the frontier of Internet of Things applications. This will feature a game where several ESP8266 devices all act as one server and each instance must be hunted for and discovered within a geographical area. The game will make use of a Javascript cookie to track the level of completion of the participants.
 
 **Learning Outcomes**
@@ -103,7 +103,7 @@ Our final project will take a sneak peek at the frontier of Internet of Things a
 - Upload files other than Lua scripts onto the device
 - Learn how to pre-compile Lua scripts, to reduce their size on the device and to improve performance
 
-## Music Library
+## Project 4: Music Library
 A Security Intrusion Detection System for ESP8266.  It aims to prototype and demonstrate the ESP8266 working as a motion detector server for home security (or just motion detection in some local), and to example various abilities of the ESP8266 chip running NodeMCU.
 
 **Learning Outcomes**
