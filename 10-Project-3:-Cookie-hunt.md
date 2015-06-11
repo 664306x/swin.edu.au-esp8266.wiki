@@ -163,4 +163,36 @@ window.onload = write_page(station_id, total_stations, cookie);
 ```
 This script both checks and sets the cookie for the page. The cookie keeps the 'score' as a single number, and then calculates the real score (the tally of how many stations the player has connected to) by performing a bitwise 'AND' operation, to check if the unique 'station score' of each station has been added to the cookie. The station store is the station ID as a power of 2, so station 0 = 2^0 = 1, station 1 = 2^1 = 2, station 3 = 2^3 = 8, and so on. Once the score is identified, the page is written dynamically according to whether this station (the ESP8266 device) has been connected to before, or whether all of the stations have been found. The number of stations visited is displayed, as well as a rating which is determined by the percentage of the total stations that you've found.
 
-4. Let's load the page onto the device. From the 
+4. Let's load the page onto the device. From the bottom controls on the left pane of ESPlorer, click on the 'Upload' button, and use the file selection menu to choose index.html. ESPlorer will upload the page onto the device.
+
+5. Now for the Lua code to serve the page to connected clients. Upload the following code onto the device and save it as init.lua:
+
+```lua
+cfg={}
+cfg.ssid="Cookies"
+cfg.pwd="i<3cookies"
+wifi.ap.config(cfg)
+ 
+wifi.setmode(wifi.SOFTAP)
+ 
+-- a simple http server 
+srv=net.createServer(net.TCP, 10) 
+    srv:listen(80,function(conn) 
+        conn:on("receive",function(conn,data)
+        print(data)
+        file.open("index.html", 'r')
+        stop = false
+        while(stop == false)
+        do
+            line = file.readline()
+            if(line ~= nil) then
+                conn:send(line)
+            else
+                stop = true
+            end
+        end
+        file.close()
+    end) 
+end)
+```
+bla bla bla
