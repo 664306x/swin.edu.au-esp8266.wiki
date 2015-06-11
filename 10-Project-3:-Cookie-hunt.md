@@ -174,9 +174,9 @@ cfg.pwd="i<3cookies"
 wifi.ap.config(cfg)
  
 wifi.setmode(wifi.SOFTAP)
- 
--- a simple http server 
-srv=net.createServer(net.TCP, 10) 
+cfg = nil
+
+srv=net.createServer(net.TCP, 3) 
     srv:listen(80,function(conn) 
         conn:on("receive",function(conn,data)
         print(data)
@@ -195,4 +195,4 @@ srv=net.createServer(net.TCP, 10)
     end) 
 end)
 ```
-bla bla bla
+If you've read through the earlier projects, most of the functions used here should be familiar to you by now. We first set the SSID and password for our ESP8266 as an access point, then start the Wi-Fi in this mode. Then, the TCP server is created on port 80. The conn:on('receive') function will then be run whenever a connection is made. This function prints the received request to the console, then opens the index.html file for reading. The file is then read and sent to the client a line at a time, until the end of the file is reached. The file and TCP connection are then closed.
