@@ -2,8 +2,8 @@ Our final project will take a sneak peek at the frontier of Internet of Things a
 
 **Learning Outcomes**
 - Run the ESP8266 as a Wi-Fi Access Point (AP) and basic web server
-- Learn how to pre-compile Lua scripts, to reduce their size on the device and to improve performance
-- Learn how to upload other files onto the device.
+- Learn how to upload files other than Lua scripts onto the device
+- Learn how to use Internet of Things Wi-Fi devices for applications sensitive to geographical area
 
 1. Wire up your ESP-01 or ESP-12 to your PC and start up ESPlorer. You may want to format your device and restart it, if it contains a lot of files already and/or is set to run programs automatically on booting.
 
@@ -176,9 +176,9 @@ wifi.ap.config(cfg)
 wifi.setmode(wifi.SOFTAP)
 cfg = nil
 
-srv=net.createServer(net.TCP, 3) 
-    srv:listen(80,function(conn) 
-        conn:on("receive",function(conn,data)
+srv = net.createServer(net.TCP, 3) 
+srv:listen(80,function(conn) 
+    conn:on("receive",function(conn,data)
         print(data)
         file.open("index.html", 'r')
         stop = false
@@ -192,7 +192,17 @@ srv=net.createServer(net.TCP, 3)
             end
         end
         file.close()
+        conn.close()
     end) 
 end)
 ```
-If you've read through the earlier projects, most of the functions used here should be familiar to you by now. We first set the SSID and password for our ESP8266 as an access point, then start the Wi-Fi in this mode. Then, the TCP server is created on port 80. The conn:on('receive') function will then be run whenever a connection is made. This function prints the received request to the console, then opens the index.html file for reading. The file is then read and sent to the client a line at a time, until the end of the file is reached. The file and TCP connection are then closed.
+If you've read through the earlier projects, most of the API calls used here will be familiar to you. We first set the SSID and password for our ESP8266 as an access point, then start the Wi-Fi in this mode. Then, the TCP server is created on port 80 with:
+```lua
+srv = net.createServer(net.TCP, 3)
+```
+The conn:on("receive") function will then be run whenever a connection is made. This function prints the received request to the console, then opens the index.html file for reading. The file is then read and sent to the client a line at a time, until the end of the file is reached. The file and TCP connection are then closed.
+
+6. To run the game, repeat this process for the other devices. Make sure to change the station ID in each 'index.html' page to a unique incremental value, starting from 0. If the stations are going to be within range of each other, you should also use unique SSIDs - for example, "Cookies", "Cookies2" and "Cookies3". You can also use more (or less) than 3 devices, but make sure you change this in functions.js before you minify it and add it to the page.
+
+
+The game will now be ready to play! Add a battery pack to each device and you're good to go.
